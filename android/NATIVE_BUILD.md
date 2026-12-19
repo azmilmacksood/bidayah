@@ -90,6 +90,16 @@ must have access to Bidayah's new App Store Connect record):
 
 No Azure deployment is performed by either native workflow.
 
+### Native iOS screenshot check
+
+Manually run the iOS workflow with `build_type: development` and
+`capture_screenshots: true`. It boots CI-owned iPhone Pro Max and 13-inch iPad
+simulators, installs/launches the built Capacitor app, captures the actual
+home screens and uploads `bidayah-ios-native-screenshots`. Device/runtime
+details accompany the PNGs. No distribution profile is needed for simulators.
+These are native simulator captures, not physical-device tests or the
+six-scene branded compositions in `app-store/`.
+
 ## Artwork and Mushaf configuration parity
 
 The Android manifest uses `ic_launcher` / `ic_launcher_round`. Five density
