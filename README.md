@@ -206,21 +206,18 @@ deploy the production artifact using `Azure/static-web-apps-deploy@v1`, just as
 the Quran workflow does. There is no `deploy` checkbox or new
 federated-identity setup.
 
-For provisioning and publication, the workflow can use the existing GitHub
-Azure connection, **`AZURE_CREDENTIALS_MASJID`**, at the owner's request. It
-creates/reuses only Bidayah's separate `rg-qaida-alqari` resource group and
-`qaida-alqari` Free Static Web App, then obtains that app's deployment token
-inside the job. The token is masked and never saved in the repository or
-published as an artifact. Existing Masjid, Quran and Al-Qari resources are not
-modified. Azure must grant this connection permission to create the resource
-group/app; a credential's presence alone does not establish those permissions.
+Azure resources are created **once, locally**, using the intended subscription
+account and the CLI script above. GitHub only publishes subsequent iterations:
+it does not sign in to the subscription, create resource groups, or provision
+Static Web Apps.
 
-Alternatively, a site-specific repository secret takes precedence:
+After local setup, save the site's deployment token as the repository secret
 **`BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN`**. Obtain it from **Manage deployment
-token** on Bidayah's own Azure Static Web App. This route needs no Azure account
-login in the workflow. If neither connection is configured, manual publication
-fails explicitly, while `main` pushes run build checks with a
-**Website not published** warning and skip deployment.
+token** on Bidayah's own Azure Static Web App. Transfer it directly to the
+GitHub secret without printing it or saving it in source control. The workflow
+uses only this site-specific token and needs no subscription-level credentials.
+If it is missing, publication fails explicitly with a
+**Website not published** summary rather than reporting a successful deployment.
 Never reuse `QURAN_AZURE_STATIC_WEB_APPS_API_TOKEN` or
 `ALQARI_AZURE_STATIC_WEB_APPS_API_TOKEN`: each uploads to its existing app,
 regardless of the workflow name, and would overwrite that site's content.
