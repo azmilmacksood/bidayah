@@ -46,40 +46,47 @@ The package version supplies the release marketing version; each workflow's
 `github.run_number` supplies its native store build number. Keep those numbers
 monotonically increasing if workflows are replaced or builds are made locally.
 
-Create a **new Bidayah upload keystore** and configure these repository secrets:
+At the owner's request, Bidayah reuses Mushaf Al-Qari's existing Android upload
+key and account-level Apple credentials. Neither Mushaf's workflows nor its app
+identity are changed. These shared repository secrets are already configured:
 
-- `BIDAYAH_ANDROID_KEYSTORE_BASE64`
-- `BIDAYAH_ANDROID_KEYSTORE_PASSWORD`
-- `BIDAYAH_ANDROID_KEY_ALIAS`
-- `BIDAYAH_ANDROID_KEY_PASSWORD`
+- `ANDROID_KEYSTORE_BASE64`
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
 
 Register `com.alqari.bidayah` in the Apple developer account and App Store
-Connect. Create a Bidayah App Store distribution profile and use separately
-configured Bidayah signing credentials:
+Connect. Reuse the existing Apple distribution certificate, private key and
+team, but create a **Bidayah-specific App Store distribution profile** selecting
+that certificate. Apple's Mushaf profile is bound to `com.alqari.quran` and
+cannot sign `com.alqari.bidayah`. The workflow uses:
 
-- `BIDAYAH_IOS_BUILD_CERTIFICATE_BASE64` (distribution certificate + private key, P12)
-- `BIDAYAH_IOS_P12_PASSWORD`
-- `BIDAYAH_IOS_PROVISION_PROFILE_BASE64`
-- `BIDAYAH_IOS_KEYCHAIN_PASSWORD`
-- `BIDAYAH_IOS_TEAM_ID`
+- `IOS_BUILD_CERTIFICATE_BASE64` (shared distribution certificate + private key, P12)
+- `IOS_P12_PASSWORD` (shared)
+- `BIDAYAH_IOS_PROVISION_PROFILE_BASE64` (**new**, app-specific profile)
+- `IOS_KEYCHAIN_PASSWORD` (shared password, separate ephemeral CI keychain)
+- `IOS_TEAM_ID` (shared)
 
 The iOS helper rejects expired, wildcard, Mushaf, wrong-team, development,
 enterprise and ad-hoc profiles. It derives the profile name/UUID instead of
 hardcoding a Mushaf profile name. Its focused tests run with
 `python scripts/test_ios_signing.py` (`python3` on macOS).
 All signing files are ignored and removed by CI, including on build failure.
-Never commit signing files or reuse the Mushaf keystore/provisioning profile.
+Never commit signing files. Reusing the signing key does not merge the apps:
+their package/bundle IDs, release tags, artifacts and store records stay separate.
+Never substitute Mushaf's provisioning profile or change Bidayah's bundle ID.
 
 Android publishes an APK or signed AAB artifact (14 days), not directly to Play.
 iOS development publishes a simulator ZIP, **not an iPhone-installable IPA**.
 iOS release publishes a signed App Store IPA. Physical-device testing requires
 Xcode development signing, an appropriate ad-hoc profile, or TestFlight.
 App Store Connect upload is **opt-in** on manual release dispatch via
-`upload_to_testflight`, requiring separate secrets:
+`upload_to_testflight`, using the existing shared account secrets (the API key
+must have access to Bidayah's new App Store Connect record):
 
-- `BIDAYAH_ASC_API_KEY_ID`
-- `BIDAYAH_ASC_API_ISSUER_ID`
-- `BIDAYAH_ASC_API_KEY_BASE64` (P8 contents)
+- `ASC_API_KEY_ID`
+- `ASC_API_ISSUER_ID`
+- `ASC_API_KEY_BASE64` (P8 contents)
 
 No Azure deployment is performed by either native workflow.
 

@@ -112,15 +112,15 @@ jobs:
       - name: Decode Bidayah signing key
         if: env.RELEASE_BUILD == 'true'
         env:
-          KEYSTORE_BASE64: ${{ secrets.BIDAYAH_ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.BIDAYAH_ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEY_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          : "${KEYSTORE_BASE64:?Set BIDAYAH_ANDROID_KEYSTORE_BASE64}"
-          : "${KEYSTORE_PASSWORD:?Set BIDAYAH_ANDROID_KEYSTORE_PASSWORD}"
-          : "${KEY_ALIAS:?Set BIDAYAH_ANDROID_KEY_ALIAS}"
-          : "${KEY_PASSWORD:?Set BIDAYAH_ANDROID_KEY_PASSWORD}"
+          : "${KEYSTORE_BASE64:?Set ANDROID_KEYSTORE_BASE64}"
+          : "${KEYSTORE_PASSWORD:?Set ANDROID_KEYSTORE_PASSWORD}"
+          : "${KEY_ALIAS:?Set ANDROID_KEY_ALIAS}"
+          : "${KEY_PASSWORD:?Set ANDROID_KEY_PASSWORD}"
           umask 077
           mkdir -p .native-signing
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > .native-signing/bidayah.keystore
@@ -129,9 +129,9 @@ jobs:
         if: env.RELEASE_BUILD == 'true'
         working-directory: qaida-app/android
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.BIDAYAH_ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           bash ./gradlew --no-daemon bundleRelease \
             "-PbidayahVersionCode=$GITHUB_RUN_NUMBER" \
