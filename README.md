@@ -84,7 +84,7 @@ Capacitor 8 Android and iOS projects bundle the self-contained `dist` folder loc
 - Swipes ignore controls, multi-touch and cancelled gestures. There is no invisible edge overlay.
 - LocalStorage backups must be exported/imported when moving from the website to a separately installed app.
 
-Separate GitHub workflows build Android APK/AAB and iOS simulator/App Store artifacts. At the owner's request, they reuse Mushaf's Android upload key and account-level Apple credentials, while preserving Bidayah's separate app identity and requiring its own Apple provisioning profile. See [native builds and store-signing setup](android/NATIVE_BUILD.md) for toolchains, commands, version tags and opt-in TestFlight upload.
+Separate GitHub workflows build Android APK/AAB and iOS simulator/App Store artifacts. At the owner's request, they reuse Mushaf's Android upload key and account-level Apple credentials, while preserving Bidayah's separate app identity and requiring its own Apple provisioning profile. Manual iOS release runs upload to App Store Connect by default; uncheck `upload_to_testflight` for a GitHub-only IPA. See [native builds and store-signing setup](android/NATIVE_BUILD.md) for toolchains, commands and version tags.
 
 Browser automation covers Chromium and iPhone-emulated WebKit. It is not physical-device certification: verify notches, Android Back, audio interruption/resume, HTTPS recordings, rotation and accessibility on actual Android/iPhone devices before store submission. iOS compilation needs macOS/Xcode; signed releases need the owner's Play/App Store accounts and provisioning.
 

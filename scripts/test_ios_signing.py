@@ -1,9 +1,11 @@
 import copy
 import datetime
 import importlib.util
+import os
 import pathlib
 import re
 import subprocess
+import tempfile
 import textwrap
 import unittest
 
@@ -21,6 +23,30 @@ class SigningProfileTests(unittest.TestCase):
             with self.subTest(block=index + 1):
                 result = subprocess.run(["bash", "-n"], input=textwrap.dedent(script), text=True, capture_output=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_workflow_reports_actual_apple_upload_status(self):
+        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        match = re.search(
+            r"(?ms)^      - name: Report build and Apple upload status\n.*?^        run: \|\n((?:          [^\n]*\n|\n)+)",
+            workflow.read_text(encoding="utf-8"),
+        )
+        self.assertIsNotNone(match)
+        script = textwrap.dedent(match.group(1))
+        for release, ipa, apple, expected in [
+            ("false", "skipped", "skipped", "Simulator build only"),
+            ("true", "success", "success", "Apple upload succeeded"),
+            ("true", "success", "failure", "Apple upload failed"),
+            ("true", "success", "skipped", "No build was sent to Apple"),
+            ("true", "skipped", "skipped", "No signed IPA or Apple upload was confirmed"),
+        ]:
+            with self.subTest(release=release, ipa=ipa, apple=apple), tempfile.TemporaryDirectory() as directory:
+                env = {**os.environ, "RELEASE_BUILD": release, "IPA_RESULT": ipa, "APPLE_RESULT": apple,
+                       "GITHUB_STEP_SUMMARY": "summary.txt"}
+                result = subprocess.run(
+                    ["bash", "-c", script], cwd=directory, env=env, text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(expected, pathlib.Path(directory, "summary.txt").read_text(encoding="utf-8"))
 
     def setUp(self):
         self.profile = {

@@ -89,8 +89,10 @@ for `com.alqari.bidayah`, using the shared certificate:
 `BIDAYAH_IOS_PROVISION_PROFILE_BASE64`. Never substitute Mushaf's profile.
 
 Native workflows produce signed store artifacts only on an explicit release
-dispatch or Bidayah release tag. Google Play upload is not automated; Apple
-upload is separately opt-in. Do not upload a debug APK or simulator ZIP as the
+dispatch or Bidayah release tag. Google Play upload is not automated; manual
+iOS releases upload to Apple by default, with an explicit checkbox to opt out.
+Development builds and tags do not upload to Apple.
+Do not upload a debug APK or simulator ZIP as the
 production store build.
 
 ## Regeneration

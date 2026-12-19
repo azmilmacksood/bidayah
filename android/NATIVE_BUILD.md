@@ -80,8 +80,12 @@ Android publishes an APK or signed AAB artifact (14 days), not directly to Play.
 iOS development publishes a simulator ZIP, **not an iPhone-installable IPA**.
 iOS release publishes a signed App Store IPA. Physical-device testing requires
 Xcode development signing, an appropriate ad-hoc profile, or TestFlight.
-App Store Connect upload is **opt-in** on manual release dispatch via
-`upload_to_testflight`, using the existing shared account secrets (the API key
+App Store Connect upload is **enabled by default on manual release runs** via
+`upload_to_testflight`. Uncheck it only when you want an IPA saved in GitHub
+without sending a build to Apple. Development runs and release tags do not
+upload to Apple. Saving the IPA artifact is explicitly labelled as separate
+from the Apple upload, and the run summary reports which actually occurred.
+Upload uses the existing shared account secrets (the API key
 must have access to Bidayah's new App Store Connect record):
 
 - `ASC_API_KEY_ID`

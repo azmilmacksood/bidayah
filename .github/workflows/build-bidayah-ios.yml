@@ -20,8 +20,8 @@ on:
         type: choice
         options: [development, release]
       upload_to_testflight:
-        description: Upload signed release using the shared Al-Qari App Store Connect key
-        default: false
+        description: Upload release to App Store Connect/TestFlight (release only)
+        default: true
         type: boolean
       capture_screenshots:
         description: Capture the native home screen on iPhone and iPad simulators (development only)
@@ -195,7 +195,8 @@ jobs:
             -exportOptionsPlist "$PWD/.native-signing/ExportOptions.plist" \
             -exportPath "$PWD/native-build/export"
 
-      - name: Upload signed IPA
+      - name: Save signed IPA in GitHub (not an Apple upload)
+        id: ipa_artifact
         if: env.RELEASE_BUILD == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -204,7 +205,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload to App Store Connect (explicit opt-in only)
+      - name: Upload release to App Store Connect/TestFlight
+        id: app_store
         if: env.RELEASE_BUILD == 'true' && github.event_name == 'workflow_dispatch' && inputs.upload_to_testflight
         env:
           API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
@@ -223,6 +225,25 @@ jobs:
           cd .native-signing
           xcrun altool --upload-app -f "$IPA_PATH" -t ios \
             --apiKey "$API_KEY_ID" --apiIssuer "$API_ISSUER_ID"
+
+      - name: Report build and Apple upload status
+        if: always()
+        env:
+          IPA_RESULT: ${{ steps.ipa_artifact.outcome }}
+          APPLE_RESULT: ${{ steps.app_store.outcome }}
+        run: |
+          echo "### Bidayah iOS build" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$RELEASE_BUILD" != "true" ]; then
+            echo "Simulator build only. This run does not upload a build to Apple." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$APPLE_RESULT" = "success" ]; then
+            echo "Apple upload succeeded. After Apple processes the build, check Bidayah in App Store Connect / TestFlight." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$APPLE_RESULT" = "failure" ]; then
+            echo "Apple upload failed. Review the App Store Connect upload step; a GitHub IPA artifact is not an Apple upload." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$IPA_RESULT" = "success" ]; then
+            echo "IPA saved in GitHub only. No build was sent to Apple. Run a manual release with upload_to_testflight enabled." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No signed IPA or Apple upload was confirmed. Review the failed build steps." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Remove Bidayah signing material
         if: always() && env.RELEASE_BUILD == 'true'
