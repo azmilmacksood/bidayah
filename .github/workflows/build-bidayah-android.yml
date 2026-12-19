@@ -52,6 +52,9 @@ jobs:
           java-version: 21
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
 
       - name: Install Android SDK
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
@@ -77,6 +80,25 @@ jobs:
         if: env.RELEASE_BUILD != 'true'
         working-directory: qaida-app/android
         run: bash ./gradlew --no-daemon assembleDebug
+
+      - name: Verify installable APK identity and launcher
+        if: env.RELEASE_BUILD != 'true'
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p native-build
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK" > native-build/apk-badging.txt
+          grep -Fq "package: name='com.alqari.bidayah'" native-build/apk-badging.txt
+          grep -Fq "application-label:'Bidayah'" native-build/apk-badging.txt
+          grep -Eq "^application-icon-[0-9]+:'.+'" native-build/apk-badging.txt
+          unzip -p "$APK" assets/capacitor.config.json > native-build/packaged-capacitor.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          const config = JSON.parse(fs.readFileSync('native-build/packaged-capacitor.json', 'utf8'))
+          assert.equal(config.appId, 'com.alqari.bidayah')
+          assert.equal(config.appName, 'Bidayah')
+          assert.equal(config.server?.url, undefined)
+          JS
 
       - name: Upload debug APK
         if: env.RELEASE_BUILD != 'true'

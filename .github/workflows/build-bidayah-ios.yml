@@ -92,15 +92,7 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent \
             native-build/DerivedData/Build/Products/Debug-iphonesimulator/App.app \
             native-build/Bidayah-simulator.zip
-
-      - name: Upload simulator app (not installable on iPhone)
-        if: env.RELEASE_BUILD != 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: bidayah-ios-simulator
-          path: qaida-app/native-build/Bidayah-simulator.zip
-          if-no-files-found: error
-          retention-days: 14
+          echo "BIDAYAH_BUILT_APP=$PWD/native-build/DerivedData/Build/Products/Debug-iphonesimulator/App.app" >> "$GITHUB_ENV"
 
       - name: Install Bidayah certificate and App Store provisioning profile
         if: env.RELEASE_BUILD == 'true'
@@ -147,6 +139,34 @@ jobs:
             "OTHER_CODE_SIGN_FLAGS=--keychain $PWD/.native-signing/bidayah-signing.keychain-db" \
             "MARKETING_VERSION=$BIDAYAH_VERSION" \
             "CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER"
+          echo "BIDAYAH_BUILT_APP=$PWD/native-build/Bidayah.xcarchive/Products/Applications/App.app" >> "$GITHUB_ENV"
+
+      - name: Verify built iOS identity, icon catalog and launch screen
+        run: |
+          xcrun assetutil --info "$BIDAYAH_BUILT_APP/Assets.car" > native-build/compiled-assets.json
+          python3 <<'PY'
+          import json, os, pathlib, plistlib
+          app = pathlib.Path(os.environ["BIDAYAH_BUILT_APP"])
+          with (app / "Info.plist").open("rb") as file:
+              info = plistlib.load(file)
+          assert info["CFBundleIdentifier"] == "com.alqari.bidayah", "Wrong bundle identifier"
+          assert info["CFBundleDisplayName"] == "Bidayah", "Wrong installed-app name"
+          assert info["UILaunchStoryboardName"] == "LaunchScreen", "Wrong launch screen"
+          assert (app / "LaunchScreen.storyboardc").is_dir(), "Launch screen is missing from the app"
+          assets = json.loads(pathlib.Path("native-build/compiled-assets.json").read_text())
+          names = {asset.get("Name", "") for asset in assets}
+          assert "Splash" in names, "Branded splash is missing from the compiled asset catalog"
+          assert any(name.startswith("AppIcon") for name in names), "App icon is missing from the compiled asset catalog"
+          PY
+
+      - name: Upload simulator app (not installable on iPhone)
+        if: env.RELEASE_BUILD != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bidayah-ios-simulator
+          path: qaida-app/native-build/Bidayah-simulator.zip
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Export App Store IPA
         if: env.RELEASE_BUILD == 'true'

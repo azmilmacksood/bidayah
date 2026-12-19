@@ -97,6 +97,9 @@ selects `LaunchScreen`, whose storyboard uses the branded `Splash` catalog at
 1x, 2x and 3x. `native:check` follows these references, checks image content
 against the canonical web icon, and verifies adaptive safe-zone placement and
 splash dimensions/centering instead of only checking filenames.
+CI also inspects the actual APK's app ID, launcher label and embedded
+Capacitor configuration, and the built iOS app's Info.plist, compiled icon/splash
+asset catalog and launch storyboard before uploading development artifacts.
 
 Like Mushaf, the iOS outer WebView has native scrolling disabled and
 `contentInset: 'never'`; the web UI owns safe-area spacing and inner lesson
