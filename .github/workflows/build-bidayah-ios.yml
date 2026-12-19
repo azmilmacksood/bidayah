@@ -43,9 +43,9 @@ jobs:
         shell: bash
         working-directory: qaida-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -152,9 +152,11 @@ jobs:
           assert info["CFBundleIdentifier"] == "com.alqari.bidayah", "Wrong bundle identifier"
           assert info["CFBundleDisplayName"] == "Bidayah", "Wrong installed-app name"
           assert info["UILaunchStoryboardName"] == "LaunchScreen", "Wrong launch screen"
-          assert (app / "LaunchScreen.storyboardc").is_dir(), "Launch screen is missing from the app"
+          storyboards = [app / "LaunchScreen.storyboardc", *app.glob("*.lproj/LaunchScreen.storyboardc")]
+          assert any(path.is_dir() for path in storyboards), "Launch screen is missing from the app"
           assets = json.loads(pathlib.Path("native-build/compiled-assets.json").read_text())
           names = {asset.get("Name", "") for asset in assets}
+          print("Compiled asset names:", ", ".join(sorted(names)))
           assert "Splash" in names, "Branded splash is missing from the compiled asset catalog"
           assert any(name.startswith("AppIcon") for name in names), "App icon is missing from the compiled asset catalog"
           PY

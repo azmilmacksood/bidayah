@@ -38,15 +38,15 @@ jobs:
         shell: bash
         working-directory: qaida-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: qaida-app/package-lock.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -86,7 +86,7 @@ jobs:
         run: |
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           mkdir -p native-build
-          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK" > native-build/apk-badging.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK" | tee native-build/apk-badging.txt
           grep -Fq "package: name='com.alqari.bidayah'" native-build/apk-badging.txt
           grep -Fq "application-label:'Bidayah'" native-build/apk-badging.txt
           grep -Eq "^application-icon-[0-9]+:'.+'" native-build/apk-badging.txt
