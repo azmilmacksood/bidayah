@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       deploy_ready: ${{ steps.deployment.outputs.ready }}
+      deployment_mode: ${{ steps.deployment.outputs.mode }}
     steps:
       - uses: actions/checkout@v5
       - name: Check Bidayah deployment configuration
@@ -31,17 +32,22 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           DEPLOYMENT_TOKEN: ${{ secrets.BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          AZURE_CONNECTION: ${{ secrets.AZURE_CREDENTIALS_MASJID }}
         run: |
           if [ -n "$DEPLOYMENT_TOKEN" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "mode=token" >> "$GITHUB_OUTPUT"
+          elif [ -n "$AZURE_CONNECTION" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "mode=azure" >> "$GITHUB_OUTPUT"
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            echo "::error::Set BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN to the deployment token from Bidayah's own Azure Static Web App. Do not reuse the Quran or Al-Qari site token. No deployment was attempted."
+            echo "::error::Configure the existing Azure connection or BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN from the Bidayah app. Do not reuse the Quran or Al-Qari site token. No deployment was attempted."
             exit 1
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Bidayah deployment is not configured. This run checks the build only; no website is published."
             echo "### Website not published" >> "$GITHUB_STEP_SUMMARY"
-            echo "Set BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN from Bidayah's own Azure Static Web App, then run this workflow manually. Do not reuse another site's token." >> "$GITHUB_STEP_SUMMARY"
+            echo "Configure the existing Azure connection or BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN from Bidayah's own Azure Static Web App, then run this workflow manually. Do not reuse another site's token." >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/setup-node@v5
         with:
@@ -71,6 +77,58 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Connect to the existing Azure subscription
+        if: needs.build.outputs.deployment_mode == 'azure'
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS_MASJID }}
+      - name: Provision isolated Bidayah Static Web App
+        id: azure
+        if: needs.build.outputs.deployment_mode == 'azure'
+        env:
+          RESOURCE_GROUP: rg-qaida-alqari
+          APP_NAME: qaida-alqari
+        run: |
+          set -euo pipefail
+          if [ "$(az group exists --name "$RESOURCE_GROUP" --output tsv)" = "false" ]; then
+            az group create --name "$RESOURCE_GROUP" --location westeurope \
+              --tags application=qaida-al-qari --output none
+          else
+            OTHER_RESOURCES=$(az resource list --resource-group "$RESOURCE_GROUP" \
+              --query "[?type!='Microsoft.Web/staticSites' || name!='$APP_NAME'].id" --output tsv)
+            if [ -n "$OTHER_RESOURCES" ]; then
+              echo "::error::The Bidayah resource group contains unrelated resources. Refusing to modify it."
+              exit 1
+            fi
+          fi
+          SITE_COUNT=$(az staticwebapp list --resource-group "$RESOURCE_GROUP" \
+            --query "[?name=='$APP_NAME'] | length(@)" --output tsv)
+          if [ "$SITE_COUNT" = "0" ]; then
+            az staticwebapp create --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
+              --location westeurope --sku Free --tags application=qaida-al-qari --output none
+          else
+            SKU=$(az staticwebapp show --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
+              --query sku.name --output tsv)
+            if [ "$SKU" != "Free" ]; then
+              echo "::error::The existing Bidayah app is not on the expected Free plan. No plan changes were made."
+              exit 1
+            fi
+          fi
+          TOKEN=$(az staticwebapp secrets list --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
+            --query properties.apiKey --output tsv)
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Azure did not return the Bidayah app deployment token."
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+          HOSTNAME=$(az staticwebapp show --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
+            --query defaultHostname --output tsv)
+          if [ -z "$HOSTNAME" ]; then
+            echo "::error::Azure did not return the Bidayah hostname."
+            exit 1
+          fi
+          echo "Provisioned Bidayah in $RESOURCE_GROUP: https://$HOSTNAME"
       - uses: actions/download-artifact@v4
         with:
           name: qaida-dist
@@ -79,7 +137,7 @@ jobs:
         id: publish
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          azure_static_web_apps_api_token: ${{ secrets.BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN || steps.azure.outputs.token }}
           action: upload
           app_location: qaida-dist
           skip_app_build: true
@@ -93,4 +151,5 @@ jobs:
           curl --fail --retry 5 --retry-delay 10 --connect-timeout 10 --max-time 60 "$SITE_URL" | grep -q 'data-app="qaida-al-qari"'
           echo "### Bidayah by Al-Qari" >> "$GITHUB_STEP_SUMMARY"
           echo "App content published and verified at $SITE_URL." >> "$GITHUB_STEP_SUMMARY"
-          echo "Custom domain: https://bidaya.alqari.no. DNS and the Azure custom-domain binding must be configured separately; this site-scoped token does not grant subscription or DNS administration." >> "$GITHUB_STEP_SUMMARY"
+          echo "DNS CNAME: bidaya -> ${SITE_URL#https://}" >> "$GITHUB_STEP_SUMMARY"
+          echo "After DNS is configured, add bidaya.alqari.no in the Bidayah app Custom domains settings. No existing site or DNS record was changed." >> "$GITHUB_STEP_SUMMARY"

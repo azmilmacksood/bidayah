@@ -203,16 +203,24 @@ The script refuses to silently switch subscriptions; checks curriculum/build/lin
 The GitHub workflow builds and checks affected PRs without deploying them.
 Affected `main` pushes and manual runs of **Build and deploy Bidayah by Al-Qari**
 deploy the production artifact using `Azure/static-web-apps-deploy@v1`, just as
-the Quran workflow does. There is no `deploy` checkbox, Azure CLI login,
-federated-identity setup or subscription-level credential required by this workflow.
+the Quran workflow does. There is no `deploy` checkbox or new
+federated-identity setup.
 
-One app-specific repository secret is required:
+For provisioning and publication, the workflow can use the existing GitHub
+Azure connection, **`AZURE_CREDENTIALS_MASJID`**, at the owner's request. It
+creates/reuses only Bidayah's separate `rg-qaida-alqari` resource group and
+`qaida-alqari` Free Static Web App, then obtains that app's deployment token
+inside the job. The token is masked and never saved in the repository or
+published as an artifact. Existing Masjid, Quran and Al-Qari resources are not
+modified. Azure must grant this connection permission to create the resource
+group/app; a credential's presence alone does not establish those permissions.
+
+Alternatively, a site-specific repository secret takes precedence:
 **`BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN`**. Obtain it from **Manage deployment
-token** on Bidayah's own Azure Static Web App. A missing token explicitly fails
-manual publication instead of reporting a successful deployment. Until the token
-is configured, `main` pushes still run the build checks, skip the deployment job
-and show a **Website not published** warning/summary. Once configured, affected
-`main` pushes deploy automatically without another setting.
+token** on Bidayah's own Azure Static Web App. This route needs no Azure account
+login in the workflow. If neither connection is configured, manual publication
+fails explicitly, while `main` pushes run build checks with a
+**Website not published** warning and skip deployment.
 Never reuse `QURAN_AZURE_STATIC_WEB_APPS_API_TOKEN` or
 `ALQARI_AZURE_STATIC_WEB_APPS_API_TOKEN`: each uploads to its existing app,
 regardless of the workflow name, and would overwrite that site's content.
