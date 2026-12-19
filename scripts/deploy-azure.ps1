@@ -37,10 +37,34 @@ try {
     & $npm run lint
     if ($LASTEXITCODE -ne 0) { throw 'Lint failed. Nothing was deployed.' }
 
-    az group create --name $ResourceGroup --location westeurope --tags application=qaida-al-qari --output none
-    if ($LASTEXITCODE -ne 0) { throw 'Could not create the separate Bidayah resource group.' }
-    az staticwebapp create --name $AppName --resource-group $ResourceGroup --location westeurope --sku Free --output none
-    if ($LASTEXITCODE -ne 0) { throw "Could not create the Static Web App. The resource group '$ResourceGroup' may already have been created." }
+    $groupExists = az group exists --name $ResourceGroup --output tsv
+    if ($LASTEXITCODE -ne 0) { throw 'Could not check the Bidayah resource group. Verify subscription access before retrying.' }
+    if ($groupExists -eq 'false') {
+        az group create --name $ResourceGroup --location westeurope --tags application=qaida-al-qari --output none
+        if ($LASTEXITCODE -ne 0) { throw 'Could not create the separate Bidayah resource group.' }
+    } elseif ($groupExists -eq 'true') {
+        $otherResources = az resource list --resource-group $ResourceGroup `
+            --query "[?type!='Microsoft.Web/staticSites' || name!='$AppName'].id" --output tsv
+        if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the existing Bidayah resource group.' }
+        if (-not [string]::IsNullOrWhiteSpace(($otherResources -join "`n"))) {
+            throw 'The Bidayah resource group contains unrelated resources. No resources were changed.'
+        }
+    } else {
+        throw 'Azure returned an unexpected resource-group status. No resources were changed.'
+    }
+
+    $siteCount = az staticwebapp list --resource-group $ResourceGroup --query "[?name=='$AppName'] | length(@)" --output tsv
+    if ($LASTEXITCODE -ne 0) { throw 'Could not check for the existing Bidayah Static Web App.' }
+    if ($siteCount -eq '0') {
+        az staticwebapp create --name $AppName --resource-group $ResourceGroup --location westeurope --sku Free --output none
+        if ($LASTEXITCODE -ne 0) { throw "Could not create the Static Web App. The resource group '$ResourceGroup' may already have been created." }
+    } elseif ($siteCount -eq '1') {
+        $sku = az staticwebapp show --name $AppName --resource-group $ResourceGroup --query sku.name --output tsv
+        if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the existing Bidayah Static Web App plan.' }
+        if ($sku -ne 'Free') { throw 'The existing Bidayah app is not on the expected Free plan. No plan changes were made.' }
+    } else {
+        throw 'Azure returned an unexpected Static Web App count. No app was changed.'
+    }
 
     $token = az staticwebapp secrets list --name $AppName --resource-group $ResourceGroup --query properties.apiKey --output tsv
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($token)) {

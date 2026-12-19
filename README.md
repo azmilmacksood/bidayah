@@ -196,7 +196,7 @@ npm ci
 .\scripts\deploy-azure.ps1 -SubscriptionId <subscription-id>
 ```
 
-The script refuses to silently switch subscriptions; checks curriculum/build/lint; provisions the separate resource group; uploads `dist`; and verifies the returned public URL. Required permissions include creating the group and app. Errors explain if provisioned resources remain after an upload failure.
+The script refuses to silently switch subscriptions; checks curriculum/build/lint; provisions the separate resource group; uploads `dist`; and verifies the returned public URL. It reuses only Bidayah's own Free app, rejects unrelated group resources, and refuses to change an existing paid plan. Required permissions include creating the group and app. Errors explain if provisioned resources remain after an upload failure.
 
 ### GitHub deployment - the same pattern as quran.alqari.no
 
