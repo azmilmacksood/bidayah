@@ -1,0 +1,395 @@
+{
+  "generated": "2026-12-19T12:26:54.331Z",
+  "captureMethod": "Real Bidayah production web UI rendered in isolated Playwright Chromium contexts, matching the Mushaf generator. Not native-device screenshots. Windows WebKit was excluded because it dropped Quranic vowel marks in visual checks. Device frames and captions are marketing compositions, not hardware captures. Progress uses demonstration data; the user preview and its saved progress are untouched.",
+  "screenshots": [
+    {
+      "device": "iphone",
+      "label": "iPhone - Dynamic Island, medium",
+      "scene": "01-a-gentler-beginning",
+      "file": "screenshots/iphone/01-a-gentler-beginning.png",
+      "raw": "raw/iphone/01-a-gentler-beginning.png",
+      "width": 1206,
+      "height": 2622,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone",
+      "label": "iPhone - Dynamic Island, medium",
+      "scene": "02-one-sound-at-a-time",
+      "file": "screenshots/iphone/02-one-sound-at-a-time.png",
+      "raw": "raw/iphone/02-one-sound-at-a-time.png",
+      "width": 1206,
+      "height": 2622,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone",
+      "label": "iPhone - Dynamic Island, medium",
+      "scene": "03-build-any-word",
+      "file": "screenshots/iphone/03-build-any-word.png",
+      "raw": "raw/iphone/03-build-any-word.png",
+      "width": 1206,
+      "height": 2622,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone",
+      "label": "iPhone - Dynamic Island, medium",
+      "scene": "04-grow-into-verses",
+      "file": "screenshots/iphone/04-grow-into-verses.png",
+      "raw": "raw/iphone/04-grow-into-verses.png",
+      "width": 1206,
+      "height": 2622,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone",
+      "label": "iPhone - Dynamic Island, medium",
+      "scene": "05-celebrate-small-steps",
+      "file": "screenshots/iphone/05-celebrate-small-steps.png",
+      "raw": "raw/iphone/05-celebrate-small-steps.png",
+      "width": 1206,
+      "height": 2622,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone",
+      "label": "iPhone - Dynamic Island, medium",
+      "scene": "06-your-reading-comfort",
+      "file": "screenshots/iphone/06-your-reading-comfort.png",
+      "raw": "raw/iphone/06-your-reading-comfort.png",
+      "width": 1206,
+      "height": 2622,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone-large",
+      "label": "iPhone - Dynamic Island, large",
+      "scene": "01-a-gentler-beginning",
+      "file": "screenshots/iphone-large/01-a-gentler-beginning.png",
+      "raw": "raw/iphone-large/01-a-gentler-beginning.png",
+      "width": 1320,
+      "height": 2868,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone-large",
+      "label": "iPhone - Dynamic Island, large",
+      "scene": "02-one-sound-at-a-time",
+      "file": "screenshots/iphone-large/02-one-sound-at-a-time.png",
+      "raw": "raw/iphone-large/02-one-sound-at-a-time.png",
+      "width": 1320,
+      "height": 2868,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone-large",
+      "label": "iPhone - Dynamic Island, large",
+      "scene": "03-build-any-word",
+      "file": "screenshots/iphone-large/03-build-any-word.png",
+      "raw": "raw/iphone-large/03-build-any-word.png",
+      "width": 1320,
+      "height": 2868,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone-large",
+      "label": "iPhone - Dynamic Island, large",
+      "scene": "04-grow-into-verses",
+      "file": "screenshots/iphone-large/04-grow-into-verses.png",
+      "raw": "raw/iphone-large/04-grow-into-verses.png",
+      "width": 1320,
+      "height": 2868,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone-large",
+      "label": "iPhone - Dynamic Island, large",
+      "scene": "05-celebrate-small-steps",
+      "file": "screenshots/iphone-large/05-celebrate-small-steps.png",
+      "raw": "raw/iphone-large/05-celebrate-small-steps.png",
+      "width": 1320,
+      "height": 2868,
+      "engine": "chromium"
+    },
+    {
+      "device": "iphone-large",
+      "label": "iPhone - Dynamic Island, large",
+      "scene": "06-your-reading-comfort",
+      "file": "screenshots/iphone-large/06-your-reading-comfort.png",
+      "raw": "raw/iphone-large/06-your-reading-comfort.png",
+      "width": 1320,
+      "height": 2868,
+      "engine": "chromium"
+    },
+    {
+      "device": "ipad",
+      "label": "iPad - 13-inch",
+      "scene": "01-a-gentler-beginning",
+      "file": "screenshots/ipad/01-a-gentler-beginning.png",
+      "raw": "raw/ipad/01-a-gentler-beginning.png",
+      "width": 2064,
+      "height": 2752,
+      "engine": "chromium"
+    },
+    {
+      "device": "ipad",
+      "label": "iPad - 13-inch",
+      "scene": "02-one-sound-at-a-time",
+      "file": "screenshots/ipad/02-one-sound-at-a-time.png",
+      "raw": "raw/ipad/02-one-sound-at-a-time.png",
+      "width": 2064,
+      "height": 2752,
+      "engine": "chromium"
+    },
+    {
+      "device": "ipad",
+      "label": "iPad - 13-inch",
+      "scene": "03-build-any-word",
+      "file": "screenshots/ipad/03-build-any-word.png",
+      "raw": "raw/ipad/03-build-any-word.png",
+      "width": 2064,
+      "height": 2752,
+      "engine": "chromium"
+    },
+    {
+      "device": "ipad",
+      "label": "iPad - 13-inch",
+      "scene": "04-grow-into-verses",
+      "file": "screenshots/ipad/04-grow-into-verses.png",
+      "raw": "raw/ipad/04-grow-into-verses.png",
+      "width": 2064,
+      "height": 2752,
+      "engine": "chromium"
+    },
+    {
+      "device": "ipad",
+      "label": "iPad - 13-inch",
+      "scene": "05-celebrate-small-steps",
+      "file": "screenshots/ipad/05-celebrate-small-steps.png",
+      "raw": "raw/ipad/05-celebrate-small-steps.png",
+      "width": 2064,
+      "height": 2752,
+      "engine": "chromium"
+    },
+    {
+      "device": "ipad",
+      "label": "iPad - 13-inch",
+      "scene": "06-your-reading-comfort",
+      "file": "screenshots/ipad/06-your-reading-comfort.png",
+      "raw": "raw/ipad/06-your-reading-comfort.png",
+      "width": 2064,
+      "height": 2752,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-phone",
+      "label": "Android phone",
+      "scene": "01-a-gentler-beginning",
+      "file": "screenshots/android-phone/01-a-gentler-beginning.png",
+      "raw": "raw/android-phone/01-a-gentler-beginning.png",
+      "width": 1080,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-phone",
+      "label": "Android phone",
+      "scene": "02-one-sound-at-a-time",
+      "file": "screenshots/android-phone/02-one-sound-at-a-time.png",
+      "raw": "raw/android-phone/02-one-sound-at-a-time.png",
+      "width": 1080,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-phone",
+      "label": "Android phone",
+      "scene": "03-build-any-word",
+      "file": "screenshots/android-phone/03-build-any-word.png",
+      "raw": "raw/android-phone/03-build-any-word.png",
+      "width": 1080,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-phone",
+      "label": "Android phone",
+      "scene": "04-grow-into-verses",
+      "file": "screenshots/android-phone/04-grow-into-verses.png",
+      "raw": "raw/android-phone/04-grow-into-verses.png",
+      "width": 1080,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-phone",
+      "label": "Android phone",
+      "scene": "05-celebrate-small-steps",
+      "file": "screenshots/android-phone/05-celebrate-small-steps.png",
+      "raw": "raw/android-phone/05-celebrate-small-steps.png",
+      "width": 1080,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-phone",
+      "label": "Android phone",
+      "scene": "06-your-reading-comfort",
+      "file": "screenshots/android-phone/06-your-reading-comfort.png",
+      "raw": "raw/android-phone/06-your-reading-comfort.png",
+      "width": 1080,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet-7",
+      "label": "Android tablet - 7-inch",
+      "scene": "01-a-gentler-beginning",
+      "file": "screenshots/android-tablet-7/01-a-gentler-beginning.png",
+      "raw": "raw/android-tablet-7/01-a-gentler-beginning.png",
+      "width": 1200,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet-7",
+      "label": "Android tablet - 7-inch",
+      "scene": "02-one-sound-at-a-time",
+      "file": "screenshots/android-tablet-7/02-one-sound-at-a-time.png",
+      "raw": "raw/android-tablet-7/02-one-sound-at-a-time.png",
+      "width": 1200,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet-7",
+      "label": "Android tablet - 7-inch",
+      "scene": "03-build-any-word",
+      "file": "screenshots/android-tablet-7/03-build-any-word.png",
+      "raw": "raw/android-tablet-7/03-build-any-word.png",
+      "width": 1200,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet-7",
+      "label": "Android tablet - 7-inch",
+      "scene": "04-grow-into-verses",
+      "file": "screenshots/android-tablet-7/04-grow-into-verses.png",
+      "raw": "raw/android-tablet-7/04-grow-into-verses.png",
+      "width": 1200,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet-7",
+      "label": "Android tablet - 7-inch",
+      "scene": "05-celebrate-small-steps",
+      "file": "screenshots/android-tablet-7/05-celebrate-small-steps.png",
+      "raw": "raw/android-tablet-7/05-celebrate-small-steps.png",
+      "width": 1200,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet-7",
+      "label": "Android tablet - 7-inch",
+      "scene": "06-your-reading-comfort",
+      "file": "screenshots/android-tablet-7/06-your-reading-comfort.png",
+      "raw": "raw/android-tablet-7/06-your-reading-comfort.png",
+      "width": 1200,
+      "height": 1920,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet",
+      "label": "Android tablet - 10-inch",
+      "scene": "01-a-gentler-beginning",
+      "file": "screenshots/android-tablet/01-a-gentler-beginning.png",
+      "raw": "raw/android-tablet/01-a-gentler-beginning.png",
+      "width": 1600,
+      "height": 2560,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet",
+      "label": "Android tablet - 10-inch",
+      "scene": "02-one-sound-at-a-time",
+      "file": "screenshots/android-tablet/02-one-sound-at-a-time.png",
+      "raw": "raw/android-tablet/02-one-sound-at-a-time.png",
+      "width": 1600,
+      "height": 2560,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet",
+      "label": "Android tablet - 10-inch",
+      "scene": "03-build-any-word",
+      "file": "screenshots/android-tablet/03-build-any-word.png",
+      "raw": "raw/android-tablet/03-build-any-word.png",
+      "width": 1600,
+      "height": 2560,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet",
+      "label": "Android tablet - 10-inch",
+      "scene": "04-grow-into-verses",
+      "file": "screenshots/android-tablet/04-grow-into-verses.png",
+      "raw": "raw/android-tablet/04-grow-into-verses.png",
+      "width": 1600,
+      "height": 2560,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet",
+      "label": "Android tablet - 10-inch",
+      "scene": "05-celebrate-small-steps",
+      "file": "screenshots/android-tablet/05-celebrate-small-steps.png",
+      "raw": "raw/android-tablet/05-celebrate-small-steps.png",
+      "width": 1600,
+      "height": 2560,
+      "engine": "chromium"
+    },
+    {
+      "device": "android-tablet",
+      "label": "Android tablet - 10-inch",
+      "scene": "06-your-reading-comfort",
+      "file": "screenshots/android-tablet/06-your-reading-comfort.png",
+      "raw": "raw/android-tablet/06-your-reading-comfort.png",
+      "width": 1600,
+      "height": 2560,
+      "engine": "chromium"
+    }
+  ],
+  "nativeScreenshots": [
+    {
+      "file": "iphone-native-home.png",
+      "device": "iPhone 17 Pro Max",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "capture": "Actual Capacitor app in Apple iOS Simulator; not a physical device",
+      "width": 1320,
+      "height": 2868
+    },
+    {
+      "file": "ipad-native-home.png",
+      "device": "iPad Pro 13-inch (M5)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "capture": "Actual Capacitor app in Apple iOS Simulator; not a physical device",
+      "width": 2064,
+      "height": 2752
+    }
+  ],
+  "nativeProvenance": "native-ios/README.md",
+  "listingLengths": {
+    "name": 18,
+    "subtitle": 25,
+    "shortDescription": 74,
+    "promotionalText": 148,
+    "keywords": 84,
+    "description": 2437,
+    "whatsNew": 325,
+    "reviewNotes": 981
+  }
+}

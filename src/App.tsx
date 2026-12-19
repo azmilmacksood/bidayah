@@ -210,7 +210,7 @@ function App() {
         <div className="parent-notes">
           <h3>A slower beginning</h3>
           <p>{availableLessons.length} reading steps with {allExamples.length} Quran examples. Start with fatha only, then kasra, then dhamma. Progress through longer words and connected rules, then practise advanced words and short complete verses. The next lesson opens automatically after its last example.</p>
-          <p>Rules that cross a word boundary include two adjacent Quran words. Their recitation is greyed out: separate word clips do not model joined reading. Sentence practice also has no recitation; read these examples with a qualified teacher.</p>
+          <p>Rules that cross a word boundary include two adjacent Quran words. Their recitation is greyed out: separate word clips do not model joined reading. Sentence practice uses complete verse recordings by Sheikh Mahmoud Khalil Al-Husary (Muallim). Practise connected reading with a qualified teacher.</p>
           <p>Next records an example as read; it is not an assessment of pronunciation. Your percentage counts distinct rule examples read, not repeated taps. Mixed words and sentences are extra practice and do not affect it. The progress card shows the rule totals, with a celebration at each new 10% milestone. Save tricky words through Help. Progress stays on this device; export a backup in Settings to move it.</p>
           <h3>Listen with care</h3>
           <p>Word recordings use the Quran.com word-location convention, not the legacy API audio offsets, which can count pause symbols and point at a different word.</p>

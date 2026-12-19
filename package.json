@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "native:assets": "node scripts/native-assets.mjs",
     "native:check": "node scripts/check-native.mjs",
+    "screenshots:stores": "npm run build && node scripts/generate-store-assets.mjs",
     "native:sync": "npm run build && cap sync && node scripts/normalize-ios-paths.mjs",
     "android:sync": "npm run build && cap sync android",
     "android:open": "cap open android",

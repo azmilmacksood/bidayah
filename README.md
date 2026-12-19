@@ -84,9 +84,24 @@ Capacitor 8 Android and iOS projects bundle the self-contained `dist` folder loc
 - Swipes ignore controls, multi-touch and cancelled gestures. There is no invisible edge overlay.
 - LocalStorage backups must be exported/imported when moving from the website to a separately installed app.
 
-Separate GitHub workflows build Android APK/AAB and iOS simulator/App Store artifacts without reusing Mushaf signing secrets. See [native builds and store-signing setup](android/NATIVE_BUILD.md) for toolchains, commands, `BIDAYAH_*` secrets, version tags and opt-in TestFlight upload.
+Separate GitHub workflows build Android APK/AAB and iOS simulator/App Store artifacts. At the owner's request, they reuse Mushaf's Android upload key and account-level Apple credentials, while preserving Bidayah's separate app identity and requiring its own Apple provisioning profile. See [native builds and store-signing setup](android/NATIVE_BUILD.md) for toolchains, commands, version tags and opt-in TestFlight upload.
 
 Browser automation covers Chromium and iPhone-emulated WebKit. It is not physical-device certification: verify notches, Android Back, audio interruption/resume, HTTPS recordings, rotation and accessibility on actual Android/iPhone devices before store submission. iOS compilation needs macOS/Xcode; signed releases need the owner's Play/App Store accounts and provisioning.
+
+## Store screenshots and publishing material
+
+The [publishing pack](app-store/README.md) contains six scenes for each of two
+iPhone sizes, iPad and Android phone/7-inch/10-inch tablet slots, raw captures,
+listing copy, store icons, a Play feature graphic and privacy/support drafts.
+Regenerate with `npm run screenshots:stores`.
+
+Like Mushaf's generator, the marketing compositions use the real production
+UI in isolated Chromium contexts. Windows Playwright WebKit was excluded from
+artwork generation after visual checks found missing Quranic vowel marks;
+passing its interaction/layout tests does not certify Arabic font rendering.
+The iOS workflow's optional `capture_screenshots` development dispatch launches
+the actual Capacitor app in iPhone/iPad simulators for native home-screen
+captures. Neither method replaces physical-device and accessibility review.
 
 ## A gradual course with longer words
 

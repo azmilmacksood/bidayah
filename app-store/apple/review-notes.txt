@@ -1,0 +1,7 @@
+Bidayah is a Quran-reading practice app. No login, purchase, subscription or demo credentials are required.
+
+Start on Fatha, then use Lessons to open any section; lessons are not paywalled or locked. Use Help with this word to reveal transliteration and the letter builder. In Sentences, Help with these words lets you select and build each word independently. Audio needs internet. Two-word connected-rule excerpts intentionally have disabled audio; Sentences use complete Husary Muallim recordings.
+
+Next records reading completion only, not pronunciation accuracy. Mixed words and sentences do not contribute to the rule-completion percentage. Progress, preferences and saved practice stay on-device, with backup import/export in Settings. No microphone or speech-recognition permission is requested.
+
+The app supports iPhone/iPad and Android phones/tablets. External Quran source links are in parent/teacher details. Please assess the submitted build, not only the web preview.
