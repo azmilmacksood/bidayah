@@ -2,6 +2,9 @@ import copy
 import datetime
 import importlib.util
 import pathlib
+import re
+import subprocess
+import textwrap
 import unittest
 
 spec = importlib.util.spec_from_file_location("ios_signing", pathlib.Path(__file__).with_name("ios-signing.py"))
@@ -10,6 +13,15 @@ spec.loader.exec_module(signing)
 
 
 class SigningProfileTests(unittest.TestCase):
+    def test_workflow_shell_blocks_parse(self):
+        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        scripts = re.findall(r"(?m)^        run: \|\n((?:          [^\n]*\n|\n)+)", workflow.read_text(encoding="utf-8"))
+        self.assertTrue(scripts, "No workflow shell blocks were checked")
+        for index, script in enumerate(scripts):
+            with self.subTest(block=index + 1):
+                result = subprocess.run(["bash", "-n"], input=textwrap.dedent(script), text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
     def setUp(self):
         self.profile = {
             "TeamIdentifier": ["BIDAYAH123"],

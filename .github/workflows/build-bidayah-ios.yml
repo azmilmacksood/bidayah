@@ -109,7 +109,7 @@ jobs:
         run: |
           : "${CERTIFICATE_BASE64:?Set IOS_BUILD_CERTIFICATE_BASE64}"
           : "${P12_PASSWORD:?Set IOS_P12_PASSWORD}"
-          : "${PROFILE_BASE64:?Create an App Store profile for com.alqari.bidayah using the shared distribution certificate and set BIDAYAH_IOS_PROVISION_PROFILE_BASE64. Mushaf's app-specific profile cannot be reused.}"
+          : "${PROFILE_BASE64:?Create an App Store profile for com.alqari.bidayah using the shared distribution certificate and set BIDAYAH_IOS_PROVISION_PROFILE_BASE64. The Mushaf app-specific profile cannot be reused.}"
           : "${KEYCHAIN_PASSWORD:?Set IOS_KEYCHAIN_PASSWORD}"
           : "${BIDAYAH_IOS_TEAM_ID:?Set IOS_TEAM_ID}"
           umask 077
