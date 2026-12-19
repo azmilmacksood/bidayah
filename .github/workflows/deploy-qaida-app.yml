@@ -11,11 +11,6 @@ on:
       - 'qaida-app/**'
       - '.github/workflows/deploy-qaida-app.yml'
   workflow_dispatch:
-    inputs:
-      deploy:
-        description: 'Create a separate Bidayah resource group and publish to Azure'
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -27,8 +22,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy_ready: ${{ steps.deployment.outputs.ready }}
     steps:
       - uses: actions/checkout@v5
+      - name: Check Bidayah deployment configuration
+        id: deployment
+        if: github.event_name != 'pull_request'
+        env:
+          DEPLOYMENT_TOKEN: ${{ secrets.BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          if [ -n "$DEPLOYMENT_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "::error::Set BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN to the deployment token from Bidayah's own Azure Static Web App. Do not reuse the Quran or Al-Qari site token. No deployment was attempted."
+            exit 1
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Bidayah deployment is not configured. This run checks the build only; no website is published."
+            echo "### Website not published" >> "$GITHUB_STEP_SUMMARY"
+            echo "Set BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN from Bidayah's own Azure Static Web App, then run this workflow manually. Do not reuse another site's token." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -53,60 +67,30 @@ jobs:
           retention-days: 7
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    if: github.event_name != 'pull_request' && needs.build.outputs.deploy_ready == 'true'
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     steps:
-      - name: Check Bidayah-specific Azure connection
-        env:
-          CLIENT_ID: ${{ secrets.QAIDA_AZURE_CLIENT_ID }}
-          TENANT_ID: ${{ secrets.QAIDA_AZURE_TENANT_ID }}
-          SUBSCRIPTION_ID: ${{ secrets.QAIDA_AZURE_SUBSCRIPTION_ID }}
-        run: |
-          if [ -z "$CLIENT_ID" ] || [ -z "$TENANT_ID" ] || [ -z "$SUBSCRIPTION_ID" ]; then
-            echo "::error::Configure QAIDA_AZURE_CLIENT_ID, QAIDA_AZURE_TENANT_ID and QAIDA_AZURE_SUBSCRIPTION_ID for an Azure federated identity first. No Azure resource changes were attempted."
-            exit 1
-          fi
-      - uses: azure/login@v2
-        with:
-          client-id: ${{ secrets.QAIDA_AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.QAIDA_AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.QAIDA_AZURE_SUBSCRIPTION_ID }}
       - uses: actions/download-artifact@v4
         with:
           name: qaida-dist
           path: qaida-dist
-      - name: Provision separate Bidayah resource group and Free Static Web App
-        id: azure
-        shell: bash
-        run: |
-          set -euo pipefail
-          az group create --name rg-qaida-alqari --location westeurope --tags application=qaida-al-qari --output none
-          az staticwebapp create --name qaida-alqari --resource-group rg-qaida-alqari --location westeurope --sku Free --output none
-          TOKEN=$(az staticwebapp secrets list --name qaida-alqari --resource-group rg-qaida-alqari --query properties.apiKey --output tsv)
-          if [ -z "$TOKEN" ]; then
-            echo "::error::Azure did not return a deployment token."
-            exit 1
-          fi
-          echo "::add-mask::$TOKEN"
-          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
-          HOSTNAME=$(az staticwebapp show --name qaida-alqari --resource-group rg-qaida-alqari --query defaultHostname --output tsv)
-          echo "url=https://$HOSTNAME" >> "$GITHUB_OUTPUT"
-      - name: Publish production app
+      - name: Deploy to Azure Static Web Apps
+        id: publish
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ steps.azure.outputs.token }}
+          azure_static_web_apps_api_token: ${{ secrets.BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN }}
           action: upload
           app_location: qaida-dist
           skip_app_build: true
           skip_api_build: true
       - name: Verify published site
         env:
-          SITE_URL: ${{ steps.azure.outputs.url }}
+          SITE_URL: ${{ steps.publish.outputs.static_web_app_url }}
         run: |
-          curl --fail --retry 5 --retry-delay 10 "$SITE_URL" | grep -q 'data-app="qaida-al-qari"'
+          set -euo pipefail
+          : "${SITE_URL:?Azure did not return the deployed site URL}"
+          curl --fail --retry 5 --retry-delay 10 --connect-timeout 10 --max-time 60 "$SITE_URL" | grep -q 'data-app="qaida-al-qari"'
           echo "### Bidayah by Al-Qari" >> "$GITHUB_STEP_SUMMARY"
-          echo "Published to $SITE_URL in the separate resource group rg-qaida-alqari." >> "$GITHUB_STEP_SUMMARY"
+          echo "App content published and verified at $SITE_URL." >> "$GITHUB_STEP_SUMMARY"
+          echo "Custom domain: https://bidaya.alqari.no. DNS and the Azure custom-domain binding must be configured separately; this site-scoped token does not grant subscription or DNS administration." >> "$GITHUB_STEP_SUMMARY"

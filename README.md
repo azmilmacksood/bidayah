@@ -198,4 +198,49 @@ npm ci
 
 The script refuses to silently switch subscriptions; checks curriculum/build/lint; provisions the separate resource group; uploads `dist`; and verifies the returned public URL. Required permissions include creating the group and app. Errors explain if provisioned resources remain after an upload failure.
 
-The GitHub workflow builds affected PRs/main pushes. Publishing requires an explicit manual dispatch with `deploy` enabled and a dedicated Azure federated identity configured through `QAIDA_AZURE_CLIENT_ID`, `QAIDA_AZURE_TENANT_ID` and `QAIDA_AZURE_SUBSCRIPTION_ID`. No other application's credentials are borrowed. `public/staticwebapp.config.json` supplies security headers, static asset caching and SPA fallback.
+### GitHub deployment - the same pattern as quran.alqari.no
+
+The GitHub workflow builds and checks affected PRs without deploying them.
+Affected `main` pushes and manual runs of **Build and deploy Bidayah by Al-Qari**
+deploy the production artifact using `Azure/static-web-apps-deploy@v1`, just as
+the Quran workflow does. There is no `deploy` checkbox, Azure CLI login,
+federated-identity setup or subscription-level credential required by this workflow.
+
+One app-specific repository secret is required:
+**`BIDAYAH_AZURE_STATIC_WEB_APPS_API_TOKEN`**. Obtain it from **Manage deployment
+token** on Bidayah's own Azure Static Web App. A missing token explicitly fails
+manual publication instead of reporting a successful deployment. Until the token
+is configured, `main` pushes still run the build checks, skip the deployment job
+and show a **Website not published** warning/summary. Once configured, affected
+`main` pushes deploy automatically without another setting.
+Never reuse `QURAN_AZURE_STATIC_WEB_APPS_API_TOKEN` or
+`ALQARI_AZURE_STATIC_WEB_APPS_API_TOKEN`: each uploads to its existing app,
+regardless of the workflow name, and would overwrite that site's content.
+
+If Bidayah's Azure resource does not exist yet, create a **Static Web App**
+in the intended subscription, using the separate resource group
+`rg-qaida-alqari`, name `qaida-alqari`, Free plan, and deployment source **Other**.
+The authenticated CLI script above is an alternative way to create it.
+Provisioning a new resource is a one-time Azure account operation; the
+site-specific deployment token only publishes to an existing resource.
+
+### Custom domain - bidaya.alqari.no
+
+The requested web address is **https://bidaya.alqari.no** (without the final
+`h` in the subdomain); the app name remains Bidayah.
+
+1. In Bidayah's Azure Static Web App, copy its actual default hostname.
+   Do not copy Quran's `orange-forest-06e91030f.7.azurestaticapps.net`.
+2. At the DNS provider for `alqari.no`, add a **CNAME** with host **`bidaya`**
+   targeting Bidayah's default `*.azurestaticapps.net` hostname.
+3. In Bidayah's **Custom domains**, add `bidaya.alqari.no` and complete Azure's
+   validation. Add any verification record shown by Azure if requested.
+   Wait for the domain and managed HTTPS certificate to become active.
+4. Run the workflow and verify that `https://bidaya.alqari.no` serves Bidayah,
+   not the Quran or landing-page app. The workflow separately verifies the
+   default Azure URL and reports it in its summary.
+
+The website's DNS/custom-domain setup is separate from Apple signing and
+TestFlight. No existing Al-Qari/Quran app, deployment token or DNS record needs
+to change. `public/staticwebapp.config.json` supplies security headers, static
+asset caching and SPA fallback.
