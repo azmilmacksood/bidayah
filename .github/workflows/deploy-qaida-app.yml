@@ -1,0 +1,112 @@
+name: Build and deploy Bidayah by Al-Qari
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'qaida-app/**'
+      - '.github/workflows/deploy-qaida-app.yml'
+  pull_request:
+    paths:
+      - 'qaida-app/**'
+      - '.github/workflows/deploy-qaida-app.yml'
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Create a separate Bidayah resource group and publish to Azure'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qaida-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qaida-app/package-lock.json
+      - name: Install, check curriculum, lint and build
+        working-directory: qaida-app
+        run: |
+          npm ci
+          npm test
+          npm run lint
+          npm run build
+      - name: Check desktop and mobile learning flows
+        working-directory: qaida-app
+        run: |
+          npx playwright install --with-deps chromium webkit
+          npm run test:e2e -- --workers=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qaida-dist
+          path: qaida-app/dist
+          retention-days: 7
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check Bidayah-specific Azure connection
+        env:
+          CLIENT_ID: ${{ secrets.QAIDA_AZURE_CLIENT_ID }}
+          TENANT_ID: ${{ secrets.QAIDA_AZURE_TENANT_ID }}
+          SUBSCRIPTION_ID: ${{ secrets.QAIDA_AZURE_SUBSCRIPTION_ID }}
+        run: |
+          if [ -z "$CLIENT_ID" ] || [ -z "$TENANT_ID" ] || [ -z "$SUBSCRIPTION_ID" ]; then
+            echo "::error::Configure QAIDA_AZURE_CLIENT_ID, QAIDA_AZURE_TENANT_ID and QAIDA_AZURE_SUBSCRIPTION_ID for an Azure federated identity first. No Azure resource changes were attempted."
+            exit 1
+          fi
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.QAIDA_AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.QAIDA_AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.QAIDA_AZURE_SUBSCRIPTION_ID }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: qaida-dist
+          path: qaida-dist
+      - name: Provision separate Bidayah resource group and Free Static Web App
+        id: azure
+        shell: bash
+        run: |
+          set -euo pipefail
+          az group create --name rg-qaida-alqari --location westeurope --tags application=qaida-al-qari --output none
+          az staticwebapp create --name qaida-alqari --resource-group rg-qaida-alqari --location westeurope --sku Free --output none
+          TOKEN=$(az staticwebapp secrets list --name qaida-alqari --resource-group rg-qaida-alqari --query properties.apiKey --output tsv)
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Azure did not return a deployment token."
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+          HOSTNAME=$(az staticwebapp show --name qaida-alqari --resource-group rg-qaida-alqari --query defaultHostname --output tsv)
+          echo "url=https://$HOSTNAME" >> "$GITHUB_OUTPUT"
+      - name: Publish production app
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.azure.outputs.token }}
+          action: upload
+          app_location: qaida-dist
+          skip_app_build: true
+          skip_api_build: true
+      - name: Verify published site
+        env:
+          SITE_URL: ${{ steps.azure.outputs.url }}
+        run: |
+          curl --fail --retry 5 --retry-delay 10 "$SITE_URL" | grep -q 'data-app="qaida-al-qari"'
+          echo "### Bidayah by Al-Qari" >> "$GITHUB_STEP_SUMMARY"
+          echo "Published to $SITE_URL in the separate resource group rg-qaida-alqari." >> "$GITHUB_STEP_SUMMARY"

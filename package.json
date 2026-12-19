@@ -1,0 +1,51 @@
+{
+  "name": "qaida-al-qari",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview --host 127.0.0.1",
+    "curriculum:generate": "node scripts/generate-curriculum.mjs",
+    "test": "node --test scripts/curriculum.test.mjs",
+    "test:e2e": "playwright test",
+    "native:assets": "node scripts/native-assets.mjs",
+    "native:check": "node scripts/check-native.mjs",
+    "native:sync": "npm run build && cap sync && node scripts/normalize-ios-paths.mjs",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "ios:sync": "npm run build && cap sync ios && node scripts/normalize-ios-paths.mjs",
+    "ios:open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.3.3",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/core": "8.3.3",
+    "@capacitor/ios": "8.3.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.3",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.60.0",
+    "@tailwindcss/vite": "^4.2.4",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.2.4",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.2",
+    "vite": "^8.0.10"
+  }
+}

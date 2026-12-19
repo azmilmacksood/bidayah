@@ -1,0 +1,137 @@
+name: Build Bidayah Android App
+
+on:
+  pull_request:
+    paths:
+      - 'qaida-app/**'
+      - '.github/workflows/build-bidayah-android.yml'
+  push:
+    branches: ['**']
+    tags: ['bidayah-v*']
+    paths:
+      - 'qaida-app/**'
+      - '.github/workflows/build-bidayah-android.yml'
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: Build type
+        required: true
+        default: development
+        type: choice
+        options: [development, release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bidayah-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RELEASE_BUILD: ${{ startsWith(github.ref, 'refs/tags/bidayah-v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: qaida-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qaida-app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and sync Android
+        run: |
+          npm run android:sync
+          npm run native:check
+
+      - name: Set application version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF" == refs/tags/bidayah-v* && "${GITHUB_REF#refs/tags/bidayah-v}" != "$VERSION" ]]; then
+            echo "::error::Release tag must match qaida-app/package.json version ($VERSION)"
+            exit 1
+          fi
+          echo "BIDAYAH_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build debug APK
+        if: env.RELEASE_BUILD != 'true'
+        working-directory: qaida-app/android
+        run: bash ./gradlew --no-daemon assembleDebug
+
+      - name: Upload debug APK
+        if: env.RELEASE_BUILD != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bidayah-debug-apk
+          path: qaida-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Decode Bidayah signing key
+        if: env.RELEASE_BUILD == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.BIDAYAH_ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.BIDAYAH_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEY_PASSWORD }}
+        run: |
+          : "${KEYSTORE_BASE64:?Set BIDAYAH_ANDROID_KEYSTORE_BASE64}"
+          : "${KEYSTORE_PASSWORD:?Set BIDAYAH_ANDROID_KEYSTORE_PASSWORD}"
+          : "${KEY_ALIAS:?Set BIDAYAH_ANDROID_KEY_ALIAS}"
+          : "${KEY_PASSWORD:?Set BIDAYAH_ANDROID_KEY_PASSWORD}"
+          umask 077
+          mkdir -p .native-signing
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > .native-signing/bidayah.keystore
+
+      - name: Build signed Play Store bundle
+        if: env.RELEASE_BUILD == 'true'
+        working-directory: qaida-app/android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.BIDAYAH_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.BIDAYAH_ANDROID_KEY_PASSWORD }}
+        run: |
+          bash ./gradlew --no-daemon bundleRelease \
+            "-PbidayahVersionCode=$GITHUB_RUN_NUMBER" \
+            "-PbidayahVersionName=$BIDAYAH_VERSION" \
+            "-Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/qaida-app/.native-signing/bidayah.keystore" \
+            "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD" \
+            "-Pandroid.injected.signing.key.alias=$KEY_ALIAS" \
+            "-Pandroid.injected.signing.key.password=$KEY_PASSWORD"
+          jarsigner -verify -strict \
+            -keystore "$GITHUB_WORKSPACE/qaida-app/.native-signing/bidayah.keystore" \
+            -storepass:env KEYSTORE_PASSWORD \
+            app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+
+      - name: Upload release AAB
+        if: env.RELEASE_BUILD == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bidayah-release-aab
+          path: qaida-app/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Remove signing material
+        if: always() && env.RELEASE_BUILD == 'true'
+        run: rm -rf .native-signing

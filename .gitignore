@@ -1,0 +1,16 @@
+node_modules
+dist
+playwright-report
+test-results
+.corpus
+*.local
+
+# Native build output and local signing material
+*.keystore
+*.jks
+*.p12
+*.p8
+*.mobileprovision
+.native-signing/
+native-build/
+__pycache__/
