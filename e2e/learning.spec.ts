@@ -42,7 +42,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('the reading screen is quiet: one word, listening and one help action', async ({ page }) => {
-  await expect(page).toHaveTitle('Bidayah by Al-Qari — Small steps. Beautiful beginnings.')
+  await expect(page).toHaveTitle('Bidayah by Al-Qari — Learn Quran, step by step')
   await expect(page.locator('.reader-brand')).toHaveText('Bidayah by Al-Qari')
   const brand = page.getByRole('img', { name: 'Bidayah in Arabic', exact: true })
   await expect(brand).toBeVisible()
