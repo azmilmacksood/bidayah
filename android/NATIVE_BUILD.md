@@ -6,6 +6,11 @@ distinct from Mushaf's `com.alqari.quran`. Launcher name: **Bidayah**; web brand
 `qaida-al-qari`. Do not add a production `server.url`, mixed content, or
 cleartext transport exemptions.
 
+Capacitor's `appName`, both Android label resources, and iOS
+`CFBundleDisplayName` / `CFBundleName` must remain **Bidayah**.
+`native:check` verifies those names after synchronization. Store listing titles
+and the in-app brand may still say **Bidayah by Al-Qari**.
+
 ## Toolchain and local commands
 
 - Node 22.12+ and npm; run `npm ci` in `qaida-app`.

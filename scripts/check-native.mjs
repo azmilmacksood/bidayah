@@ -25,6 +25,12 @@ assert.equal(config.server?.allowNavigation, undefined, 'External sites must not
 assert.ok(!config.server?.iosScheme || config.server.iosScheme === 'capacitor', 'Preserve the supported iOS local scheme')
 
 const manifest = await text('android/app/src/main/AndroidManifest.xml')
+assert.match(manifest, /android:label="@string\/app_name"/)
+assert.match(manifest, /android:label="@string\/title_activity_main"/)
+const strings = await text('android/app/src/main/res/values/strings.xml')
+for (const key of ['app_name', 'title_activity_main']) {
+  assert.match(strings, new RegExp(`<string name="${key}">Bidayah</string>`))
+}
 assert.match(manifest, /android:icon="@mipmap\/ic_launcher"/)
 assert.match(manifest, /android:roundIcon="@mipmap\/ic_launcher_round"/)
 assert.match(manifest, /android:theme="@style\/AppTheme.NoActionBarLaunch"/)
@@ -39,6 +45,7 @@ assert.equal([...project.matchAll(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/g)].leng
 for (const [, identifier] of project.matchAll(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/g)) assert.equal(identifier, appId)
 const plist = await text('ios/App/App/Info.plist')
 assert.match(plist, /<key>CFBundleDisplayName<\/key>\s*<string>Bidayah<\/string>/)
+assert.match(plist, /<key>CFBundleName<\/key>\s*<string>Bidayah<\/string>/)
 assert.doesNotMatch(plist, /NSAllowsArbitraryLoads|NSMicrophoneUsageDescription|NSSpeechRecognitionUsageDescription/)
 const swift = await text('ios/App/CapApp-SPM/Package.swift')
 assert.doesNotMatch(swift, /path: "[^"]*\\/, 'Run scripts/normalize-ios-paths.mjs after syncing on Windows')
