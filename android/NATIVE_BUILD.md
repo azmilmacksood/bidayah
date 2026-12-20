@@ -16,7 +16,7 @@ and the in-app brand may still say **Bidayah by Al-Qari**.
 - Node 22.12+ and npm; run `npm ci` in `qaida-app`.
 - Android: Java 21, Android Studio/SDK platform 36, Build Tools 36.0.0.
   Minimum device version: Android 7 (API 24).
-- iOS: macOS, Xcode 26+, command-line tools and Swift Package Manager.
+- iOS: macOS, stable Xcode 27.2, command-line tools and Swift Package Manager.
   Minimum device version: iOS 16.4, matching the web bundle's Safari baseline
   and CSS container-query typography. Android requires an updated Chromium
   WebView (111+). CocoaPods is not used.
@@ -45,6 +45,14 @@ The separate `build-bidayah-android.yml` and `build-bidayah-ios.yml` workflows
 build development artifacts for scoped pull requests and branch pushes,
 including `main`, so native compilation is checked before integration.
 Manual dispatch supports `development` or `release`.
+The iOS workflow uses GitHub's `xcode-27` Apple silicon runner and explicitly
+selects stable Xcode 27.2, not the newest installed release candidate. It checks
+both device and simulator SDKs are 27 or newer, then verifies `DTSDKName` in the
+compiled app before exporting or uploading. The selected SDKs are recorded in
+the run summary. This changes the build SDK, not the minimum supported iOS 16.4.
+An existing TestFlight/App Store build cannot be upgraded in place: run a new
+manual release with `upload_to_testflight` enabled and select the new processed
+build in App Store Connect. Record and test that exact build on physical devices.
 Tags use **`bidayah-v<package-version>`**, e.g. `bidayah-v1.0.0`, and build signed
 store artifacts. They do not use Mushaf's `v*` release tags.
 The package version supplies the release marketing version; each workflow's

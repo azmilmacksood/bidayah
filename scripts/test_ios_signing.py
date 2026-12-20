@@ -3,6 +3,7 @@ import datetime
 import importlib.util
 import os
 import pathlib
+import plistlib
 import re
 import subprocess
 import tempfile
@@ -15,6 +16,72 @@ spec.loader.exec_module(signing)
 
 
 class SigningProfileTests(unittest.TestCase):
+    def test_workflow_rejects_old_device_or_simulator_sdk(self):
+        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        source = workflow.read_text(encoding="utf-8")
+        self.assertIn("runs-on: xcode-27", source)
+        match = re.search(
+            r"(?ms)^      - name: Select Xcode 27.2 and verify iOS SDKs\n"
+            r"        run: \|\n((?:          [^\n]*\n|\n)+)", source,
+        )
+        self.assertIsNotNone(match)
+        script = textwrap.dedent(match.group(1))
+        for device, simulator, success in [
+            ("27.2", "27.2", True), ("26.2", "27.2", False), ("27.2", "26.2", False),
+            ("", "27.2", False), ("27.2", "unknown", False),
+        ]:
+            with self.subTest(device=device, simulator=simulator), tempfile.TemporaryDirectory() as directory:
+                pathlib.Path(directory, "Xcode_27.2.app").mkdir()
+                mocks = """
+                    sudo() { return 0; }
+                    xcodebuild() { printf 'Xcode 27.2\\nBuild version 27B52\\n'; }
+                    xcrun() {
+                      if [ "$2" = iphoneos ]; then echo "$DEVICE_SDK"; else echo "$SIMULATOR_SDK"; fi
+                    }
+                """
+                env = {**os.environ, "DEVICE_SDK": device, "SIMULATOR_SDK": simulator,
+                       "GITHUB_STEP_SUMMARY": "summary.txt"}
+                result = subprocess.run(
+                    ["bash", "-e", "-o", "pipefail", "-c", textwrap.dedent(mocks) + script.replace("/Applications/", "./")],
+                    cwd=directory, env=env, text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+                if success:
+                    self.assertIn("iphoneos SDK: 27.2", pathlib.Path(directory, "summary.txt").read_text())
+                else:
+                    self.assertIn("SDK 27 or newer is required", result.stdout)
+
+    def test_workflow_verifies_sdk_in_compiled_app(self):
+        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        match = re.search(
+            r"(?ms)^          python3 <<'PY'\n(.*?)^          PY$", workflow.read_text(encoding="utf-8"),
+        )
+        self.assertIsNotNone(match)
+        script = textwrap.dedent(match.group(1))
+        for sdk, success in [
+            ("iphoneos27.2", True), ("iphonesimulator27.2", True),
+            ("iphoneos26.2", False), ("iphonesimulator26.2", False), ("", False),
+        ]:
+            with self.subTest(sdk=sdk), tempfile.TemporaryDirectory() as directory:
+                app = pathlib.Path(directory, "App.app")
+                app.mkdir()
+                (app / "LaunchScreen.storyboardc").mkdir()
+                (app / "Info.plist").write_bytes(plistlib.dumps({
+                    "CFBundleIdentifier": "com.alqari.bidayah", "CFBundleDisplayName": "Bidayah",
+                    "DTSDKName": sdk, "UILaunchStoryboardName": "LaunchScreen",
+                }))
+                pathlib.Path(directory, "native-build").mkdir()
+                pathlib.Path(directory, "native-build", "compiled-assets.json").write_text(
+                    '[{"Name":"Splash"},{"Name":"AppIcon"}]', encoding="utf-8",
+                )
+                result = subprocess.run(
+                    [os.sys.executable, "-c", script], cwd=directory,
+                    env={**os.environ, "BIDAYAH_BUILT_APP": str(app)}, text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+                if not success:
+                    self.assertIn("Built app must use iOS SDK 27 or newer", result.stderr)
+
     def test_workflow_shell_blocks_parse(self):
         workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
         scripts = re.findall(r"(?m)^        run: \|\n((?:          [^\n]*\n|\n)+)", workflow.read_text(encoding="utf-8"))

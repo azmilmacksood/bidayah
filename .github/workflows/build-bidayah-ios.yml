@@ -37,7 +37,7 @@ concurrency:
 
 jobs:
   build-ios:
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 35
     env:
       RELEASE_BUILD: ${{ startsWith(github.ref, 'refs/tags/bidayah-v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') }}
@@ -55,14 +55,26 @@ jobs:
           cache: npm
           cache-dependency-path: qaida-app/package-lock.json
 
-      - name: Select Xcode 26 or newer
+      - name: Select Xcode 27.2 and verify iOS SDKs
         run: |
-          XCODE=$(find /Applications -maxdepth 1 -name 'Xcode_*.app' | sort -V | tail -1)
-          test -n "$XCODE"
+          XCODE=/Applications/Xcode_27.2.app
+          if [ ! -d "$XCODE" ]; then
+            echo "::error::Stable Xcode 27.2 is required on the xcode-27 runner."
+            exit 1
+          fi
           sudo xcode-select --switch "$XCODE/Contents/Developer"
           xcodebuild -version
           MAJOR=$(xcodebuild -version | head -1 | awk '{print $2}' | cut -d. -f1)
-          test "$MAJOR" -ge 26
+          test "$MAJOR" -ge 27
+          for SDK in iphoneos iphonesimulator; do
+            SDK_VERSION=$(xcrun --sdk "$SDK" --show-sdk-version)
+            if [[ ! "$SDK_VERSION" =~ ^[0-9]+(\.[0-9]+)*$ ]] || [ "${SDK_VERSION%%.*}" -lt 27 ]; then
+              echo "::error::$SDK SDK 27 or newer is required; found $SDK_VERSION."
+              exit 1
+            fi
+            echo "$SDK SDK: $SDK_VERSION"
+            echo "- $SDK SDK: $SDK_VERSION (Xcode 27.2)" >> "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: Install dependencies
         run: npm ci
@@ -149,12 +161,16 @@ jobs:
         run: |
           xcrun assetutil --info "$BIDAYAH_BUILT_APP/Assets.car" > native-build/compiled-assets.json
           python3 <<'PY'
-          import json, os, pathlib, plistlib
+          import json, os, pathlib, plistlib, re
           app = pathlib.Path(os.environ["BIDAYAH_BUILT_APP"])
           with (app / "Info.plist").open("rb") as file:
               info = plistlib.load(file)
           assert info["CFBundleIdentifier"] == "com.alqari.bidayah", "Wrong bundle identifier"
           assert info["CFBundleDisplayName"] == "Bidayah", "Wrong installed-app name"
+          sdk = info.get("DTSDKName", "")
+          sdk_match = re.fullmatch(r"iphone(?:os|simulator)(\d+)(?:\.\d+)*", sdk)
+          assert sdk_match and int(sdk_match[1]) >= 27, f"Built app must use iOS SDK 27 or newer; found {sdk!r}"
+          print("Verified built-app SDK:", sdk)
           assert info["UILaunchStoryboardName"] == "LaunchScreen", "Wrong launch screen"
           storyboards = [app / "LaunchScreen.storyboardc", *app.glob("*.lproj/LaunchScreen.storyboardc")]
           assert any(path.is_dir() for path in storyboards), "Launch screen is missing from the app"
