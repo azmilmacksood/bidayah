@@ -75,7 +75,7 @@ negative, non-integer and overflowing values fail explicitly. The maximum is
 build in each store before replacing a workflow or building locally.
 
 Migration verification uses manual `build_type: release` for Android and
-`build_type: release`, `upload_to_testflight: false`, `capture_screenshots: false`
+`build_type: release`, `upload_to_testflight: false`
 for iOS. These produce signed GitHub artifacts without submitting to either
 store. Do not create a release tag just to verify migration.
 
@@ -127,15 +127,8 @@ must have access to Bidayah's new App Store Connect record):
 
 No Azure deployment is performed by either native workflow.
 
-### Native iOS screenshot check
-
-Manually run the iOS workflow with `build_type: development` and
-`capture_screenshots: true`. It boots CI-owned iPhone Pro Max and 13-inch iPad
-simulators, installs/launches the built Capacitor app, captures the actual
-home screens and uploads `bidayah-ios-native-screenshots`. Device/runtime
-details accompany the PNGs. No distribution profile is needed for simulators.
-These are native simulator captures, not physical-device tests or the
-six-scene branded compositions in `app-store/`.
+Screenshot capture is not part of native build or release workflows.
+The store artwork generator is a separate, manually invoked tool.
 
 ## Artwork and Mushaf configuration parity
 

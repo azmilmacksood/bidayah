@@ -17,10 +17,6 @@ on:
         description: Upload release to App Store Connect/TestFlight (release only)
         default: true
         type: boolean
-      capture_screenshots:
-        description: Capture the native home screen on iPhone and iPad simulators (development only)
-        default: false
-        type: boolean
 
 permissions:
   contents: read
@@ -182,19 +178,6 @@ jobs:
           assert "Splash" in names, "Branded splash is missing from the compiled asset catalog"
           assert any(name.startswith("AppIcon") for name in names), "App icon is missing from the compiled asset catalog"
           PY
-
-      - name: Capture native iPhone and iPad simulator screens
-        if: env.RELEASE_BUILD != 'true' && github.event_name == 'workflow_dispatch' && inputs.capture_screenshots
-        run: python3 scripts/capture-ios-screenshots.py "$BIDAYAH_BUILT_APP" native-build/native-screenshots
-
-      - name: Upload native iOS screenshots
-        if: env.RELEASE_BUILD != 'true' && github.event_name == 'workflow_dispatch' && inputs.capture_screenshots
-        uses: actions/upload-artifact@v4
-        with:
-          name: bidayah-ios-native-screenshots
-          path: native-build/native-screenshots/
-          if-no-files-found: error
-          retention-days: 14
 
       - name: Upload simulator app (not installable on iPhone)
         if: env.RELEASE_BUILD != 'true'

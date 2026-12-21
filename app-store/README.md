@@ -48,14 +48,6 @@ the supplied font correctly. Compare these images with the signed builds
 and replace them with native captures if their rendering or the console's
 requirements differ. Do not describe them as physical-device verification.
 
-Two **actual installed Capacitor app captures** are also included in
-`native-ios/`: iPhone 17 Pro Max (1320 x 2868) and iPad Pro 13-inch M5
-(2064 x 2752), using Apple iOS Simulator 26.2. Both show the logo, correctly
-rendered Quranic vowel marks, safe-area spacing and visible home controls.
-See `native-ios/README.md` for the exact build/run. This confirms that the
-observed missing-vowel issue is not reproduced on these native home screens;
-it does not certify every lesson, audio playback or physical devices.
-
 The progress celebration is genuine app behavior with seeded demonstration
 progress. Every capture has isolated storage; the user's live preview,
 reading position and progress are untouched. No recitation is fabricated.
@@ -110,9 +102,8 @@ closes its server/browser processes on completion. It does not call audio
 providers or modify the live app preview. Do not manually edit generated
 screenshots or TXT fields; edit `listing.json` or the generator and regenerate.
 
-The iOS workflow also has an explicit `capture_screenshots` development option
-to launch the actual Capacitor app in iPhone and iPad simulators and upload
-native home-screen PNGs. These are separate from the six-scene web compositions.
+Native build and release workflows do not capture screenshots. Regenerate
+store artwork only when it is needed, independently of app builds.
 
 App preview videos, Android TV/Wear/Automotive assets and Apple Watch assets
 are not included: they are optional or not applicable to this app.
