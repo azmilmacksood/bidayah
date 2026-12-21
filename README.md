@@ -12,9 +12,11 @@ with listening, letter building and guidance for parents and teachers.
 
 Phone-sized web previews. Select an image to view it full size.
 
-| Word practice | Letter building | Verse practice |
-| --- | --- | --- |
-| [<img src="app-store/raw/iphone/01-a-gentler-beginning.png" width="220" alt="Fatha word practice with listening and help controls">](app-store/raw/iphone/01-a-gentler-beginning.png) | [<img src="app-store/raw/iphone/03-build-any-word.png" width="220" alt="Word help showing individual letters and an Add a letter button">](app-store/raw/iphone/03-build-any-word.png) | [<img src="app-store/raw/iphone/04-grow-into-verses.png" width="220" alt="Complete Quran verse with listening and word help controls">](app-store/raw/iphone/04-grow-into-verses.png) |
+<p align="center">
+  <a href="app-store/screenshots/iphone/01-a-gentler-beginning.png"><img src="app-store/screenshots/iphone/01-a-gentler-beginning.png" width="32%" alt="Small steps, beautiful beginnings: focused word practice"></a>
+  <a href="app-store/screenshots/iphone/03-build-any-word.png"><img src="app-store/screenshots/iphone/03-build-any-word.png" width="32%" alt="Choose a word and build it letter by letter"></a>
+  <a href="app-store/screenshots/iphone/04-grow-into-verses.png"><img src="app-store/screenshots/iphone/04-grow-into-verses.png" width="32%" alt="From little words to whole verses: mixed words and verse practice"></a>
+</p>
 
 ## What you can do
 
