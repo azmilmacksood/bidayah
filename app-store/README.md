@@ -1,4 +1,4 @@
-# Bidayah by Al-Qari - publishing pack
+# Bidayah Al-Qari - publishing pack
 
 Prepared 19 December 2026. **Artwork and copy are prepared; this is not a claim
 that either store has approved or published the app.**

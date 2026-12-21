@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T12:26:54.331Z",
+  "generated": "2026-12-21T21:21:33.206Z",
   "captureMethod": "Real Bidayah production web UI rendered in isolated Playwright Chromium contexts, matching the Mushaf generator. Not native-device screenshots. Windows WebKit was excluded because it dropped Quranic vowel marks in visual checks. Device frames and captions are marketing compositions, not hardware captures. Progress uses demonstration data; the user preview and its saved progress are untouched.",
   "screenshots": [
     {
@@ -383,13 +383,13 @@
   ],
   "nativeProvenance": "native-ios/README.md",
   "listingLengths": {
-    "name": 18,
+    "name": 15,
     "subtitle": 25,
     "shortDescription": 74,
     "promotionalText": 148,
     "keywords": 84,
-    "description": 2437,
-    "whatsNew": 325,
+    "description": 2434,
+    "whatsNew": 322,
     "reviewNotes": 981
   }
 }

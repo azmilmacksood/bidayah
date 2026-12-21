@@ -1,4 +1,4 @@
-name: Build and deploy Bidayah by Al-Qari
+name: Build and deploy Bidayah Al-Qari
 
 on:
   push:
@@ -81,6 +81,6 @@ jobs:
           set -euo pipefail
           : "${SITE_URL:?Azure did not return the deployed site URL}"
           curl --fail --retry 5 --retry-delay 10 --connect-timeout 10 --max-time 60 "$SITE_URL" | grep -q 'data-app="qaida-al-qari"'
-          echo "### Bidayah by Al-Qari" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Bidayah Al-Qari" >> "$GITHUB_STEP_SUMMARY"
           echo "App content published and verified at $SITE_URL." >> "$GITHUB_STEP_SUMMARY"
           echo "Existing public domain: https://bidayah.alqari.no. Preserve its Azure custom-domain and DNS configuration." >> "$GITHUB_STEP_SUMMARY"

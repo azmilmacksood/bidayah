@@ -2,14 +2,14 @@
 
 The Android and iOS shells bundle `dist` locally. Both use `com.alqari.bidayah`,
 distinct from Mushaf's `com.alqari.quran`. Launcher name: **Bidayah**; web brand:
-**Bidayah by Al-Qari**. The npm package and existing storage keys remain
+**Bidayah Al-Qari**. The npm package and existing storage keys remain
 `qaida-al-qari`. Do not add a production `server.url`, mixed content, or
 cleartext transport exemptions.
 
 Capacitor's `appName`, both Android label resources, and iOS
 `CFBundleDisplayName` / `CFBundleName` must remain **Bidayah**.
 `native:check` verifies those names after synchronization. Store listing titles
-and the in-app brand may still say **Bidayah by Al-Qari**.
+and the in-app brand use **Bidayah Al-Qari**.
 
 ## Toolchain and local commands
 
