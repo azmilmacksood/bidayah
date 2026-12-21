@@ -2,14 +2,14 @@
 
 The Android and iOS shells bundle `dist` locally. Both use `com.alqari.bidayah`,
 distinct from Mushaf's `com.alqari.quran`. Launcher name: **Bidayah**; web brand:
-**Bidayah by Al-Qari**. The npm package and existing storage keys remain
+**Bidayah Al-Qari**. The npm package and existing storage keys remain
 `qaida-al-qari`. Do not add a production `server.url`, mixed content, or
 cleartext transport exemptions.
 
 Capacitor's `appName`, both Android label resources, and iOS
 `CFBundleDisplayName` / `CFBundleName` must remain **Bidayah**.
 `native:check` verifies those names after synchronization. Store listing titles
-and the in-app brand may still say **Bidayah by Al-Qari**.
+and the in-app brand use **Bidayah Al-Qari**.
 
 ## Toolchain and local commands
 
@@ -20,6 +20,13 @@ and the in-app brand may still say **Bidayah by Al-Qari**.
   Minimum device version: iOS 16.4, matching the web bundle's Safari baseline
   and CSS container-query typography. Android requires an updated Chromium
   WebView (111+). CocoaPods is not used.
+
+Capacitor 8.5 supplies the iOS scene lifecycle required by SDK 27. The App
+target compiles `SceneDelegate.swift`, declares its single scene in
+`Info.plist`, and creates the Capacitor bridge window in that delegate.
+Do not restore a main/scene storyboard entry: it would create a second bridge.
+URL opens and universal links are forwarded through `SceneDelegateProxy`.
+See the [Capacitor migration guide](https://capacitorjs.com/docs/updating/8-5).
 
 ```text
 npm run native:assets
@@ -53,10 +60,10 @@ the run summary. This changes the build SDK, not the minimum supported iOS 16.4.
 An existing TestFlight/App Store build cannot be upgraded in place: run a new
 manual release with `upload_to_testflight` enabled and select the new processed
 build in App Store Connect. Record and test that exact build on physical devices.
-The current app version is **1.1.0**. Package/lockfile versions, the Android
+The current app version is **1.2.0**. Package/lockfile versions, the Android
 default version name and both Xcode marketing versions are kept aligned by
 `native:check`. Native store build numbers remain managed by CI.
-Tags use **`bidayah-v<package-version>`**, e.g. `bidayah-v1.1.0`, and build signed
+Tags use **`bidayah-v<package-version>`**, e.g. `bidayah-v1.2.0`, and build signed
 store artifacts. They do not use Mushaf's `v*` release tags.
 The package version supplies the release marketing version. Both workflows use
 the repository variable `NATIVE_BUILD_NUMBER_OFFSET` plus `github.run_number`
@@ -68,7 +75,7 @@ negative, non-integer and overflowing values fail explicitly. The maximum is
 build in each store before replacing a workflow or building locally.
 
 Migration verification uses manual `build_type: release` for Android and
-`build_type: release`, `upload_to_testflight: false`, `capture_screenshots: false`
+`build_type: release`, `upload_to_testflight: false`
 for iOS. These produce signed GitHub artifacts without submitting to either
 store. Do not create a release tag just to verify migration.
 
@@ -120,15 +127,8 @@ must have access to Bidayah's new App Store Connect record):
 
 No Azure deployment is performed by either native workflow.
 
-### Native iOS screenshot check
-
-Manually run the iOS workflow with `build_type: development` and
-`capture_screenshots: true`. It boots CI-owned iPhone Pro Max and 13-inch iPad
-simulators, installs/launches the built Capacitor app, captures the actual
-home screens and uploads `bidayah-ios-native-screenshots`. Device/runtime
-details accompany the PNGs. No distribution profile is needed for simulators.
-These are native simulator captures, not physical-device tests or the
-six-scene branded compositions in `app-store/`.
+Screenshot capture is not part of native build or release workflows.
+The store artwork generator is a separate, manually invoked tool.
 
 ## Artwork and Mushaf configuration parity
 

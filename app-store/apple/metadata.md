@@ -14,7 +14,7 @@ Copy the contents of the named TXT file, not this guide's headings.
 | What's New | `whats-new.txt` (if requested for this version) |
 | Bundle ID | `com.alqari.bidayah` |
 | Suggested SKU | `bidayah-alqari-ios` - confirm unique in the account |
-| Version | `1.0.0` |
+| Version | `1.2.0` |
 | Primary category | Education |
 | Optional secondary category | Reference |
 | Price | Proposed: Free; owner confirms storefronts and availability |

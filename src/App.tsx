@@ -173,7 +173,7 @@ function App() {
     <div className="app-shell">
       <a href="#main-content" className="skip-link">Skip to learning</a>
       <header className="reader-header">
-        <div className="reader-brand min-w-0"><img className="brand-mark" src="/icon-192.png" alt="Bidayah in Arabic" /><span className="truncate">Bidayah <span className="font-normal text-[var(--muted)]">{teacher.students.length > 1 ? <>· <bdi title={activeStudent.name}>{activeStudent.name}</bdi></> : 'by Al-Qari'}</span></span></div>
+        <div className="reader-brand min-w-0"><img className="brand-mark" src="/icon-192.png" alt="Bidayah in Arabic" /><span className="truncate">Bidayah <span className="font-normal text-[var(--muted)]">{teacher.students.length > 1 ? <>· <bdi title={activeStudent.name}>{activeStudent.name}</bdi></> : 'Al-Qari'}</span></span></div>
         <button className="icon-button" onClick={event => { event.currentTarget.focus(); setSettingsOpen(true) }} aria-label="Open settings"><SettingsIcon size={22} strokeWidth={1.7} /></button>
       </header>
       {storageError && <p role="alert" className="storage-warning">{storageError}</p>}

@@ -51,25 +51,45 @@ class SigningProfileTests(unittest.TestCase):
                 else:
                     self.assertIn("SDK 27 or newer is required", result.stdout)
 
-    def test_workflow_verifies_sdk_in_compiled_app(self):
+    def test_workflow_verifies_sdk_and_scene_in_compiled_app(self):
         workflow = pathlib.Path(__file__).resolve().parents[1] / ".github/workflows/build-bidayah-ios.yml"
         match = re.search(
             r"(?ms)^          python3 <<'PY'\n(.*?)^          PY$", workflow.read_text(encoding="utf-8"),
         )
         self.assertIsNotNone(match)
         script = textwrap.dedent(match.group(1))
-        for sdk, success in [
-            ("iphoneos27.2", True), ("iphonesimulator27.2", True),
-            ("iphoneos26.2", False), ("iphonesimulator26.2", False), ("", False),
+        scene_manifest = {
+            "UIApplicationSupportsMultipleScenes": False,
+            "UISceneConfigurations": {"UIWindowSceneSessionRoleApplication": [{
+                "UISceneConfigurationName": "Default Configuration",
+                "UISceneDelegateClassName": "App.SceneDelegate",
+            }]},
+        }
+        wrong_delegate = copy.deepcopy(scene_manifest)
+        wrong_delegate["UISceneConfigurations"]["UIWindowSceneSessionRoleApplication"][0]["UISceneDelegateClassName"] = "App.MissingDelegate"
+        sdk_error = "Built app must use iOS SDK 27 or newer"
+        for sdk, patch, error in [
+            ("iphoneos27.2", {}, None), ("iphonesimulator27.2", {}, None),
+            ("iphoneos26.2", {}, sdk_error), ("iphonesimulator26.2", {}, sdk_error), ("", {}, sdk_error),
+            ("iphoneos27.2", {"UIApplicationSceneManifest": None}, "Missing scene-based startup"),
+            ("iphoneos27.2", {"UIApplicationSceneManifest": wrong_delegate}, "Missing scene-based startup"),
+            ("iphoneos27.2", {"UIMainStoryboardFile": "Main"}, "Do not create a second bridge"),
         ]:
-            with self.subTest(sdk=sdk), tempfile.TemporaryDirectory() as directory:
+            with self.subTest(sdk=sdk, patch=patch), tempfile.TemporaryDirectory() as directory:
                 app = pathlib.Path(directory, "App.app")
                 app.mkdir()
                 (app / "LaunchScreen.storyboardc").mkdir()
-                (app / "Info.plist").write_bytes(plistlib.dumps({
+                info = {
                     "CFBundleIdentifier": "com.alqari.bidayah", "CFBundleDisplayName": "Bidayah",
                     "DTSDKName": sdk, "UILaunchStoryboardName": "LaunchScreen",
-                }))
+                    "UIApplicationSceneManifest": scene_manifest,
+                }
+                for key, value in patch.items():
+                    if value is None:
+                        info.pop(key)
+                    else:
+                        info[key] = value
+                (app / "Info.plist").write_bytes(plistlib.dumps(info))
                 pathlib.Path(directory, "native-build").mkdir()
                 pathlib.Path(directory, "native-build", "compiled-assets.json").write_text(
                     '[{"Name":"Splash"},{"Name":"AppIcon"}]', encoding="utf-8",
@@ -78,9 +98,9 @@ class SigningProfileTests(unittest.TestCase):
                     [os.sys.executable, "-c", script], cwd=directory,
                     env={**os.environ, "BIDAYAH_BUILT_APP": str(app)}, text=True, capture_output=True,
                 )
-                self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
-                if not success:
-                    self.assertIn("Built app must use iOS SDK 27 or newer", result.stderr)
+                self.assertEqual(result.returncode == 0, error is None, result.stdout + result.stderr)
+                if error:
+                    self.assertIn(error, result.stderr)
 
     def test_workflow_shell_blocks_parse(self):
         workflow = pathlib.Path(__file__).resolve().parents[1] / ".github/workflows/build-bidayah-ios.yml"

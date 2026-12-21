@@ -47,6 +47,22 @@ const plist = await text('ios/App/App/Info.plist')
 assert.match(plist, /<key>CFBundleDisplayName<\/key>\s*<string>Bidayah<\/string>/)
 assert.match(plist, /<key>CFBundleName<\/key>\s*<string>Bidayah<\/string>/)
 assert.doesNotMatch(plist, /NSAllowsArbitraryLoads|NSMicrophoneUsageDescription|NSSpeechRecognitionUsageDescription/)
+assert.match(plist, /<key>UIApplicationSceneManifest<\/key>/, 'iOS 27 requires scene-based startup')
+assert.match(plist, /<key>UIApplicationSupportsMultipleScenes<\/key>\s*<false\/>/)
+assert.match(plist, /<key>UIWindowSceneSessionRoleApplication<\/key>/)
+assert.match(plist, /<key>UISceneDelegateClassName<\/key>\s*<string>\$\(PRODUCT_MODULE_NAME\)\.SceneDelegate<\/string>/)
+assert.doesNotMatch(plist, /UIMainStoryboardFile|UISceneStoryboardFile/, 'SceneDelegate creates the only bridge window')
+const appDelegate = await text('ios/App/App/AppDelegate.swift')
+assert.match(appDelegate, /configurationForConnecting connectingSceneSession: UISceneSession/)
+assert.match(appDelegate, /config\.delegateClass = SceneDelegate\.self/)
+const sceneDelegate = await text('ios/App/App/SceneDelegate.swift')
+assert.match(sceneDelegate, /class SceneDelegate: UIResponder, UIWindowSceneDelegate/)
+assert.match(sceneDelegate, /UIWindow\(windowScene: windowScene\)/)
+assert.match(sceneDelegate, /rootViewController = CAPBridgeViewController\(\)/)
+for (const callback of ['willConnectTo: session, options: connectionOptions', 'openURLContexts: URLContexts', 'continue: userActivity']) {
+  assert.ok(sceneDelegate.includes(`SceneDelegateProxy.shared.scene(scene, ${callback})`), `Missing scene forwarding: ${callback}`)
+}
+assert.equal([...project.matchAll(/SceneDelegate\.swift in Sources/g)].length, 2, 'The scene delegate must compile into the App target')
 const swift = await text('ios/App/CapApp-SPM/Package.swift')
 assert.doesNotMatch(swift, /path: "[^"]*\\/, 'Run scripts/normalize-ios-paths.mjs after syncing on Windows')
 
@@ -150,6 +166,7 @@ for (const image of splashContents.images) {
 }
 
 const pkg = JSON.parse(await text('package.json'))
+assert.ok(swift.includes(`exact: "${pkg.dependencies['@capacitor/ios']}"`), 'Sync the iOS Swift package after updating Capacitor')
 const lock = JSON.parse(await text('package-lock.json'))
 assert.equal(lock.version, pkg.version, 'Package and lockfile versions must match')
 assert.equal(lock.packages[''].version, pkg.version, 'Root lockfile package version must match')

@@ -10,16 +10,6 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const output = path.join(root, 'app-store')
 const curriculum = JSON.parse(await readFile(path.join(root, 'src/data/curriculum.json'), 'utf8'))
 const listing = JSON.parse(await readFile(path.join(output, 'listing.json'), 'utf8'))
-const nativeCaptures = JSON.parse(await readFile(path.join(output, 'native-ios/capture-details.json'), 'utf8'))
-for (const capture of nativeCaptures) {
-  assert(['iphone-native-home.png', 'ipad-native-home.png'].includes(capture.file), 'Unexpected native capture filename')
-  const filename = path.join(output, 'native-ios', capture.file)
-  const metadata = await sharp(filename).metadata()
-  assert.equal(metadata.format, 'png')
-  assert((await sharp(filename).stats()).isOpaque, 'Native capture must be opaque')
-  capture.width = metadata.width
-  capture.height = metadata.height
-}
 const ruleExamples = Object.entries(curriculum).filter(([id]) => !['advanced-words', 'sentences'].includes(id)).flatMap(([, examples]) => examples)
 const ruleLessonCount = Object.keys(curriculum).filter(id => !['advanced-words', 'sentences'].includes(id)).length
 const sentenceIndex = curriculum.sentences.findIndex(example => example.reference === '112:1')
@@ -96,7 +86,7 @@ async function marketingScreenshot(capture, device, scene) {
   const image = await frame(capture, height * .72)
   const body = `${background(width, height)}
     <g font-family="${font}" text-anchor="middle" fill="#064e3b">
-      <text x="${width / 2}" y="${height * .049}" font-size="${width * .024}" font-weight="700" letter-spacing="3">BIDAYAH BY AL-QARI</text>
+      <text x="${width / 2}" y="${height * .049}" font-size="${width * .024}" font-weight="700" letter-spacing="3">${xml(listing.name.toUpperCase())}</text>
       ${scene.heading.map((line, index) => `<text x="${width / 2}" y="${height * (.103 + index * .045)}" font-size="${headingSize}" font-weight="700">${xml(line)}</text>`).join('')}
       <rect x="${width * .12}" y="${height * .174}" width="${width * .76}" height="${height * .035}" rx="${height * .013}" fill="#087f63"/>
       <text x="${width / 2}" y="${height * .197}" font-size="${pillSize}" font-weight="600" fill="white">${xml(scene.pill)}</text>
@@ -128,8 +118,6 @@ const manifest = {
   generated: new Date().toISOString(),
   captureMethod: 'Real Bidayah production web UI rendered in isolated Playwright Chromium contexts, matching the Mushaf generator. Not native-device screenshots. Windows WebKit was excluded because it dropped Quranic vowel marks in visual checks. Device frames and captions are marketing compositions, not hardware captures. Progress uses demonstration data; the user preview and its saved progress are untouched.',
   screenshots: [],
-  nativeScreenshots: nativeCaptures,
-  nativeProvenance: 'native-ios/README.md',
   listingLengths: Object.fromEntries(Object.entries(listing).map(([field, value]) => [field, value.length])),
 }
 let featureCapture
@@ -155,6 +143,7 @@ try {
         const errors = []
         page.on('pageerror', error => errors.push(error.message))
         await page.goto('http://127.0.0.1:4187/', { waitUntil: 'networkidle' })
+        await expect(page.locator('.reader-brand')).toHaveText(listing.name)
         await expect(page.locator('.arabic-word')).toBeVisible()
         await page.evaluate(() => document.fonts.ready)
         if (scene.action) await scene.action(page)
@@ -187,7 +176,7 @@ try {
   const phone = await frame(featureCapture, 446)
   const icon = await sharp(canonicalIcon).resize(88, 88).png().toBuffer()
   const feature = svg(1024, 500, `${background(1024, 500)}
-    <g font-family="${font}" fill="#064e3b"><text x="66" y="218" font-size="44" font-weight="700">Bidayah by Al-Qari</text>
+    <g font-family="${font}" fill="#064e3b"><text x="66" y="218" font-size="44" font-weight="700">${xml(listing.name)}</text>
     <text x="66" y="276" font-size="30" font-weight="700">Small steps.</text><text x="66" y="317" font-size="30" font-weight="700">Beautiful beginnings.</text>
     <text x="66" y="362" font-size="21">A gentler path into Quran reading.</text>
     <rect x="66" y="391" width="360" height="48" rx="24" fill="#087f63"/><text x="246" y="422" text-anchor="middle" font-size="21" font-weight="600" fill="white">Read. Listen. Build.</text></g>`)
@@ -203,12 +192,8 @@ try {
     .composite(thumbs).jpeg({ quality: 90 }).toFile(path.join(output, 'contact-sheet.jpg'))
   await writeFile(path.join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
   const sections = devices.map(device => `<section id="${device.id}"><h2>${xml(device.label)}</h2><p>${device.width * device.scale} x ${device.height * device.scale} pixels. ${device.engine === 'webkit' ? 'WebKit' : 'Chromium'} web-rendered previews.</p><div class="grid">${manifest.screenshots.filter(image => image.device === device.id).map(image => `<article><a href="${image.file}"><img loading="lazy" src="${image.file}" alt="${xml(scenes.find(scene => scene.id === image.scene).heading.join(' '))}"></a><p><a download href="${image.file}">Branded PNG</a> &middot; <a download href="${image.raw}">Raw UI PNG</a></p></article>`).join('')}</div></section>`).join('')
-  const nativeSection = `<section id="native-ios"><h2>Actual iPhone and iPad Simulator captures</h2><p>Installed Capacitor app, captured with Apple iOS Simulator on iOS 26.2. Arabic vowel marks and home-screen layout were visually checked. These are not physical-device tests. <a href="native-ios/README.md">Build provenance and scope</a>.</p><div class="grid">${nativeCaptures.map(capture => `<article><a href="native-ios/${capture.file}"><img loading="lazy" src="native-ios/${capture.file}" alt="${xml(capture.device)} native home screen"></a><p>${xml(capture.device)}<br>${capture.width} x ${capture.height}<br><a download href="native-ios/${capture.file}">Native Simulator PNG</a></p></article>`).join('')}</div></section>`
-  await writeFile(path.join(output, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bidayah store publishing pack</title><style>body{margin:0;background:#f5f5f4;color:#173c32;font:16px/1.6 Arial,sans-serif}main{max-width:1450px;margin:auto;padding:32px 24px}h1{font-size:clamp(28px,5vw,48px);line-height:1.15}a{color:#087f63}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{padding:10px 16px;border:1px solid #bad9ca;border-radius:30px;text-decoration:none;background:white}.notice{background:#e2f2e9;padding:16px 22px;border-radius:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}article{min-width:0;background:white;border-radius:14px;overflow:hidden;border:1px solid #d6e5dc}article img{width:100%;display:block}article p{padding:0 12px;font-size:14px}section{margin-top:54px}.feature{max-width:740px;width:100%;border-radius:16px}footer{margin-top:40px}</style></head><body><main><p>BIDAYAH BY AL-QARI</p><h1>Small steps.<br>Beautiful beginnings.</h1><p>36 screenshot compositions, raw UI captures, store artwork and ready-to-copy listing fields.</p><p class="notice">Real app UI, web-rendered like the Mushaf Al-Qari pack. These are not captures from native devices. Verify against the signed builds before submission. Progress shown is demonstration data.</p><nav>${devices.map(device => `<a href="#${device.id}">${xml(device.label)}</a>`).join('')}<a href="README.md">Submission guide</a></nav><h2>Google Play feature graphic</h2><a href="google-play/feature-graphic.png"><img class="feature" src="google-play/feature-graphic.png" alt="Bidayah Play Store feature graphic"></a>${sections}<footer><a href="apple/metadata.md">Apple listing</a> &middot; <a href="google-play/metadata.md">Google Play listing</a> &middot; <a href="submission-checklist.md">Submission checklist</a> &middot; <a href="manifest.json">Asset dimensions and capture details</a></footer></main></body></html>`)
-  const galleryFile = path.join(output, 'index.html')
-  const gallery = await readFile(galleryFile, 'utf8')
-  await writeFile(galleryFile, gallery.replace('</nav>', '<a href="#native-ios">Native iOS captures</a></nav>').replace('<footer>', `${nativeSection}<footer>`))
-  console.log(`Verified ${manifest.screenshots.length} branded screenshots, raw captures, ${nativeCaptures.length} native captures, icons, feature graphic and listing-field limits.`)
+  await writeFile(path.join(output, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bidayah store publishing pack</title><style>body{margin:0;background:#f5f5f4;color:#173c32;font:16px/1.6 Arial,sans-serif}main{max-width:1450px;margin:auto;padding:32px 24px}h1{font-size:clamp(28px,5vw,48px);line-height:1.15}a{color:#087f63}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{padding:10px 16px;border:1px solid #bad9ca;border-radius:30px;text-decoration:none;background:white}.notice{background:#e2f2e9;padding:16px 22px;border-radius:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}article{min-width:0;background:white;border-radius:14px;overflow:hidden;border:1px solid #d6e5dc}article img{width:100%;display:block}article p{padding:0 12px;font-size:14px}section{margin-top:54px}.feature{max-width:740px;width:100%;border-radius:16px}footer{margin-top:40px}</style></head><body><main><p>${xml(listing.name.toUpperCase())}</p><h1>Small steps.<br>Beautiful beginnings.</h1><p>36 screenshot compositions, raw UI captures, store artwork and ready-to-copy listing fields.</p><p class="notice">Real app UI, web-rendered like the Mushaf Al-Qari pack. These are not captures from native devices. Verify against the signed builds before submission. Progress shown is demonstration data.</p><nav>${devices.map(device => `<a href="#${device.id}">${xml(device.label)}</a>`).join('')}<a href="README.md">Submission guide</a></nav><h2>Google Play feature graphic</h2><a href="google-play/feature-graphic.png"><img class="feature" src="google-play/feature-graphic.png" alt="Bidayah Play Store feature graphic"></a>${sections}<footer><a href="apple/metadata.md">Apple listing</a> &middot; <a href="google-play/metadata.md">Google Play listing</a> &middot; <a href="submission-checklist.md">Submission checklist</a> &middot; <a href="manifest.json">Asset dimensions and capture details</a></footer></main></body></html>`)
+  console.log(`Verified ${manifest.screenshots.length} branded screenshots, raw captures, icons, feature graphic and listing-field limits.`)
 } finally {
   await browser?.close()
   await new Promise((resolve, reject) => server.httpServer.close(error => error ? reject(error) : resolve()))

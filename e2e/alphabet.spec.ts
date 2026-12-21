@@ -94,6 +94,26 @@ test('mixed cards reserve their hidden names without moving any row on selection
   }
 })
 
+test('mixed shape preview reserves wrapped position labels on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await openStep(page, 'Mixed letter shapes')
+  await page.evaluate(() => document.fonts.ready)
+  // Exercise the wider system-font metrics that caused the Linux layout shift.
+  await page.addStyleTag({ content: '.alphabet-shape-answer > :not(.font-arabic) { letter-spacing: 1px; }' })
+  const card = page.getByRole('button', { name: 'Middle shape ـصـ', exact: true })
+  for (let set = 0; set < 6 && await card.count() === 0; set++) {
+    await page.getByRole('button', { name: 'More shapes' }).click()
+  }
+  await expect(card).toHaveCount(1)
+  const grid = page.locator('.alphabet-grid')
+  const before = await grid.boundingBox()
+  const answerHeight = (await page.locator('.alphabet-answer').boundingBox())!.height
+  await card.click()
+  await expect(page.getByRole('status')).toContainText('Middle shape')
+  expect(await grid.boundingBox()).toEqual(before)
+  expect((await page.locator('.alphabet-answer').boundingBox())!.height).toBe(answerHeight)
+})
+
 test('shape study models all positions and explains the six non-joining letters', async ({ page }) => {
   await openStep(page, 'Letter shapes')
   await page.getByRole('button', { name: 'Ba, ب', exact: true }).click()
