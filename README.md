@@ -1,4 +1,4 @@
-# Bidayah by Al-Qari
+# Bidayah Al-Qari
 
 A calm Quran-reading companion for children and new learners, from Arabic
 letter recognition to words and short verses. Practise one example at a time
