@@ -75,8 +75,8 @@ synchronization, signing and release instructions. The
 [submission checklist](app-store/submission-checklist.md) cover store assets
 and owner review; their presence does not imply store availability.
 The [web workflow](.github/workflows/deploy-qaida-app.yml) defines PR checks and
-production publication from `main`. Contribute through a pull request;
-`main` requires at least one collaborator approval.
+production publication from `main`. Changes to `main` require a pull request;
+collaborator approval is not required.
 
 ## Privacy and offline use
 
