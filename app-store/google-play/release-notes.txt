@@ -1,7 +1,6 @@
-Welcome to Bidayah Al-Qari.
+Bidayah Al-Qari 1.2.0
 
-- 22 gradual rule lessons, plus mixed words and complete verses.
-- Independent letter builders for each word.
-- Optional transliteration, recordings and saved practice.
-- Local progress with gentle milestone celebrations.
-- Comfortable phone and tablet layouts, with light and dark appearance.
+- Consistent Bidayah Al-Qari naming throughout the app and publishing material.
+- Refreshed screenshots and store artwork.
+
+Existing student profiles, reading progress, saved practice and settings are preserved.

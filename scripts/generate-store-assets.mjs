@@ -155,6 +155,7 @@ try {
         const errors = []
         page.on('pageerror', error => errors.push(error.message))
         await page.goto('http://127.0.0.1:4187/', { waitUntil: 'networkidle' })
+        await expect(page.locator('.reader-brand')).toHaveText(listing.name)
         await expect(page.locator('.arabic-word')).toBeVisible()
         await page.evaluate(() => document.fonts.ready)
         if (scene.action) await scene.action(page)

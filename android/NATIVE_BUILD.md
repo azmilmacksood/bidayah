@@ -53,10 +53,10 @@ the run summary. This changes the build SDK, not the minimum supported iOS 16.4.
 An existing TestFlight/App Store build cannot be upgraded in place: run a new
 manual release with `upload_to_testflight` enabled and select the new processed
 build in App Store Connect. Record and test that exact build on physical devices.
-The current app version is **1.1.0**. Package/lockfile versions, the Android
+The current app version is **1.2.0**. Package/lockfile versions, the Android
 default version name and both Xcode marketing versions are kept aligned by
 `native:check`. Native store build numbers remain managed by CI.
-Tags use **`bidayah-v<package-version>`**, e.g. `bidayah-v1.1.0`, and build signed
+Tags use **`bidayah-v<package-version>`**, e.g. `bidayah-v1.2.0`, and build signed
 store artifacts. They do not use Mushaf's `v*` release tags.
 The package version supplies the release marketing version. Both workflows use
 the repository variable `NATIVE_BUILD_NUMBER_OFFSET` plus `github.run_number`

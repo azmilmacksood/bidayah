@@ -78,7 +78,7 @@ domain, a local URL or Mushaf's app-specific privacy policy into either store.
 
 ## Builds and signing
 
-Bundle/package ID: `com.alqari.bidayah`. Version: `1.0.0`.
+Bundle/package ID: `com.alqari.bidayah`. Version: `1.2.0`.
 Minimum iOS: 16.4; minimum Android: 7/API 24 with WebView 111+.
 See `../android/NATIVE_BUILD.md` for exact build/release instructions.
 
