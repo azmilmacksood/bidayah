@@ -19,7 +19,7 @@ export const lessons: Lesson[] = [
     subtitle: 'One little mark. One open sound.', sound: 'a',
     instruction: 'The small stroke above a letter is fatha. Open your mouth for a short “a”, as in “about”. Do not stretch it.',
     steps: ['Notice the stroke above each letter.', 'Say each letter with a short “a”.', 'Join the sounds gently, from right to left.'],
-    tip: 'New to Arabic letters? Open “Letter builder”. Learn the letter names with a teacher; this journey begins with vowel sounds.',
+    tip: 'Want to revisit a letter? Open Lessons → Learn the letters, or use the letter builder below. Practise the sounds with a teacher.',
   },
   {
     id: 'kasra', title: 'Fatha + kasra', arabic: 'بَ بِ', phase: 'Harakat',

@@ -37,6 +37,8 @@ function silentWav(seconds: number) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
+  // Reading regressions start at Fatha; first-run letter activities have their own suite.
+  await selectLesson(page, 'Fatha')
   await expect(page.locator('.arabic-word')).toBeVisible()
   await expect.poll(() => page.evaluate(() => localStorage.getItem('qaida-al-qari:v1'))).not.toBeNull()
 })
@@ -254,6 +256,7 @@ test('invalid backups and corrupt storage never silently overwrite progress', as
   await page.evaluate(() => localStorage.setItem('qaida-al-qari:v1', '{"broken": true}'))
   await page.reload()
   await expect(page.getByRole('alert')).toContainText('It has not been overwritten')
+  await selectLesson(page, 'Fatha')
   await page.getByRole('button', { name: 'Next word', exact: true }).click()
   expect(await page.evaluate(() => localStorage.getItem('qaida-al-qari:v1'))).toBe('{"broken": true}')
 })

@@ -24,6 +24,29 @@ npm run test:e2e
 
 ## UX analysis: a reading page, not a dashboard
 
+### A gentle alphabet beginning
+
+New learners begin before Fatha: **Alphabet → Mixed alphabet → Letter shapes →
+Mixed letter shapes → Match letter names → Match letter shapes**. The first
+grid reads right-to-left and shows all 28 letters with distinct transliterated
+names. Mixed cards hide the name until tapped. Shape study models start,
+middle and end forms using joining strokes, with explicit guidance for the six
+letters that cannot join to the next letter. Mixed shapes include all 84 models
+in manageable sets of twelve.
+
+Each quiz has seven quiet rounds of four unique letters. Match Arabic to its
+transliterated name, then joined forms to standalone Arabic. Pointer-based drag
+works with mouse, pen and touch in a Capacitor WebView; tapping both cards or
+using Tab and Enter/Space provides the same activity without dragging.
+Incorrect matches never advance progress. Complete each quiz to continue.
+There is no timer, score penalty or assumed pronunciation assessment.
+
+Alphabet step completion and the current section are included in local
+progress and exported backups, separately from the rule-only reading percentage.
+Existing saved learners and older backups keep their reading position and can
+open letters from Lessons. New installations and an explicit progress reset
+begin at Alphabet. All letter activities are bundled and work offline.
+
 The learner is a child or first-time reader, often sharing a phone with a parent. The main task is **look at one word, listen, try, move on**. A teacher needs deeper rule explanations and provenance, but that is a different task and must not compete with the learner's word.
 
 The first interface had a persistent path, a motivation panel, rule cards, difficulty badges, practice sets, progress dots, meaning, audio settings and multiple disclaimers visible together. Even useful information became a distraction. Small print also made the page feel like a tool for adults rather than a calm place to learn.
@@ -165,7 +188,7 @@ Iqlab, ikhfa and izhar retain examples with the triggering letter inside the sam
 
 Letter building keeps marks with their base letters, small waw/ya with the preceding letter, and represents standalone hamza carried on tatweel as hamza. Tiles are written components, not individually pronounced syllables.
 
-**Teacher review remains necessary before classroom use.** This begins with vowel sounds, not a complete alphabet course. Articulation, connected tajweed, stopping, tanween endings and recitation-route madd counts need a qualified teacher. Adjacent word clips are not continuous recitation; source verse links are available in Help. These boundaries live in adult notes, not across the child's reading page.
+**Teacher review remains necessary before classroom use.** The alphabet introduction teaches visual recognition and matching, not an assessment of articulation. Articulation, connected tajweed, stopping, tanween endings and recitation-route madd counts need a qualified teacher. Adjacent word clips are not continuous recitation; source verse links are available in Help. These boundaries live in adult notes, not across the child's reading page.
 
 Sources: [Quran.com API](https://api-docs.quran.com/), [annotated Uthmani text](https://api.quran.com/api/v4/quran/verses/uthmani_tajweed), [Hafs tajweed reference](https://mushafshamil.com/en/tajweed/). Recordings/transliterations/meanings remain attributable to their providers.
 

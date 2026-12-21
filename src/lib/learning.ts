@@ -1,6 +1,8 @@
 import rawCurriculum from '../data/curriculum.json'
 import legacyExampleIds from '../data/legacy-example-ids.json'
 import { lessons } from '../data/lessons'
+import { isLetterStep } from '../data/alphabet'
+import type { LetterProgress } from '../data/alphabet'
 
 export interface Word {
   text: string
@@ -104,6 +106,7 @@ export interface Settings {
 }
 export interface LearningState {
   version: 3
+  letters: LetterProgress
   lesson: string
   positions: Record<string, number>
   mastered: string[]
@@ -116,6 +119,7 @@ export const defaultSettings: Settings = {
   autoTransliteration: false, showMeaning: false, reducedMotion: false,
 }
 export const initialState: LearningState = {
+  letters: { active: true, step: 'alphabet', completed: [] },
   version: 3, lesson: 'fatha', positions: {}, mastered: [], review: [], milestones: [], settings: defaultSettings,
 }
 
@@ -124,6 +128,16 @@ export function parseState(value: unknown): LearningState {
     throw new Error('Unrecognised learning data format.')
   }
   const data = value as Record<string, unknown>
+  let letters: LetterProgress = { active: false, step: 'alphabet', completed: [] }
+  if (data.letters !== undefined) {
+    if (!data.letters || typeof data.letters !== 'object') throw new Error('Saved alphabet progress is invalid.')
+    const saved = data.letters as Record<string, unknown>
+    if (typeof saved.active !== 'boolean' || !isLetterStep(saved.step)
+      || !Array.isArray(saved.completed) || !saved.completed.every(isLetterStep)) {
+      throw new Error('Saved alphabet progress is invalid.')
+    }
+    letters = { active: saved.active, step: saved.step, completed: [...new Set(saved.completed)] }
+  }
   if (!lessons.some(l => l.id === data.lesson)) throw new Error('Saved lesson is not available.')
   const settings = data.settings
   if (!settings || typeof settings !== 'object') throw new Error('Saved settings are missing.')
@@ -158,7 +172,7 @@ export function parseState(value: unknown): LearningState {
   const selectedIndex = lessons.findIndex(lesson => lesson.id === data.lesson)
   const selectedLesson = availableLessons.find(lesson => lessons.indexOf(lesson) >= selectedIndex) ?? availableLessons[0]
   return {
-    version: 3, lesson: selectedLesson.id, positions,
+    version: 3, letters, lesson: selectedLesson.id, positions,
     mastered: [...new Set(data.mastered as string[])], review: [...new Set(data.review as string[])],
     milestones: [...new Set(milestones as number[])].sort((a, b) => a - b),
     settings: { ...defaultSettings, ...s, ...(data.version === 1 ? { showMeaning: false } : {}) } as Settings,

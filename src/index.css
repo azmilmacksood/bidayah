@@ -141,6 +141,37 @@ button:disabled { cursor: default; opacity: 0.3; }
 .finish-message h2 { @apply text-2xl font-semibold; }
 .finish-message p { @apply mx-auto mt-3 max-w-xs text-base leading-relaxed text-[var(--muted)]; }
 .skip-link { @apply fixed top-2 left-2 z-50 -translate-y-24 rounded-lg bg-emerald-800 px-4 py-3 text-white focus:translate-y-0; }
+.alphabet-page { padding-bottom: 0; }
+.alphabet-content { @apply mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-5; }
+.alphabet-grid { @apply grid grid-cols-4 gap-2 sm:grid-cols-7; }
+.alphabet-tile { @apply flex min-h-24 min-w-0 flex-col items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] px-1 pb-2 hover:bg-[var(--accent-soft)]; }
+.alphabet-tile > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.65; }
+.alphabet-name { @apply text-sm font-medium; }
+.alphabet-selected { @apply border-emerald-700! bg-[var(--accent-soft)]! text-emerald-900! ring-1 ring-emerald-700 dark:border-emerald-300! dark:text-emerald-200! dark:ring-emerald-300; }
+.alphabet-answer { @apply mb-4 flex min-h-20 flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-center text-base text-emerald-900 dark:text-emerald-200; }
+.alphabet-answer > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.65; }
+.alphabet-answer > strong { @apply text-xl; }
+.letter-shapes-detail { @apply mb-5 rounded-xl bg-[var(--accent-soft)] p-3; }
+.letter-identity { @apply flex items-center justify-center gap-4 text-xl; }
+.letter-identity > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.5; }
+.letter-form-grid { @apply mt-2 grid grid-cols-3 gap-2; }
+.letter-form-grid > div { @apply flex min-w-0 flex-col items-center rounded-xl bg-[var(--surface)] px-1 pb-3 text-base; }
+.letter-form-grid .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.8; }
+.letter-shapes-detail p { @apply mt-3 text-center text-base leading-relaxed text-[var(--muted)]; }
+.alphabet-quiz-progress { @apply flex items-center justify-between gap-2 text-sm font-medium text-[var(--muted)]; }
+.alphabet-feedback { @apply my-3 flex min-h-14 items-center justify-center rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-center text-base text-emerald-900 dark:text-emerald-200; }
+.alphabet-matching { @apply grid grid-cols-2 gap-3 sm:gap-8; }
+.alphabet-matching h2 { @apply mb-3 text-center text-base font-semibold; }
+.match-card { @apply relative mb-3 flex min-h-20 w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-2 py-2 hover:bg-[var(--accent-soft)]; }
+.match-card > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.4; }
+.match-name { @apply text-xl font-medium; }
+.match-source { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.match-source:active { cursor: grabbing; }
+.match-card.match-done { @apply border-emerald-700/40 bg-[var(--accent-soft)] text-emerald-800 dark:text-emerald-200; opacity: 1; }
+.match-card > svg { @apply absolute right-1 bottom-1; }
+.alphabet-round-action { @apply mt-3 flex justify-center; }
+.alphabet-set-navigation { @apply mt-4 flex items-center justify-between gap-2 text-sm text-[var(--muted)]; }
+.alphabet-drag { @apply pointer-events-none fixed z-50 flex h-24 min-w-24 items-center justify-center rounded-xl border-2 border-emerald-700 bg-[var(--surface)] px-3 text-5xl text-[var(--ink)] shadow-xl; transform: translate(-50%, -65%); }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 @media (max-width: 640px) {
   .modal-sheet { margin: auto env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); max-width: none; max-height: calc(100dvh - env(safe-area-inset-top, 0px)); border-radius: 24px 24px 0 0; }
@@ -169,6 +200,8 @@ button:disabled { cursor: default; opacity: 0.3; }
   .reader-menu-button { @apply min-h-14; }
   .reader-transliteration { @apply mt-0 text-base; }
   .reader-meaning { @apply mt-0 text-sm; }
+  .alphabet-page { display: flex; padding-bottom: 0; }
+  .alphabet-content { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

@@ -11,6 +11,9 @@ import { WordPractice } from './components/WordPractice'
 import { WordHelp } from './components/WordHelp'
 import { SettingsPanel } from './components/SettingsPanel'
 import { Modal } from './components/Modal'
+import { AlphabetLearning } from './components/AlphabetLearning'
+import { letterSteps } from './data/alphabet'
+import type { LetterStep } from './data/alphabet'
 
 function App() {
   const { state, setState, storageError, replaceState } = useLearning()
@@ -39,6 +42,10 @@ function App() {
   const review = allExamples.filter(e => state.review.includes(e.id))
   const progress = getProgress(state.mastered)
   const modalOpen = menu !== null || settingsOpen || helpOpen || aboutOpen || finished || milestone !== null
+  const learningLetters = state.letters.active
+  const letterStepIndex = letterSteps.findIndex(step => step.id === state.letters.step)
+  const letterQuiz = state.letters.step === 'name-quiz' || state.letters.step === 'shape-quiz'
+  const canContinueLetters = !letterQuiz || state.letters.completed.includes(state.letters.step)
 
   useEffect(() => {
     const query = matchMedia('(prefers-color-scheme: dark)')
@@ -53,11 +60,34 @@ function App() {
   }, [state.settings.reducedMotion])
 
   const selectLesson = useCallback((id: string) => {
-    setState(prev => ({ ...prev, lesson: id }))
+    setState(prev => ({ ...prev, lesson: id, letters: { ...prev.letters, active: false } }))
     setMenu(null)
     setFinished(false)
     setNotice('')
   }, [setState])
+  const selectLetters = useCallback((step: LetterStep) => {
+    setState(prev => ({ ...prev, letters: { ...prev.letters, active: true, step } }))
+    setMenu(null)
+    setFinished(false)
+    setNotice('')
+  }, [setState])
+  const completeLetters = useCallback(() => {
+    setState(prev => prev.letters.completed.includes(prev.letters.step) ? prev : ({
+      ...prev, letters: { ...prev.letters, completed: [...prev.letters.completed, prev.letters.step] },
+    }))
+  }, [setState])
+  const nextLetters = useCallback(() => {
+    if (!canContinueLetters) return
+    const nextStep = letterSteps[letterStepIndex + 1]
+    setState(prev => ({
+      ...prev,
+      ...(nextStep ? {} : { lesson: 'fatha' }),
+      letters: {
+        active: !!nextStep, step: nextStep?.id ?? prev.letters.step,
+        completed: prev.letters.completed.includes(prev.letters.step) ? prev.letters.completed : [...prev.letters.completed, prev.letters.step],
+      },
+    }))
+  }, [canContinueLetters, letterStepIndex, setState])
   const navigate = useCallback((position: number) => {
     if (position < 0 || position >= total) return
     setState(prev => ({ ...prev, positions: { ...prev.positions, [prev.lesson]: position } }))
@@ -103,7 +133,7 @@ function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (modalOpen || event.altKey || event.ctrlKey || event.metaKey
+      if (learningLetters || modalOpen || event.altKey || event.ctrlKey || event.metaKey
         || event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement
         || event.target instanceof HTMLTextAreaElement) return
       if (event.key === 'ArrowLeft') { event.preventDefault(); next() }
@@ -111,7 +141,7 @@ function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [index, modalOpen, navigate, next])
+  }, [index, learningLetters, modalOpen, navigate, next])
 
   const saveReview = () => {
     const saved = state.review.includes(example.id)
@@ -123,7 +153,7 @@ function App() {
   }
   const openReview = (item: Example) => {
     const target = lessons.find(l => curriculum[l.id].some(e => e.id === item.id))!
-    setState(prev => ({ ...prev, lesson: target.id, positions: { ...prev.positions, [target.id]: curriculum[target.id].findIndex(e => e.id === item.id) } }))
+    setState(prev => ({ ...prev, lesson: target.id, letters: { ...prev.letters, active: false }, positions: { ...prev.positions, [target.id]: curriculum[target.id].findIndex(e => e.id === item.id) } }))
     setMenu(null)
     setNotice('')
   }
@@ -140,7 +170,7 @@ function App() {
       <main id="main-content" className="reader-main" tabIndex={-1}
         onTouchStart={event => {
           touchStart.current = null
-          if (event.touches.length !== 1 || event.target instanceof Element && event.target.closest('button, a')) return
+          if (learningLetters || event.touches.length !== 1 || event.target instanceof Element && event.target.closest('button, a')) return
           const touch = event.touches[0]
           touchStart.current = { x: touch.clientX, y: touch.clientY }
         }}
@@ -156,17 +186,22 @@ function App() {
           else if (index > 0) navigate(index - 1)
         }}
         onTouchCancel={() => { touchStart.current = null }}>
-        <WordPractice key={`${example.id}-${state.settings.speed}-${state.settings.repeat}`} example={example} lesson={lesson} settings={state.settings} suspended={modalOpen || !nativeActive} rulePercentage={progress.percentage} onProgress={() => setMenu('lessons')} onHelp={() => setHelpOpen(true)} />
-        <span className="sr-only" aria-live="polite">{exampleLabel} {index + 1} of {total}. {lesson.title}.</span>
+        {learningLetters ? <AlphabetLearning key={state.letters.step} step={state.letters.step} fontSize={state.settings.fontSize} onComplete={completeLetters} />
+          : <WordPractice key={`${example.id}-${state.settings.speed}-${state.settings.repeat}`} example={example} lesson={lesson} settings={state.settings} suspended={modalOpen || !nativeActive} rulePercentage={progress.percentage} onProgress={() => setMenu('lessons')} onHelp={() => setHelpOpen(true)} />}
+        <span className="sr-only" aria-live="polite">{learningLetters ? `${letterSteps[letterStepIndex].title}. Step ${letterStepIndex + 1} of ${letterSteps.length}.` : `${exampleLabel} ${index + 1} of ${total}. ${lesson.title}.`}</span>
       </main>
       <footer className="reader-toolbar">
         <div className="reader-toolbar-inner">
-          <button className="reader-nav-button reader-next" onClick={next} aria-label="Next word"><ChevronLeft size={23} /><span>Next</span></button>
+          <button className="reader-nav-button reader-next" onClick={learningLetters ? nextLetters : next}
+            disabled={learningLetters && !canContinueLetters} aria-label={learningLetters ? 'Next letters activity' : 'Next word'}>
+            <ChevronLeft size={23} /><span>{learningLetters ? letterStepIndex === letterSteps.length - 1 ? 'Read' : 'Continue' : 'Next'}</span></button>
           <button className="reader-menu-button" onClick={event => { event.currentTarget.focus(); setMenu('lessons') }} aria-label="Choose lesson">
             <span className="flex items-center justify-center gap-2"><BookOpen size={17} />Lessons</span>
-            <span className="reader-counter">{exampleLabel} {index + 1} of {total}</span>
+            <span className="reader-counter">{learningLetters ? `Letters ${letterStepIndex + 1} of ${letterSteps.length}` : `${exampleLabel} ${index + 1} of ${total}`}</span>
           </button>
-          <button className="reader-nav-button" disabled={index === 0} onClick={() => navigate(index - 1)} aria-label="Previous word"><span>Back</span><ChevronRight size={23} /></button>
+          <button className="reader-nav-button" disabled={learningLetters ? letterStepIndex === 0 : index === 0}
+            onClick={() => learningLetters ? selectLetters(letterSteps[letterStepIndex - 1].id) : navigate(index - 1)}
+            aria-label={learningLetters ? 'Previous letters activity' : 'Previous word'}><span>Back</span><ChevronRight size={23} /></button>
         </div>
       </footer>
 
@@ -181,7 +216,7 @@ function App() {
           <button role="tab" id="lessons-tab" tabIndex={menu === 'lessons' ? 0 : -1} aria-controls="lessons-panel" aria-selected={menu === 'lessons'} onClick={() => setMenu('lessons')}>Lessons</button>
           <button role="tab" id="practice-tab" tabIndex={menu === 'practice' ? 0 : -1} aria-controls="practice-panel" aria-selected={menu === 'practice'} onClick={() => setMenu('practice')}>Practice{review.length > 0 && <span className="count-badge">{review.length}</span>}</button>
         </div>
-        {menu === 'lessons' ? <div role="tabpanel" id="lessons-panel" aria-labelledby="lessons-tab"><LessonPath state={state} onSelect={selectLesson} /></div>
+        {menu === 'lessons' ? <div role="tabpanel" id="lessons-panel" aria-labelledby="lessons-tab"><LessonPath state={state} onSelect={selectLesson} onSelectLetters={selectLetters} /></div>
           : <div role="tabpanel" id="practice-panel" aria-labelledby="practice-tab">
             {review.length === 0 ? <div className="practice-empty"><Bookmark size={36} strokeWidth={1.3} /><h2>No saved words yet</h2><p>Open Help on a tricky word and tap “Practise this later”.</p></div>
               : <div className="grid gap-3 pt-5 sm:grid-cols-2">{review.map(item => <button className="review-card" key={item.id} onClick={() => openReview(item)}><span className="font-arabic block text-[38px] leading-[1.8]" lang="ar" dir="rtl">{item.words.map(w => w.text).join(' ')}</span><span className="mt-2 flex items-center justify-between text-sm text-[var(--muted)]">Try again<ChevronRight size={18} /></span></button>)}</div>}
@@ -209,7 +244,8 @@ function App() {
       {aboutOpen && <Modal title="For parents & teachers" onClose={closeAbout} sheet>
         <div className="parent-notes">
           <h3>A slower beginning</h3>
-          <p>{availableLessons.length} reading steps with {allExamples.length} Quran examples. Start with fatha only, then kasra, then dhamma. Progress through longer words and connected rules, then practise advanced words and short complete verses. The next lesson opens automatically after its last example.</p>
+          <p>Begin with the 28 Arabic letters, mixed recognition and start, middle and end shapes. Two matching quizzes connect letters to their names and joined shapes to standalone letters. Drag cards, tap both matches, or use Tab and Enter. Six letters (alif, dal, dhal, ra, zay and waw) do not join to the next letter; middle and end models show a joining previous neighbour.</p>
+          <p>Then explore {availableLessons.length} reading steps with {allExamples.length} Quran examples. Start with fatha only, then kasra, then dhamma. Progress through longer words and connected rules, then practise advanced words and short complete verses. The next lesson opens automatically after its last example.</p>
           <p>Rules that cross a word boundary include two adjacent Quran words. Their recitation is greyed out: separate word clips do not model joined reading. Sentence practice uses complete verse recordings by Sheikh Mahmoud Khalil Al-Husary (Muallim). Practise connected reading with a qualified teacher.</p>
           <p>Next records an example as read; it is not an assessment of pronunciation. Your percentage counts distinct rule examples read, not repeated taps. Mixed words and sentences are extra practice and do not affect it. The progress card shows the rule totals, with a celebration at each new 10% milestone. Save tricky words through Help. Progress stays on this device; export a backup in Settings to move it.</p>
           <h3>Listen with care</h3>
@@ -218,7 +254,7 @@ function App() {
           <h3>Sources</h3>
           <p>Text, meanings, transliterations and recordings: <a className="text-link" href="https://api-docs.quran.com/" target="_blank" rel="noopener noreferrer">Quran.com</a>. Selection uses annotated Uthmani text and explicit letter checks. Generated {provenance.generated}; {provenance.excludedVerses.length} verses with inconsistent source tokenization were excluded. Learning cards remove pause/recitation annotation signs; original spelling and verse links are in each word’s Help panel.</p>
           <p>Quran font: KFGQPC Hafs Uthmanic Script, supplied unchanged. <a className="text-link" href="/fonts/LICENSE.txt" target="_blank" rel="noopener noreferrer">Font license and source</a>.</p>
-          <p>Rule explanations follow commonly taught Hafs guidance; counts depend on the transmitted route. <a className="text-link" href="https://mushafshamil.com/en/tajweed/" target="_blank" rel="noopener noreferrer">Tajweed reference</a>. Teacher review is recommended before classroom use. This course starts with vowel sounds, not alphabet recognition.</p>
+          <p>Rule explanations follow commonly taught Hafs guidance; counts depend on the transmitted route. <a className="text-link" href="https://mushafshamil.com/en/tajweed/" target="_blank" rel="noopener noreferrer">Tajweed reference</a>. Teacher review is recommended before classroom use. Alphabet names distinguish Ḥa / Ha and Ta / Ṭa; transliteration is a visual aid, not pronunciation instruction. Learn the sounds with a teacher.</p>
           <h3>Made for a quiet practice</h3>
           <p>No microphone, sign-in, advertisements, timer or leaderboard. Recordings and external source links need internet. The Quran font, lesson text and letter building are bundled with the app.</p>
           <p className="flex items-center gap-2"><Check size={18} />Your pace. One word at a time.</p>
