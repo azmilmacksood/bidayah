@@ -1,6 +1,8 @@
 Bidayah Al-Qari 1.2.0
 
+- Fixed an iOS 27 startup crash by adopting the native scene lifecycle.
 - Consistent Bidayah Al-Qari naming throughout the app and publishing material.
 - Refreshed screenshots and store artwork.
+- Kept mixed letter-shape previews steady on narrow screens.
 
 Existing student profiles, reading progress, saved practice and settings are preserved.

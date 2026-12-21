@@ -163,6 +163,11 @@ jobs:
               info = plistlib.load(file)
           assert info["CFBundleIdentifier"] == "com.alqari.bidayah", "Wrong bundle identifier"
           assert info["CFBundleDisplayName"] == "Bidayah", "Wrong installed-app name"
+          scene_manifest = info["UIApplicationSceneManifest"]
+          assert scene_manifest["UIApplicationSupportsMultipleScenes"] is False
+          scenes = scene_manifest["UISceneConfigurations"]["UIWindowSceneSessionRoleApplication"]
+          assert len(scenes) == 1 and scenes[0]["UISceneDelegateClassName"] == "App.SceneDelegate", "Missing scene-based startup"
+          assert "UISceneStoryboardFile" not in scenes[0] and "UIMainStoryboardFile" not in info, "Do not create a second bridge from a storyboard"
           sdk = info.get("DTSDKName", "")
           sdk_match = re.fullmatch(r"iphone(?:os|simulator)(\d+)(?:\.\d+)*", sdk)
           assert sdk_match and int(sdk_match[1]) >= 27, f"Built app must use iOS SDK 27 or newer; found {sdk!r}"

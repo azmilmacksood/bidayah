@@ -21,6 +21,13 @@ and the in-app brand use **Bidayah Al-Qari**.
   and CSS container-query typography. Android requires an updated Chromium
   WebView (111+). CocoaPods is not used.
 
+Capacitor 8.5 supplies the iOS scene lifecycle required by SDK 27. The App
+target compiles `SceneDelegate.swift`, declares its single scene in
+`Info.plist`, and creates the Capacitor bridge window in that delegate.
+Do not restore a main/scene storyboard entry: it would create a second bridge.
+URL opens and universal links are forwarded through `SceneDelegateProxy`.
+See the [Capacitor migration guide](https://capacitorjs.com/docs/updating/8-5).
+
 ```text
 npm run native:assets
 npm run native:check

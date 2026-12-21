@@ -1,6 +1,7 @@
 """Capture actual Capacitor home screens on CI-owned iPhone/iPad simulators."""
 
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -9,6 +10,7 @@ import time
 
 
 def simctl(*arguments, capture=False):
+    print("simctl", *arguments, flush=True)
     return subprocess.run(
         ["xcrun", "simctl", *arguments],
         check=True, text=True, capture_output=capture, timeout=300,
@@ -40,11 +42,14 @@ def main(app, destination):
                 simctl("boot", identifier)
             simctl("bootstatus", identifier, "-b")
             simctl("ui", identifier, "appearance", "light")
-            simctl("status_bar", identifier, "override", "--time", "9:41",
-                   "--batteryState", "charged", "--batteryLevel", "100")
             simctl("install", identifier, str(app))
-            simctl("launch", identifier, "com.alqari.bidayah")
+            launched = simctl("launch", identifier, "com.alqari.bidayah", capture=True).stdout
+            print(launched, flush=True)
+            process = re.search(r":\s*(\d+)\s*$", launched)
+            if process is None:
+                raise RuntimeError(f"Simulator did not report an app process: {launched}")
             time.sleep(8)
+            os.kill(int(process[1]), 0)
             filename = f"{form}-native-home.png"
             simctl("io", identifier, "screenshot", str(destination / filename))
             captures.append({"file": filename, "device": device["name"], "runtime": runtime,
