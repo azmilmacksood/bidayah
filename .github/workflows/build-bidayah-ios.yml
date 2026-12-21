@@ -163,9 +163,10 @@ jobs:
               info = plistlib.load(file)
           assert info["CFBundleIdentifier"] == "com.alqari.bidayah", "Wrong bundle identifier"
           assert info["CFBundleDisplayName"] == "Bidayah", "Wrong installed-app name"
-          scene_manifest = info["UIApplicationSceneManifest"]
-          assert scene_manifest["UIApplicationSupportsMultipleScenes"] is False
-          scenes = scene_manifest["UISceneConfigurations"]["UIWindowSceneSessionRoleApplication"]
+          scene_manifest = info.get("UIApplicationSceneManifest")
+          assert isinstance(scene_manifest, dict), "Missing scene-based startup"
+          assert scene_manifest.get("UIApplicationSupportsMultipleScenes") is False, "Bidayah uses a single scene"
+          scenes = scene_manifest.get("UISceneConfigurations", {}).get("UIWindowSceneSessionRoleApplication", [])
           assert len(scenes) == 1 and scenes[0]["UISceneDelegateClassName"] == "App.SceneDelegate", "Missing scene-based startup"
           assert "UISceneStoryboardFile" not in scenes[0] and "UIMainStoryboardFile" not in info, "Do not create a second bridge from a storyboard"
           sdk = info.get("DTSDKName", "")
