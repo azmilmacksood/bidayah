@@ -12,7 +12,7 @@ const paired = ['idgham-ghunnah', 'idgham-clear', 'meem-idgham', 'meem-ikhfa', '
 const letterCount = value => [...value.replace(/[\u064b-\u065f\u0670\u06d6-\u06edـ]/gu, '')].filter(char => /\p{L}/u.test(char)).length
 
 test('all rule lessons have 40 distinct examples and extended sections have 200 each', () => {
-  assert.equal(entries.length, 25)
+  assert.equal(entries.length, 27)
   const ids = new Set()
   for (const [id, examples] of entries) {
     assert.equal(examples.length, ['advanced-words', 'sentences'].includes(id) ? 200 : 40, id)
@@ -37,7 +37,7 @@ test('all rule lessons have 40 distinct examples and extended sections have 200 
       }
     }
   }
-  assert.equal(ids.size, 1320)
+  assert.equal(ids.size, 1400)
 })
 
 test('longer words are taught deliberately without relaxing the introductory vowel constraints', () => {
@@ -93,6 +93,35 @@ test('Qalqala models internal sukoon on all five letters without introducing lat
     assert.doesNotMatch(word, /ِ[يى](?![ًٌٍَُِّ])|ُو(?![ًٌٍَُِّ])/u)
   }
   assert.deepEqual([...covered].sort(), [...'قطبجد'].sort())
+})
+
+test('sound-weight lessons balance heavy/light examples without advanced marks or Ra exceptions', () => {
+  const heavy = /[خصضغطقظ]/u
+  for (const id of ['heavy-light', 'ra-heavy-light']) {
+    const examples = curriculum[id]
+    assert.equal(examples.filter(example => example.isHeavy === true).length, 20)
+    assert.equal(examples.filter(example => example.isHeavy === false).length, 20)
+    for (const example of examples) {
+      const word = text(example)
+      assert.match(word, /[َُِ]/u, `${id}: exclude unvowelled disconnected letters`)
+      assert.doesNotMatch(word, /[ٓۥۦٱًٌٍ]|[نم]ّ/u)
+      assert.doesNotMatch(word.replace(/\p{M}|ـ/gu, ''), /لله/u)
+      if (id === 'heavy-light') {
+        assert.doesNotMatch(word, /ر/u)
+        assert.equal(example.isHeavy, heavy.test(word))
+      } else {
+        assert.equal([...word.matchAll(/ر/gu)].length, 1)
+        assert.match(word, /ر[َُِ](?=\p{L})/u, 'Use an internally vowelled Ra, not a stopping or sukoon exception')
+        assert.equal(example.isHeavy, /ر[َُ]/u.test(word))
+      }
+    }
+  }
+  for (const letter of ['خ', 'ص', 'ض', 'غ', 'ط', 'ق', 'ظ']) {
+    assert(curriculum['heavy-light'].some(example => text(example).includes(letter)), `Cover heavy ${letter}`)
+  }
+  for (const vowel of ['َ', 'ُ', 'ِ']) {
+    assert(curriculum['ra-heavy-light'].some(example => text(example).includes(`ر${vowel}`)), `Cover Ra with ${vowel}`)
+  }
 })
 
 test('sukoon and shadda lessons do not borrow later long-vowel or nasal-shadda rules', () => {

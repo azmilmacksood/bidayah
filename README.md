@@ -87,7 +87,7 @@ Next records a word as read, not as correctly pronounced. There is no microphone
 
 ### A rule-only scorecard
 
-Directly below Help, a quiet **“N% done”** control shows completion and opens the full scorecard in Lessons. There is no competing footer progress bar. It counts distinct current rule examples read out of **920**, across the **23 rule lessons**. Repeating an example cannot inflate the score. **Mixed words and Sentences are extra practice and do not count toward the percentage or milestones.**
+Directly below Help, a quiet **“N% done”** control shows completion and opens the full scorecard in Lessons. There is no competing footer progress bar. It counts distinct current rule examples read out of **1,000**, across the **25 rule lessons**. Repeating an example cannot inflate the score. **Mixed words and Sentences are extra practice and do not count toward the percentage or milestones.**
 
 Percentages round down, so 100% requires every rule example. New 10%, 20%, through 100% milestones show encouraging congratulations. Celebrated milestones are saved with progress and backups, so rereading or reloading does not repeat them. Existing backups without milestone history still import. This measures reading completion, not pronunciation accuracy.
 
@@ -141,7 +141,7 @@ captures. Neither method replaces physical-device and accessibility review.
 
 ## A gradual course with longer words
 
-The course has **23 rule lessons with 40 distinct Quran examples each**, followed by **200 Mixed words** and **200 Sentences** examples: **1,320 examples in total**. All lessons are selectable. Eighteen rule lessons use single-word examples; five rules requiring connected reading use adjacent word pairs instead, with recitation greyed out.
+The course has **25 rule lessons with 40 distinct Quran examples each**, followed by **200 Mixed words** and **200 Sentences** examples: **1,400 examples in total**. All lessons are selectable. Twenty rule lessons use single-word examples; five rules requiring connected reading use adjacent word pairs instead, with recitation greyed out.
 
 Selection deliberately includes four-, five- and six-letter words, then seven to ten letters in advanced lessons where available. The first fatha/kasra lessons reach five letters; strict kasratayn/dhammatayn examples reach four because longer examples introduce marks that have not yet been taught. Longer words never take priority over a sound teaching sequence.
 
@@ -159,21 +159,23 @@ Lesson titles use familiar tajweed terms rather than metaphorical English names.
 8. Qalqala — internal sukoon on ق ط ب ج د, without introducing later marks.
 9. Shadda.
 10. Madd.
-11. Ghunna Noon.
-12. Ghunna Meem.
-13. Iqlab.
-14. Ikhfa of noon.
-15. Idgham with ghunnah — two-word reading; recitation unavailable.
-16. Idgham without ghunnah — two-word reading; recitation unavailable.
-17. Izhar of noon.
-18. Idgham of meem — two-word reading; recitation unavailable.
-19. Ikhfa of meem — two-word reading; recitation unavailable.
-20. Madd wajib muttasil.
-21. Madd jaiz munfasil — two-word reading; recitation unavailable.
-22. Madd lazim.
-23. Madd arid lis-sukoon.
-24. Mixed words — 200 longer words combining learned sounds.
-25. Sentences — 200 complete short Quran verses with Sheikh Husary Muallim recitation.
+11. Heavy and light letters — all seven heavy letters, balanced with light examples.
+12. Heavy and light Ra — vowelled Ra: fatha/damma heavy, kasra light.
+13. Ghunna Noon.
+14. Ghunna Meem.
+15. Iqlab.
+16. Ikhfa of noon.
+17. Idgham with ghunnah — two-word reading; recitation unavailable.
+18. Idgham without ghunnah — two-word reading; recitation unavailable.
+19. Izhar of noon.
+20. Idgham of meem — two-word reading; recitation unavailable.
+21. Ikhfa of meem — two-word reading; recitation unavailable.
+22. Madd wajib muttasil.
+23. Madd jaiz munfasil — two-word reading; recitation unavailable.
+24. Madd lazim.
+25. Madd arid lis-sukoon.
+26. Mixed words — 200 longer words combining learned sounds.
+27. Sentences — 200 complete short Quran verses with Sheikh Husary Muallim recitation.
 
 The first six lessons strictly exclude sukoon, shadda and long vowels except the supporting alif of fathatayn. Noon/meem shadda and the two types of idgham are separate steps. Difficulty ordering is an orthographic heuristic, not a teacher-certified reading assessment.
 
@@ -184,15 +186,45 @@ word recording models connected tanween; a teacher should model the continued
 an/in/un endings. Qalqala follows Sukoon, covering all five letters with a quiet
 internal consonant and no new shadda, tanween or madd marks.
 
-Version 4 progress migrates version 3 tanween positions by stable example ID,
+After natural Madd, the two sound-weight lessons each contain twenty heavy and
+twenty light examples, graded from easier to harder spellings. The general
+contrast covers all seven heavy letters and avoids Ra and the special lam of
+Allah. Ra practice uses one internally vowelled Ra in each word, excluding
+sukoon and stopping exceptions. Both avoid nasal shadda, advanced madd and
+disconnected opening letters. One short cue replaces the usual reading prompt;
+full teaching guidance remains in Help.
+
+Settings → **Teacher settings**, below listening speed/repetition and above the
+transliteration switch, has a student selector and an add-student field.
+Existing progress is retained as **My progress**. A new student starts at
+Alphabet with no completed examples, saved words or milestones, using the
+current display/listening preferences. Switching students restores their own
+letters, lesson, position, completion, practice list, milestones and settings.
+The selected name replaces the brand's secondary text, without adding another
+row to the reading screen. Names are local only; a nickname is enough.
+
+Version 5 saves the current learner and inactive student snapshots together in
+one localStorage record. It upgrades versions 1–4 without discarding progress.
+Backups include every student; restoring one replaces the complete roster.
+Older single-learner backups replace only the selected student's progress.
+Starting over also affects only the selected student. Backups have a 10 MB
+import limit; actual on-device storage capacity depends on the browser.
+
+The version 4 migration maps version 3 tanween positions by stable example ID,
 not the reshuffled index. If a selected example was replaced, its lesson starts
 at the first suitable word. Historical completed/saved IDs remain in backups;
 only current examples count toward rule completion. Alphabet progress,
 preferences and unchanged reading positions are preserved.
+When loading fails, saving stays blocked and the original record is left
+untouched. The app retries on focus or a storage update and restores only a
+valid existing record, clearing a stale warning without resetting progress.
+Unreadable student lists or missing inactive progress also block saving;
+adding students, exporting incomplete data and resetting are disabled until
+the record is recovered or a valid backup is imported.
 
 ## Text and audio correctness
 
-`src/data/curriculum.json` bundles 1,320 examples with verse references, word positions, source Uthmani text, simplified learning spelling, contextual transliteration, meaning and word-recording locations. Each source token contains one written word; API entries that combine multiple written words are excluded. Multiword examples contain adjacent words from the same verse, and sentence examples contain the complete verse. Pause and small recitation annotation signs are removed from learning cards; original text remains in Help → For parents & teachers. Content is rendered as text, never raw HTML.
+`src/data/curriculum.json` bundles 1,400 examples with verse references, word positions, source Uthmani text, simplified learning spelling, contextual transliteration, meaning and word-recording locations. Each source token contains one written word; API entries that combine multiple written words are excluded. Multiword examples contain adjacent words from the same verse, and sentence examples contain the complete verse. Pause and small recitation annotation signs are removed from learning cards; original text remains in Help → For parents & teachers. Content is rendered as text, never raw HTML.
 
 ```powershell
 npm run curriculum:generate
@@ -229,7 +261,7 @@ The app icon uses **بِدَايَة** in the same Quran typeface, with Mushaf a
 
 ## Data and privacy
 
-The `qaida-al-qari:v1` storage key contains a validated, versioned state (currently version 3), independent of Mushaf storage. Version 1/2 backups migrate using `legacy-example-ids.json` to restore the current word by identity when still selected, not by its old numerical position. Older paired-rule backups can return to their restored lessons. Old read/saved IDs remain in backups, even when their exercises are no longer displayed, but only current rule examples count toward completion. Milestone history defaults to empty only for older backups where it is absent. Settings offers backup export/import and a confirmed reset. Invalid saved data is not silently overwritten. No login, microphone, analytics or learner API is used. Recordings and external Quran links need internet; text and the font are bundled, but there is no offline-install claim.
+The `qaida-al-qari:v1` storage key contains a validated, versioned student book (currently version 5), independent of Mushaf storage. Student names/nicknames and learning records stay on the device and in exported backups; there is no developer-operated student database. Version 1/2 backups migrate using `legacy-example-ids.json` to restore the current word by identity when still selected, not by its old numerical position. Older paired-rule backups can return to their restored lessons. Old read/saved IDs remain in backups, even when their exercises are no longer displayed, but only current rule examples count toward completion. Milestone history defaults to empty only for older backups where it is absent. Settings offers full-student-book backup export/import and a confirmed reset of the selected student. Invalid saved data is not silently overwritten. No login, microphone, analytics or learner API is used. Recordings and external Quran links need internet; text and the font are bundled, but there is no offline-install claim.
 
 ## Isolated Azure publication
 

@@ -7339,6 +7339,1530 @@
       "repeated": false
     }
   ],
+  "heavy-light": [
+    {
+      "id": "heavy-light-2:2-3",
+      "reference": "2:2",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "لَا",
+          "sourceText": "لَا",
+          "transliteration": "lā",
+          "meaning": "no",
+          "audio": "https://audio.qurancdn.com/wbw/002_002_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 2,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:91-21",
+      "reference": "2:91",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "قُلْ",
+          "sourceText": "قُلْ",
+          "transliteration": "qul",
+          "meaning": "Say",
+          "audio": "https://audio.qurancdn.com/wbw/002_091_021.mp3",
+          "position": 21
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 2,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-7:199-1",
+      "reference": "7:199",
+      "chapter": "Al-A'raf",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "خُذِ",
+          "sourceText": "خُذِ",
+          "transliteration": "khudhi",
+          "meaning": "Hold",
+          "audio": "https://audio.qurancdn.com/wbw/007_199_001.mp3",
+          "position": 1
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 2,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:33-14",
+      "reference": "2:33",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "غَيْبَ",
+          "sourceText": "غَيْبَ",
+          "transliteration": "ghayba",
+          "meaning": "(the) unseen",
+          "audio": "https://audio.qurancdn.com/wbw/002_033_014.mp3",
+          "position": 14
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:64-7",
+      "reference": "2:64",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "فَضْلُ",
+          "sourceText": "فَضْلُ",
+          "transliteration": "faḍlu",
+          "meaning": "(for the) Grace",
+          "audio": "https://audio.qurancdn.com/wbw/002_064_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:76-8",
+      "reference": "2:76",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "خَلَا",
+          "sourceText": "خَلَا",
+          "transliteration": "khalā",
+          "meaning": "meet in private",
+          "audio": "https://audio.qurancdn.com/wbw/002_076_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:231-19",
+      "reference": "2:231",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "ظَلَمَ",
+          "sourceText": "ظَلَمَ",
+          "transliteration": "ẓalama",
+          "meaning": "he wronged",
+          "audio": "https://audio.qurancdn.com/wbw/002_231_019.mp3",
+          "position": 19
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:249-2",
+      "reference": "2:249",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "فَصَلَ",
+          "sourceText": "فَصَلَ",
+          "transliteration": "faṣala",
+          "meaning": "set out",
+          "audio": "https://audio.qurancdn.com/wbw/002_249_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-4:3-9",
+      "reference": "4:3",
+      "chapter": "An-Nisa",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "طَابَ",
+          "sourceText": "طَابَ",
+          "transliteration": "ṭāba",
+          "meaning": "seems suitable",
+          "audio": "https://audio.qurancdn.com/wbw/004_003_009.mp3",
+          "position": 9
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-4:119-9",
+      "reference": "4:119",
+      "chapter": "An-Nisa",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "خَلْقَ",
+          "sourceText": "خَلْقَ",
+          "transliteration": "khalqa",
+          "meaning": "(the) creation",
+          "audio": "https://audio.qurancdn.com/wbw/004_119_009.mp3",
+          "position": 9
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-15:89-1",
+      "reference": "15:89",
+      "chapter": "Al-Hijr",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "وَقُلْ",
+          "sourceText": "وَقُلْ",
+          "transliteration": "waqul",
+          "meaning": "And say",
+          "audio": "https://audio.qurancdn.com/wbw/015_089_001.mp3",
+          "position": 1
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-42:49-8",
+      "reference": "42:49",
+      "chapter": "Ash-Shuraa",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "يَهَبُ",
+          "sourceText": "يَهَبُ",
+          "transliteration": "yahabu",
+          "meaning": "He grants",
+          "audio": "https://audio.qurancdn.com/wbw/042_049_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-72:3-3",
+      "reference": "72:3",
+      "chapter": "Al-Jinn",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "جَدُّ",
+          "sourceText": "جَدُّ",
+          "transliteration": "jaddu",
+          "meaning": "(the) Majesty",
+          "audio": "https://audio.qurancdn.com/wbw/072_003_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 3.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-1:5-2",
+      "reference": "1:5",
+      "chapter": "Al-Fatihah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "نَعْبُدُ",
+          "sourceText": "نَعْبُدُ",
+          "transliteration": "naʿbudu",
+          "meaning": "we worship",
+          "audio": "https://audio.qurancdn.com/wbw/001_005_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-5:64-12",
+      "reference": "5:64",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "يَدَاهُ",
+          "sourceText": "يَدَاهُ",
+          "transliteration": "yadāhu",
+          "meaning": "His Hands",
+          "audio": "https://audio.qurancdn.com/wbw/005_064_012.mp3",
+          "position": 12
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-15:5-2",
+      "reference": "15:5",
+      "chapter": "Al-Hijr",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "تَسْبِقُ",
+          "sourceText": "تَسْبِقُ",
+          "transliteration": "tasbiqu",
+          "meaning": "(can) advance",
+          "audio": "https://audio.qurancdn.com/wbw/015_005_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-33:53-6",
+      "reference": "33:53",
+      "chapter": "Al-Ahzab",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "بُيُوتَ",
+          "sourceText": "بُيُوتَ",
+          "transliteration": "buyūta",
+          "meaning": "(the) houses",
+          "audio": "https://audio.qurancdn.com/wbw/033_053_006.mp3",
+          "position": 6
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-4:3-14",
+      "reference": "4:3",
+      "chapter": "An-Nisa",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَثُلَـٰثَ",
+          "sourceText": "وَثُلَـٰثَ",
+          "transliteration": "wathulātha",
+          "meaning": "or three",
+          "audio": "https://audio.qurancdn.com/wbw/004_003_014.mp3",
+          "position": 14
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-4:81-7",
+      "reference": "4:81",
+      "chapter": "An-Nisa",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "بَيَّتَ",
+          "sourceText": "بَيَّتَ",
+          "transliteration": "bayyata",
+          "meaning": "plan by night",
+          "audio": "https://audio.qurancdn.com/wbw/004_081_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-11:114-1",
+      "reference": "11:114",
+      "chapter": "Hud",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "وَأَقِمِ",
+          "sourceText": "وَأَقِمِ",
+          "transliteration": "wa-aqimi",
+          "meaning": "And establish",
+          "audio": "https://audio.qurancdn.com/wbw/011_114_001.mp3",
+          "position": 1
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.6,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-1:7-4",
+      "reference": "1:7",
+      "chapter": "Al-Fatihah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "عَلَيْهِمْ",
+          "sourceText": "عَلَيْهِمْ",
+          "transliteration": "ʿalayhim",
+          "meaning": "on them",
+          "audio": "https://audio.qurancdn.com/wbw/001_007_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-5:78-10",
+      "reference": "5:78",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَعِيسَى",
+          "sourceText": "وَعِيسَى",
+          "transliteration": "waʿīsā",
+          "meaning": "and Isa",
+          "audio": "https://audio.qurancdn.com/wbw/005_078_010.mp3",
+          "position": 10
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-15:57-3",
+      "reference": "15:57",
+      "chapter": "Al-Hijr",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "خَطْبُكُمْ",
+          "sourceText": "خَطْبُكُمْ",
+          "transliteration": "khaṭbukum",
+          "meaning": "(is) your business",
+          "audio": "https://audio.qurancdn.com/wbw/015_057_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-40:20-9",
+      "reference": "40:20",
+      "chapter": "Ghafir",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "يَقْضُونَ",
+          "sourceText": "يَقْضُونَ",
+          "transliteration": "yaqḍūna",
+          "meaning": "they judge",
+          "audio": "https://audio.qurancdn.com/wbw/040_020_009.mp3",
+          "position": 9
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-81:9-1",
+      "reference": "81:9",
+      "chapter": "At-Takwir",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "بِأَىِّ",
+          "sourceText": "بِأَىِّ",
+          "transliteration": "bi-ayyi",
+          "meaning": "For what",
+          "audio": "https://audio.qurancdn.com/wbw/081_009_001.mp3",
+          "position": 1
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5.1,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-5:13-19",
+      "reference": "5:13",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "تَطَّلِعُ",
+          "sourceText": "تَطَّلِعُ",
+          "transliteration": "taṭṭaliʿu",
+          "meaning": "to discover",
+          "audio": "https://audio.qurancdn.com/wbw/005_013_019.mp3",
+          "position": 19
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-20:87-13",
+      "reference": "20:87",
+      "chapter": "Taha",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "فَكَذَٰلِكَ",
+          "sourceText": "فَكَذَٰلِكَ",
+          "transliteration": "fakadhālika",
+          "meaning": "and thus",
+          "audio": "https://audio.qurancdn.com/wbw/020_087_013.mp3",
+          "position": 13
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-12:78-10",
+      "reference": "12:78",
+      "chapter": "Yusuf",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "أَحَدَنَا",
+          "sourceText": "أَحَدَنَا",
+          "transliteration": "aḥadanā",
+          "meaning": "one of us",
+          "audio": "https://audio.qurancdn.com/wbw/012_078_010.mp3",
+          "position": 10
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5.6,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-1:5-4",
+      "reference": "1:5",
+      "chapter": "Al-Fatihah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "نَسْتَعِينُ",
+          "sourceText": "نَسْتَعِينُ",
+          "transliteration": "nastaʿīnu",
+          "meaning": "we ask for help",
+          "audio": "https://audio.qurancdn.com/wbw/001_005_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:4-12",
+      "reference": "2:4",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "يُوقِنُونَ",
+          "sourceText": "يُوقِنُونَ",
+          "transliteration": "yūqinūna",
+          "meaning": "firmly believe",
+          "audio": "https://audio.qurancdn.com/wbw/002_004_012.mp3",
+          "position": 12
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-5:13-5",
+      "reference": "5:13",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَجَعَلْنَا",
+          "sourceText": "وَجَعَلْنَا",
+          "transliteration": "wajaʿalnā",
+          "meaning": "and We made",
+          "audio": "https://audio.qurancdn.com/wbw/005_013_005.mp3",
+          "position": 5
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-16:104-8",
+      "reference": "16:104",
+      "chapter": "An-Nahl",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "يَهْدِيهِمُ",
+          "sourceText": "يَهْدِيهِمُ",
+          "transliteration": "yahdīhimu",
+          "meaning": "Allah will guide them",
+          "audio": "https://audio.qurancdn.com/wbw/016_104_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-42:16-14",
+      "reference": "42:16",
+      "chapter": "Ash-Shuraa",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَعَلَيْهِمْ",
+          "sourceText": "وَعَلَيْهِمْ",
+          "transliteration": "waʿalayhim",
+          "meaning": "and upon them",
+          "audio": "https://audio.qurancdn.com/wbw/042_016_014.mp3",
+          "position": 14
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-4:61-13",
+      "reference": "4:61",
+      "chapter": "An-Nisa",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "يَصُدُّونَ",
+          "sourceText": "يَصُدُّونَ",
+          "transliteration": "yaṣuddūna",
+          "meaning": "turning away",
+          "audio": "https://audio.qurancdn.com/wbw/004_061_013.mp3",
+          "position": 13
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-37:157-2",
+      "reference": "37:157",
+      "chapter": "As-Saffat",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "بِكِتَـٰبِكُمْ",
+          "sourceText": "بِكِتَـٰبِكُمْ",
+          "transliteration": "bikitābikum",
+          "meaning": "your book",
+          "audio": "https://audio.qurancdn.com/wbw/037_157_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:3-4",
+      "reference": "2:3",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "وَيُقِيمُونَ",
+          "sourceText": "وَيُقِيمُونَ",
+          "transliteration": "wayuqīmūna",
+          "meaning": "and establish",
+          "audio": "https://audio.qurancdn.com/wbw/002_003_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-2:286-19",
+      "reference": "2:286",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "أَخْطَأْنَا",
+          "sourceText": "أَخْطَأْنَا ۚ",
+          "transliteration": "akhṭanā",
+          "meaning": "we err",
+          "audio": "https://audio.qurancdn.com/wbw/002_286_019.mp3",
+          "position": 19
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7.2,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-80:7-4",
+      "reference": "80:7",
+      "chapter": "'Abasa",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "يَزَّكَّىٰ",
+          "sourceText": "يَزَّكَّىٰ",
+          "transliteration": "yazzakkā",
+          "meaning": "he purifies himself",
+          "audio": "https://audio.qurancdn.com/wbw/080_007_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7.5,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-83:19-4",
+      "reference": "83:19",
+      "chapter": "Al-Mutaffifin",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "عِلِّيُّونَ",
+          "sourceText": "عِلِّيُّونَ",
+          "transliteration": "ʿilliyyūna",
+          "meaning": "(is) Illiyun",
+          "audio": "https://audio.qurancdn.com/wbw/083_019_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 8,
+      "repeated": false
+    },
+    {
+      "id": "heavy-light-24:26-8",
+      "reference": "24:26",
+      "chapter": "An-Nur",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "لِلطَّيِّبَـٰتِ",
+          "sourceText": "لِلطَّيِّبَـٰتِ ۚ",
+          "transliteration": "lilṭṭayyibāti",
+          "meaning": "(are) for good women",
+          "audio": "https://audio.qurancdn.com/wbw/024_026_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 9.5,
+      "repeated": false
+    }
+  ],
+  "ra-heavy-light": [
+    {
+      "id": "ra-heavy-light-2:2-4",
+      "reference": "2:2",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رَيْبَ",
+          "sourceText": "رَيْبَ ۛ",
+          "transliteration": "rayba",
+          "meaning": "doubt",
+          "audio": "https://audio.qurancdn.com/wbw/002_002_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-8:11-15",
+      "reference": "8:11",
+      "chapter": "Al-Anfal",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "رِجْزَ",
+          "sourceText": "رِجْزَ",
+          "transliteration": "rij'za",
+          "meaning": "evil (suggestions)",
+          "audio": "https://audio.qurancdn.com/wbw/008_011_015.mp3",
+          "position": 15
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-16:102-3",
+      "reference": "16:102",
+      "chapter": "An-Nahl",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رُوحُ",
+          "sourceText": "رُوحُ",
+          "transliteration": "rūḥu",
+          "meaning": "the Holy Spirit",
+          "audio": "https://audio.qurancdn.com/wbw/016_102_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-48:18-2",
+      "reference": "48:18",
+      "chapter": "Al-Fath",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رَضِىَ",
+          "sourceText": "رَضِىَ",
+          "transliteration": "raḍiya",
+          "meaning": "Allah was pleased",
+          "audio": "https://audio.qurancdn.com/wbw/048_018_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-8:17-12",
+      "reference": "8:17",
+      "chapter": "Al-Anfal",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رَمَىٰ",
+          "sourceText": "رَمَىٰ ۚ",
+          "transliteration": "ramā",
+          "meaning": "threw",
+          "audio": "https://audio.qurancdn.com/wbw/008_017_012.mp3",
+          "position": 12
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3.5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:16-7",
+      "reference": "2:16",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رَبِحَت",
+          "sourceText": "رَبِحَت",
+          "transliteration": "rabiḥat",
+          "meaning": "profited",
+          "audio": "https://audio.qurancdn.com/wbw/002_016_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-7:2-7",
+      "reference": "7:2",
+      "chapter": "Al-A'raf",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "صَدْرِكَ",
+          "sourceText": "صَدْرِكَ",
+          "transliteration": "ṣadrika",
+          "meaning": "your breast",
+          "audio": "https://audio.qurancdn.com/wbw/007_002_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-18:78-3",
+      "reference": "18:78",
+      "chapter": "Al-Kahf",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "فِرَاقُ",
+          "sourceText": "فِرَاقُ",
+          "transliteration": "firāqu",
+          "meaning": "(is) parting",
+          "audio": "https://audio.qurancdn.com/wbw/018_078_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-37:91-1",
+      "reference": "37:91",
+      "chapter": "As-Saffat",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "فَرَاغَ",
+          "sourceText": "فَرَاغَ",
+          "transliteration": "farāgha",
+          "meaning": "Then he turned",
+          "audio": "https://audio.qurancdn.com/wbw/037_091_001.mp3",
+          "position": 1
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-53:18-2",
+      "reference": "53:18",
+      "chapter": "An-Najm",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رَأَىٰ",
+          "sourceText": "رَأَىٰ",
+          "transliteration": "raā",
+          "meaning": "he saw",
+          "audio": "https://audio.qurancdn.com/wbw/053_018_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 4.1,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-7:137-6",
+      "reference": "7:137",
+      "chapter": "Al-A'raf",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "مَشَـٰرِقَ",
+          "sourceText": "مَشَـٰرِقَ",
+          "transliteration": "mashāriqa",
+          "meaning": "(the) eastern (parts)",
+          "audio": "https://audio.qurancdn.com/wbw/007_137_006.mp3",
+          "position": 6
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-12:65-6",
+      "reference": "12:65",
+      "chapter": "Yusuf",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رُدَّتْ",
+          "sourceText": "رُدَّتْ",
+          "transliteration": "ruddat",
+          "meaning": "returned",
+          "audio": "https://audio.qurancdn.com/wbw/012_065_006.mp3",
+          "position": 6
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-16:98-2",
+      "reference": "16:98",
+      "chapter": "An-Nahl",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "قَرَأْتَ",
+          "sourceText": "قَرَأْتَ",
+          "transliteration": "qarata",
+          "meaning": "you recite",
+          "audio": "https://audio.qurancdn.com/wbw/016_098_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:6-3",
+      "reference": "2:6",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "كَفَرُوا",
+          "sourceText": "كَفَرُوا۟",
+          "transliteration": "kafarū",
+          "meaning": "disbelieve[d]",
+          "audio": "https://audio.qurancdn.com/wbw/002_006_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-6:10-8",
+      "reference": "6:10",
+      "chapter": "Al-An'am",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "سَخِرُوا",
+          "sourceText": "سَخِرُوا۟",
+          "transliteration": "sakhirū",
+          "meaning": "scoffed",
+          "audio": "https://audio.qurancdn.com/wbw/006_010_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-14:10-2",
+      "reference": "14:10",
+      "chapter": "Ibrahim",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رُسُلُهُمْ",
+          "sourceText": "رُسُلُهُمْ",
+          "transliteration": "rusuluhum",
+          "meaning": "their Messengers",
+          "audio": "https://audio.qurancdn.com/wbw/014_010_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-25:30-3",
+      "reference": "25:30",
+      "chapter": "Al-Furqan",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "يَـٰرَبِّ",
+          "sourceText": "يَـٰرَبِّ",
+          "transliteration": "yārabbi",
+          "meaning": "O my Lord",
+          "audio": "https://audio.qurancdn.com/wbw/025_030_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-35:39-14",
+      "reference": "35:39",
+      "chapter": "Fatir",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "كُفْرُهُمْ",
+          "sourceText": "كُفْرُهُمْ",
+          "transliteration": "kuf'ruhum",
+          "meaning": "their disbelief",
+          "audio": "https://audio.qurancdn.com/wbw/035_039_014.mp3",
+          "position": 14
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:127-8",
+      "reference": "2:127",
+      "chapter": "Al-Baqarah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رَبَّنَا",
+          "sourceText": "رَبَّنَا",
+          "transliteration": "rabbanā",
+          "meaning": "(saying), \"Our Lord",
+          "audio": "https://audio.qurancdn.com/wbw/002_127_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5.5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-7:119-4",
+      "reference": "7:119",
+      "chapter": "Al-A'raf",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "صَـٰغِرِينَ",
+          "sourceText": "صَـٰغِرِينَ",
+          "transliteration": "ṣāghirīna",
+          "meaning": "humiliated",
+          "audio": "https://audio.qurancdn.com/wbw/007_119_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5.5,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-9:40-7",
+      "reference": "9:40",
+      "chapter": "At-Tawbah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "أَخْرَجَهُ",
+          "sourceText": "أَخْرَجَهُ",
+          "transliteration": "akhrajahu",
+          "meaning": "drove him out",
+          "audio": "https://audio.qurancdn.com/wbw/009_040_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5.6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:17-12",
+      "reference": "2:17",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "بِنُورِهِمْ",
+          "sourceText": "بِنُورِهِمْ",
+          "transliteration": "binūrihim",
+          "meaning": "their light",
+          "audio": "https://audio.qurancdn.com/wbw/002_017_012.mp3",
+          "position": 12
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:73-8",
+      "reference": "2:73",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَيُرِيكُمْ",
+          "sourceText": "وَيُرِيكُمْ",
+          "transliteration": "wayurīkum",
+          "meaning": "and shows you",
+          "audio": "https://audio.qurancdn.com/wbw/002_073_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:84-8",
+      "reference": "2:84",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "تُخْرِجُونَ",
+          "sourceText": "تُخْرِجُونَ",
+          "transliteration": "tukh'rijūna",
+          "meaning": "(will) evict",
+          "audio": "https://audio.qurancdn.com/wbw/002_084_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:88-7",
+      "reference": "2:88",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "بِكُفْرِهِمْ",
+          "sourceText": "بِكُفْرِهِمْ",
+          "transliteration": "bikuf'rihim",
+          "meaning": "for their disbelief",
+          "audio": "https://audio.qurancdn.com/wbw/002_088_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:98-7",
+      "reference": "2:98",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَجِبْرِيلَ",
+          "sourceText": "وَجِبْرِيلَ",
+          "transliteration": "wajib'rīla",
+          "meaning": "and Jibreel",
+          "audio": "https://audio.qurancdn.com/wbw/002_098_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:101-19",
+      "reference": "2:101",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "ظُهُورِهِمْ",
+          "sourceText": "ظُهُورِهِمْ",
+          "transliteration": "ẓuhūrihim",
+          "meaning": "their backs",
+          "audio": "https://audio.qurancdn.com/wbw/002_101_019.mp3",
+          "position": 19
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:108-2",
+      "reference": "2:108",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "تُرِيدُونَ",
+          "sourceText": "تُرِيدُونَ",
+          "transliteration": "turīdūna",
+          "meaning": "(do) you wish",
+          "audio": "https://audio.qurancdn.com/wbw/002_108_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:146-6",
+      "reference": "2:146",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "يَعْرِفُونَ",
+          "sourceText": "يَعْرِفُونَ",
+          "transliteration": "yaʿrifūna",
+          "meaning": "they recognize",
+          "audio": "https://audio.qurancdn.com/wbw/002_146_006.mp3",
+          "position": 6
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-5:89-33",
+      "reference": "5:89",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "كَفَّـٰرَةُ",
+          "sourceText": "كَفَّـٰرَةُ",
+          "transliteration": "kaffāratu",
+          "meaning": "(is the) expiation",
+          "audio": "https://audio.qurancdn.com/wbw/005_089_033.mp3",
+          "position": 33
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-11:29-20",
+      "reference": "11:29",
+      "chapter": "Hud",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "أَرَىٰكُمْ",
+          "sourceText": "أَرَىٰكُمْ",
+          "transliteration": "arākum",
+          "meaning": "see you",
+          "audio": "https://audio.qurancdn.com/wbw/011_029_020.mp3",
+          "position": 20
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6.1,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-2:85-6",
+      "reference": "2:85",
+      "chapter": "Al-Baqarah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَتُخْرِجُونَ",
+          "sourceText": "وَتُخْرِجُونَ",
+          "transliteration": "watukh'rijūna",
+          "meaning": "and evict",
+          "audio": "https://audio.qurancdn.com/wbw/002_085_006.mp3",
+          "position": 6
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-4:44-11",
+      "reference": "4:44",
+      "chapter": "An-Nisa",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَيُرِيدُونَ",
+          "sourceText": "وَيُرِيدُونَ",
+          "transliteration": "wayurīdūna",
+          "meaning": "and wishing",
+          "audio": "https://audio.qurancdn.com/wbw/004_044_011.mp3",
+          "position": 11
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-4:156-1",
+      "reference": "4:156",
+      "chapter": "An-Nisa",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَبِكُفْرِهِمْ",
+          "sourceText": "وَبِكُفْرِهِمْ",
+          "transliteration": "wabikuf'rihim",
+          "meaning": "And for their disbelief",
+          "audio": "https://audio.qurancdn.com/wbw/004_156_001.mp3",
+          "position": 1
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-5:32-40",
+      "reference": "5:32",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "لَمُسْرِفُونَ",
+          "sourceText": "لَمُسْرِفُونَ",
+          "transliteration": "lamus'rifūna",
+          "meaning": "(are) surely those who commit excesses",
+          "audio": "https://audio.qurancdn.com/wbw/005_032_040.mp3",
+          "position": 40
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-5:33-4",
+      "reference": "5:33",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "يُحَارِبُونَ",
+          "sourceText": "يُحَارِبُونَ",
+          "transliteration": "yuḥāribūna",
+          "meaning": "wage war",
+          "audio": "https://audio.qurancdn.com/wbw/005_033_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-9:95-7",
+      "reference": "9:95",
+      "chapter": "At-Tawbah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "لِتُعْرِضُوا",
+          "sourceText": "لِتُعْرِضُوا۟",
+          "transliteration": "lituʿ'riḍū",
+          "meaning": "that you may turn away",
+          "audio": "https://audio.qurancdn.com/wbw/009_095_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-43:53-11",
+      "reference": "43:53",
+      "chapter": "Az-Zukhruf",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "مُقْتَرِنِينَ",
+          "sourceText": "مُقْتَرِنِينَ",
+          "transliteration": "muq'tarinīna",
+          "meaning": "accompanying (him)",
+          "audio": "https://audio.qurancdn.com/wbw/043_053_011.mp3",
+          "position": 11
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-5:114-16",
+      "reference": "5:114",
+      "chapter": "Al-Ma'idah",
+      "isHeavy": false,
+      "words": [
+        {
+          "text": "وَءَاخِرِنَا",
+          "sourceText": "وَءَاخِرِنَا",
+          "transliteration": "waākhirinā",
+          "meaning": "and last of us",
+          "audio": "https://audio.qurancdn.com/wbw/005_114_016.mp3",
+          "position": 16
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7.6,
+      "repeated": false
+    },
+    {
+      "id": "ra-heavy-light-3:79-21",
+      "reference": "3:79",
+      "chapter": "Ali 'Imran",
+      "isHeavy": true,
+      "words": [
+        {
+          "text": "رَبَّـٰنِيِّـنَ",
+          "sourceText": "رَبَّـٰنِيِّـۧنَ",
+          "transliteration": "rabbāniyyīna",
+          "meaning": "worshippers of the Lord",
+          "audio": "https://audio.qurancdn.com/wbw/003_079_021.mp3",
+          "position": 21
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 8.5,
+      "repeated": false
+    }
+  ],
   "noon-shadda": [
     {
       "id": "noon-shadda-2:187-8",

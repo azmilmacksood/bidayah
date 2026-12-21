@@ -374,7 +374,7 @@ test('old paired progress returns to its restored lesson without losing settings
   await expect(page.getByRole('alert')).not.toBeVisible()
   await expect(page.locator('html')).toHaveClass(/dark/)
   const restored = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
-  expect(restored).toMatchObject({ version: 4, lesson: 'meem-ikhfa', mastered: [legacyId], review: [legacyId], milestones: [] })
+  expect(restored).toMatchObject({ version: 5, lesson: 'meem-ikhfa', mastered: [legacyId], review: [legacyId], milestones: [] })
 })
 
 test('version 3 tanween progress migrates by word ID and keeps replaced examples in backups', async ({ page }) => {
@@ -400,7 +400,7 @@ test('version 3 tanween progress migrates by word ID and keeps replaced examples
     const newPosition = newIds.indexOf(previousIds[oldPosition])
     await expect(page.locator('.reader-counter')).toHaveText(`Word ${newPosition + 1} of 40`)
     const restored = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
-    expect(restored).toMatchObject({ version: 4, lesson, mastered: [retiredId], review: [retiredId] })
+    expect(restored).toMatchObject({ version: 5, lesson, mastered: [retiredId], review: [retiredId] })
     await page.reload()
     await expect(page.locator('.reader-counter')).toHaveText(`Word ${newPosition + 1} of 40`)
     await page.evaluate(({ lesson, position }) => {
@@ -437,13 +437,85 @@ test('existing version 3 reading positions restore without a false saved-progres
   await expect(page.getByRole('heading', { name: 'Letter shapes', exact: true })).toBeVisible()
   const restored = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
   expect(restored).toMatchObject({
-    version: 4, lesson: 'sentences', positions, mastered, review: [mastered[0]],
+    version: 5, lesson: 'sentences', positions, mastered, review: [mastered[0]],
     settings: { theme: 'dark' }, letters: { active: true, step: 'letter-shapes', completed: ['alphabet', 'mixed-alphabet'] },
   })
   await page.reload()
   await expect(page.getByRole('alert')).not.toBeVisible()
   await selectLesson(page, 'Sentences')
   await expect(page.locator('.reader-counter')).toHaveText('Example 196 of 200')
+})
+
+test('a protected saved-progress warning recovers only when the saved record becomes valid', async ({ page }) => {
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
+  const invalid = JSON.stringify({ ...saved, positions: { fatha: -1 } })
+  await page.evaluate(raw => localStorage.setItem('qaida-al-qari:v1', raw), invalid)
+  await page.reload()
+  await expect(page.getByRole('alert')).toContainText('Saved word position is invalid')
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(page.getByRole('alert')).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('qaida-al-qari:v1'))).toBe(invalid)
+  await page.evaluate(() => {
+    localStorage.removeItem('qaida-al-qari:v1')
+    window.dispatchEvent(new Event('focus'))
+  })
+  await expect(page.getByRole('alert')).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('qaida-al-qari:v1'))).toBeNull()
+  const restored = {
+    ...saved, lesson: 'sentences', positions: { fatha: 39, sentences: 195 },
+    mastered: [curriculum.fatha[0].id], review: [curriculum.kasra[0].id],
+  }
+  await page.evaluate(state => {
+    localStorage.setItem('qaida-al-qari:v1', JSON.stringify(state))
+    window.dispatchEvent(new StorageEvent('storage', { key: 'qaida-al-qari:v1' }))
+  }, restored)
+  await expect(page.getByRole('alert')).not.toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Sentences', exact: true })).toBeVisible()
+  await expect(page.locator('.reader-counter')).toHaveText('Example 196 of 200')
+  await page.getByRole('button', { name: 'Next word', exact: true }).click()
+  await page.reload()
+  await expect(page.locator('.reader-counter')).toHaveText('Example 197 of 200')
+  const actual = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
+  expect(actual.mastered).toContain(restored.mastered[0])
+  expect(actual.review).toEqual(restored.review)
+})
+
+test('heavy/light lessons follow Madd and show the right quiet cue for both sound types', async ({ page }) => {
+  const progression = ['madd', 'heavy-light', 'ra-heavy-light', 'noon-shadda']
+  for (const id of progression.slice(0, -1)) {
+    await page.evaluate(id => {
+      const state = JSON.parse(localStorage.getItem('qaida-al-qari:v1')!)
+      state.lesson = id
+      state.positions[id] = 39
+      localStorage.setItem('qaida-al-qari:v1', JSON.stringify(state))
+    }, id)
+    await page.reload()
+    await page.getByRole('button', { name: 'Next word', exact: true }).click()
+    const next = progression[progression.indexOf(id) + 1]
+    await expect(page.getByRole('heading', { name: lessons.find(lesson => lesson.id === next)!.title, exact: true })).toBeVisible()
+    await expect(page.locator('.reader-counter')).toHaveText('Word 1 of 40')
+  }
+  for (const id of ['heavy-light', 'ra-heavy-light']) {
+    for (const heavy of [true, false]) {
+      const position = curriculum[id].findIndex(example => example.isHeavy === heavy)
+      expect(position).toBeGreaterThanOrEqual(0)
+      await page.evaluate(({ id, position }) => {
+        const state = JSON.parse(localStorage.getItem('qaida-al-qari:v1')!)
+        state.lesson = id
+        state.positions[id] = position
+        localStorage.setItem('qaida-al-qari:v1', JSON.stringify(state))
+      }, { id, position })
+      await page.reload()
+      await expect(page.locator('.reader-lesson > p')).toHaveText(id === 'ra-heavy-light'
+        ? `${heavy ? 'Heavy' : 'Light'} Ra.` : heavy ? 'Find the heavy letters.' : 'Keep these letters light.')
+      await expect(page.locator('.arabic-word')).toHaveText(curriculum[id][position].words[0].text)
+      await expect(page.getByRole('button', { name: 'Listen to word recording' })).toBeEnabled()
+      await page.getByRole('button', { name: 'Help with this word' }).click()
+      await page.getByText('How to read this sound', { exact: true }).click()
+      await expect(page.getByRole('dialog')).toContainText(lessons.find(lesson => lesson.id === id)!.instruction)
+      await page.keyboard.press('Escape')
+    }
+  }
 })
 
 test('paired rules show both words with recitation disabled and Help still works', async ({ page }) => {
@@ -705,7 +777,7 @@ test('100 percent requires every rule example, not mixed-word or sentence practi
   await expect(page.getByRole('heading', { name: 'You did it!', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Keep practising', exact: true }).click()
   await page.getByRole('button', { name: '100% done. View progress', exact: true }).click()
-  await expect(page.getByText('23 of 23 lessons completed', { exact: true })).toBeVisible()
+  await expect(page.getByText('25 of 25 lessons completed', { exact: true })).toBeVisible()
   await expect(page.getByText(`${ruleExamples.length} of ${ruleExamples.length} examples completed`, { exact: true })).toBeVisible()
 })
 
@@ -721,6 +793,7 @@ test('phone controls and settings provide 44 pixel touch targets without horizon
   }
   await page.getByRole('button', { name: 'Open settings', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'Settings', exact: true })
+  await expect(dialog.getByRole('checkbox', { name: 'Reduce motion', exact: true })).toHaveCount(0)
   for (const target of await dialog.locator('button, label:has(input[type=checkbox])').all()) {
     await target.scrollIntoViewIfNeeded()
     const bounds = await target.boundingBox()

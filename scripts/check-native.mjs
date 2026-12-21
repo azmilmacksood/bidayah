@@ -151,6 +151,13 @@ for (const image of splashContents.images) {
 
 const pkg = JSON.parse(await text('package.json'))
 const lock = JSON.parse(await text('package-lock.json'))
+assert.equal(lock.version, pkg.version, 'Package and lockfile versions must match')
+assert.equal(lock.packages[''].version, pkg.version, 'Root lockfile package version must match')
+assert.match(androidBuild, new RegExp(`versionName = \\(project\\.findProperty\\('bidayahVersionName'\\) \\?: '${pkg.version.replaceAll('.', '\\.')}'\\)`),
+  'Android default marketing version must match package.json')
+const marketingVersions = [...project.matchAll(/MARKETING_VERSION = ([^;]+);/g)]
+assert.equal(marketingVersions.length, 2, 'Both iOS configurations need a marketing version')
+for (const [, version] of marketingVersions) assert.equal(version, pkg.version, 'iOS marketing version must match package.json')
 for (const name of ['core', 'android', 'ios']) {
   assert.equal(pkg.dependencies[`@capacitor/${name}`], pkg.dependencies['@capacitor/core'])
   assert.equal(lock.packages[`node_modules/@capacitor/${name}`].version, pkg.dependencies['@capacitor/core'])

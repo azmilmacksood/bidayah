@@ -13,6 +13,7 @@ const prompts: Record<string, string> = {
   kasratayn: 'Two marks. Say “in”.',
   dammatayn: 'Two marks. Say “un”.',
   sukoon: 'Join the sounds. No extra vowel.',
+  qalqala: 'A gentle release. No extra vowel.',
   shadda: 'Read the doubled consonant.',
   madd: 'Let the long sound last two counts.',
   'noon-shadda': 'Ghunnah. Two counts.',
@@ -46,7 +47,10 @@ export function WordPractice({ example, lesson, settings, suspended, rulePercent
     <article className="reader-page" aria-label="Word practice">
       <div className="reader-lesson">
         <h1>{lesson.title}</h1>
-        <p>{prompts[lesson.id]}</p>
+        <p>{example.isHeavy !== undefined
+          ? lesson.id === 'ra-heavy-light' ? `${example.isHeavy ? 'Heavy' : 'Light'} Ra.`
+            : example.isHeavy ? 'Find the heavy letters.' : 'Keep these letters light.'
+          : prompts[lesson.id]}</p>
       </div>
       <div className="reader-word-space">
         <div className="reader-script" key={example.id} role="region" aria-label="Arabic reading" tabIndex={0}>

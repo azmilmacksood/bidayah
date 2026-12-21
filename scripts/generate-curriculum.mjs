@@ -118,6 +118,13 @@ const has = (c, cls) => c.classes.has(cls)
 const sameWord = (c, cls) => has(c, cls) && !c.nextClasses.has(cls)
 const noNasalShadda = c => !/[نم]ّ/u.test(c.word.text_uthmani)
 const maddPair = /َا|َـ?ٰ|ِ[يى](?![ًٌٍَُِّ])|ُو(?![ًٌٍَُِّ])/u
+const heavyLetters = ['خ', 'ص', 'ض', 'غ', 'ط', 'ق', 'ظ']
+const earlySound = c => noNasalShadda(c) && /[َُِ]/u.test(c.word.text_uthmani) && !/[ٓۥۦٱًٌٍ]/u.test(c.word.text_uthmani)
+  && !/لله/u.test(plain(c.word.text_uthmani))
+  && !['madda_obligatory', 'madda_necessary', 'iqlab', 'ikhafa', 'idgham_ghunnah', 'idgham_wo_ghunnah', 'idgham_shafawi', 'ikhafa_shafawi', 'idgham_mutajanisayn', 'idgham_mutaqaribayn'].some(cls => has(c, cls))
+const isHeavy = (c, id) => id === 'ra-heavy-light'
+  ? /ر[َُ]/u.test(c.word.text_uthmani)
+  : heavyLetters.some(letter => c.word.text_uthmani.includes(letter))
 const rules = [
   ['fatha', c => strict('َ').test(c.word.text_uthmani)],
   ['kasra', c => strict('َِ').test(c.word.text_uthmani) && /ِ/u.test(c.word.text_uthmani) && /َ/u.test(c.word.text_uthmani)],
@@ -129,6 +136,8 @@ const rules = [
   ['qalqala', c => has(c, 'qalaqah') && /[قطبجد]ْ(?=\p{L})/u.test(c.word.text_uthmani) && !/[ًٌٍّٰٓٱۥۦاآ]/u.test(c.word.text_uthmani) && !maddPair.test(c.word.text_uthmani) && !['ikhafa', 'iqlab', 'idgham_ghunnah', 'idgham_wo_ghunnah'].some(cls => has(c, cls))],
   ['shadda', c => /ّ/u.test(c.word.text_uthmani) && noNasalShadda(c) && !maddPair.test(c.word.text_uthmani) && !/[ٰٓٱاۥۦ]/u.test(c.word.text_uthmani)],
   ['madd', c => maddPair.test(c.word.text_uthmani) && !/[ٓۥۦٱ]/u.test(c.word.text_uthmani) && noNasalShadda(c) && !['madda_obligatory', 'madda_necessary', 'iqlab', 'ikhafa', 'idgham_ghunnah', 'idgham_wo_ghunnah'].some(cls => has(c, cls))],
+  ['heavy-light', c => earlySound(c) && !/ر/u.test(c.word.text_uthmani)],
+  ['ra-heavy-light', c => earlySound(c) && (c.word.text_uthmani.match(/ر/gu)?.length ?? 0) === 1 && /ر[َُِ](?=\p{L})/u.test(c.word.text_uthmani)],
   ['noon-shadda', c => /نّ/u.test(c.word.text_uthmani)],
   ['meem-shadda', c => /مّ/u.test(c.word.text_uthmani)],
   ['iqlab', c => has(c, 'iqlab')],
@@ -221,6 +230,7 @@ function verseRecording(reference) {
 
 for (const [id, predicate] of rules) {
   const limit = ['advanced-words', 'sentences'].includes(id) ? 200 : 40
+  const contrast = id === 'heavy-light' || id === 'ra-heavy-light'
   let eligible = candidates.filter(predicate)
   // An annotation can continue into a second word. Choose the initiating word.
   if (annotationByLesson[id]) {
@@ -246,11 +256,20 @@ for (const [id, predicate] of rules) {
       ? [...[6, 7, 8, 9].map(size => pool.filter(c => length(c) === size)), pool.filter(c => length(c) >= 10)]
       : [pool.filter(c => length(c) <= 3), ...[4, 5, 6].map(size => pool.filter(c => length(c) === size)), pool.filter(c => length(c) >= 7)]
   const add = async c => {
-    if (seen.has(spelling(c))) return false
+    if (seen.has(spelling(c)) || chosen.length >= limit
+      || contrast && chosen.filter(item => isHeavy(item, id) === isHeavy(c, id)).length >= limit / 2) return false
     seen.add(spelling(c))
     if (readingWords(c, id).length === 1 && !await playable(c)) return false
     chosen.push(c)
     return true
+  }
+  if (id === 'heavy-light') {
+    for (const letter of heavyLetters) {
+      if (chosen.some(c => c.word.text_uthmani.includes(letter))) continue
+      for (const c of pool.filter(c => c.word.text_uthmani.includes(letter))) {
+        if (await add(c)) break
+      }
+    }
   }
   for (const bucket of buckets) {
     const count = Math.min(limit / 5, bucket.length)
@@ -284,6 +303,7 @@ for (const [id, predicate] of rules) {
     id: `${id}-${c.verse.verse_key}-${c.word.position}`,
     reference: c.verse.verse_key,
     chapter: c.verse.chapterName,
+    ...(contrast ? { isHeavy: isHeavy(c, id) } : {}),
     ...(['fathatayn', 'kasratayn', 'dammatayn'].includes(id) ? { verseWordCount: c.verseWords.length } : {}),
     words: readingWords(c, id).map(word => extract(word, c.verse.verse_key)),
     ...(id === 'sentences' ? { recitation: { name: `${muallim.reciter_name} (${muallim.style})`, audio: verseRecording(c.verse.verse_key) } } : {}),
@@ -325,5 +345,6 @@ await writeFile(path.join(root, 'src', 'data', 'provenance.json'), JSON.stringif
   sentenceAudio: { reciter: `${muallim.reciter_name} (${muallim.style})`, reciterId: 12, source: 'https://api.quran.com/api/v4/quran/recitations/12', policy: 'Play one complete verse recording matching the displayed full verse.' },
   readingOnlyLessons: Object.entries(result).filter(([, examples]) => examples.length && examples.every(example => example.words.length > 1 && !example.recitation)).map(([id]) => id),
   examples: Object.values(result).flat().length,
+  soundWeightPolicy: 'Heavy/light lessons each balance 20 heavy and 20 light examples, ordered by written complexity. All seven heavy letters are represented; Ra and the lam of Allah are excluded from the general contrast. Ra examples contain one internally vowelled Ra: fatha/damma heavy, kasra light. Sukoon and word-final Ra exceptions, nasal shadda and advanced madd are excluded.',
   policy: 'Up to 40 distinct examples per rule step and 200 each for advanced words and sentences. Tanween examples never use the final word of a verse; isolated recordings may still use a stopping ending. Qalqala practises annotated internal qaf, ta, ba, jim and dal with sukoon, without introducing shadda, tanween or madd. Prefer single-word examples, sampled across word lengths where the taught marks allow. If a rule requires joining words, use two adjacent Quran words sharing its boundary annotation and disable recitation. Advanced words span 6 to 10+ letters; sentences use complete short verses of 3-8 words with matching full-verse Husary Muallim recordings. Within-word tajweed checks require both letters in the same annotated span and written word. Order is an orthographic complexity heuristic, not a teacher-certified reading assessment.',
 }, null, 2) + '\n')

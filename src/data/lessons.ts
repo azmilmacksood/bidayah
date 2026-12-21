@@ -85,6 +85,20 @@ export const lessons: Lesson[] = [
     tip: 'Not every alif, waw or ya is a madd letter. Small alif and small waw/ya can also show long vowels in Quranic spelling.',
   },
   {
+    id: 'heavy-light', title: 'Heavy and light letters', arabic: 'خ ص ض غ ط ق ظ', phase: 'Heavy & Light',
+    subtitle: 'A full sound. A gentle contrast.', sound: 'heavy / light',
+    instruction: 'The seven heavy letters are خ ص ض غ ط ق ظ. Raise the back of your tongue gently for a fuller sound. Keep the other letters in these examples light; do not make the whole word heavy.',
+    steps: ['Find any of the seven heavy letters.', 'Listen, then read the word slowly.', 'Compare with a light example and let the tongue relax.'],
+    tip: 'Tafkhim means a full, heavy sound; tarqiq means a light sound, not a quieter volume. The seven letters stay heavy even with kasra, though the degree varies. Alif follows the preceding letter. Ra and the lam in Allah have their own rules; those exceptions are excluded here. A teacher should model tongue position.',
+  },
+  {
+    id: 'ra-heavy-light', title: 'Heavy and light Ra', arabic: 'رَ رُ رِ', phase: 'Heavy & Light',
+    subtitle: 'One letter. Two clear sounds.', sound: 'heavy / light Ra',
+    instruction: 'For these first examples, Ra with fatha or damma is heavy: رَ رُ. Ra with kasra is light: رِ. Listen to Ra itself, even when another letter in the word is heavy.',
+    steps: ['Find Ra and look at its vowel.', 'Use a full Ra for fatha or damma, and a light Ra for kasra.', 'Read through Ra into the next letter without adding an extra vowel.'],
+    tip: 'This is an introduction to vowelled Ra only. Every example has one Ra, with a clear short vowel and another written letter after it, so word-final stopping does not change the target Ra. Ra with sukoon, temporary kasra, neighbouring heavy letters and stopping exceptions require later instruction with a qualified teacher.',
+  },
+  {
     id: 'noon-shadda', title: 'Ghunna Noon', arabic: 'نّ', phase: 'Ghunna',
     subtitle: 'Give noon a soft, resonant hum.', sound: '2-count ghunnah',
     instruction: 'A doubled noon has ghunnah: a nasal resonance held for two counts. Let the sound resonate through the nose without forcing it.',

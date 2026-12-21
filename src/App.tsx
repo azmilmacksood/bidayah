@@ -16,7 +16,7 @@ import { letterSteps } from './data/alphabet'
 import type { LetterStep } from './data/alphabet'
 
 function App() {
-  const { state, setState, storageError, replaceState } = useLearning()
+  const { state, setState, storageError, replaceState, teacher, selectStudent, addStudent, backup, restoreBackup, progressAvailable } = useLearning()
   const [menu, setMenu] = useState<'lessons' | 'practice' | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
@@ -44,6 +44,7 @@ function App() {
   const modalOpen = menu !== null || settingsOpen || helpOpen || aboutOpen || finished || milestone !== null
   const learningLetters = state.letters.active
   const letterStepIndex = letterSteps.findIndex(step => step.id === state.letters.step)
+  const activeStudent = teacher.students.find(student => student.id === teacher.activeStudentId)!
 
   useEffect(() => {
     const query = matchMedia('(prefers-color-scheme: dark)')
@@ -107,6 +108,18 @@ function App() {
     }
   }, [finished])
   const openAbout = useCallback(() => { setSettingsOpen(false); setAboutOpen(true) }, [])
+  const chooseStudent = useCallback((id: string) => {
+    selectStudent(id)
+    setFinished(false)
+    setMilestone(null)
+    setNotice('')
+  }, [selectStudent])
+  const createStudent = useCallback((name: string) => {
+    addStudent(name)
+    setFinished(false)
+    setMilestone(null)
+    setNotice('')
+  }, [addStudent])
 
   const next = useCallback(() => {
     const nextLesson = index === total - 1 ? availableLessons[lessonIndex + 1] : undefined
@@ -160,7 +173,7 @@ function App() {
     <div className="app-shell">
       <a href="#main-content" className="skip-link">Skip to learning</a>
       <header className="reader-header">
-        <div className="reader-brand"><img className="brand-mark" src="/icon-192.png" alt="Bidayah in Arabic" /><span>Bidayah <span className="font-normal text-[var(--muted)]">by Al-Qari</span></span></div>
+        <div className="reader-brand min-w-0"><img className="brand-mark" src="/icon-192.png" alt="Bidayah in Arabic" /><span className="truncate">Bidayah <span className="font-normal text-[var(--muted)]">{teacher.students.length > 1 ? <>· <bdi title={activeStudent.name}>{activeStudent.name}</bdi></> : 'by Al-Qari'}</span></span></div>
         <button className="icon-button" onClick={event => { event.currentTarget.focus(); setSettingsOpen(true) }} aria-label="Open settings"><SettingsIcon size={22} strokeWidth={1.7} /></button>
       </header>
       {storageError && <p role="alert" className="storage-warning">{storageError}</p>}
@@ -184,8 +197,8 @@ function App() {
           else if (index > 0) navigate(index - 1)
         }}
         onTouchCancel={() => { touchStart.current = null }}>
-        {learningLetters ? <AlphabetLearning key={state.letters.step} step={state.letters.step} fontSize={state.settings.fontSize} onComplete={completeLetters} />
-          : <WordPractice key={`${example.id}-${state.settings.speed}-${state.settings.repeat}`} example={example} lesson={lesson} settings={state.settings} suspended={modalOpen || !nativeActive} rulePercentage={progress.percentage} onProgress={() => setMenu('lessons')} onHelp={() => setHelpOpen(true)} />}
+        {learningLetters ? <AlphabetLearning key={`${teacher.activeStudentId}-${state.letters.step}`} step={state.letters.step} fontSize={state.settings.fontSize} onComplete={completeLetters} />
+          : <WordPractice key={`${teacher.activeStudentId}-${example.id}-${state.settings.speed}-${state.settings.repeat}`} example={example} lesson={lesson} settings={state.settings} suspended={modalOpen || !nativeActive} rulePercentage={progress.percentage} onProgress={() => setMenu('lessons')} onHelp={() => setHelpOpen(true)} />}
         <span className="sr-only" aria-live="polite">{learningLetters ? `${letterSteps[letterStepIndex].title}. Step ${letterStepIndex + 1} of ${letterSteps.length}.` : `${exampleLabel} ${index + 1} of ${total}. ${lesson.title}.`}</span>
       </main>
       <footer className="reader-toolbar">
@@ -222,7 +235,8 @@ function App() {
       </Modal>}
       {helpOpen && <WordHelp example={example} lesson={lesson} saved={state.review.includes(example.id)} onSave={saveReview} onClose={closeHelp} />}
       {notice && helpOpen && <span className="sr-only" role="status">{notice}</span>}
-      {settingsOpen && <SettingsPanel state={state} onUpdate={updateSettings} onReplace={replaceState} onClose={closeSettings} onAbout={openAbout} />}
+      {settingsOpen && <SettingsPanel state={state} onUpdate={updateSettings} onReplace={replaceState} onClose={closeSettings} onAbout={openAbout}
+        backup={backup} onRestore={restoreBackup} onSelectStudent={chooseStudent} onAddStudent={createStudent} progressAvailable={progressAvailable} />}
       {milestone !== null && <Modal title={`${milestone}% complete!`} onClose={closeMilestone} sheet>
         <div className="finish-message"><span><Sparkles size={35} strokeWidth={1.5} /></span>
           <h2>{milestone === 100 ? 'You did it!' : 'Look how far you’ve come!'}</h2>

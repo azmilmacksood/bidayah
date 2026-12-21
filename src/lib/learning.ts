@@ -19,6 +19,7 @@ export interface Example {
   reference: string
   chapter: string
   verseWordCount?: number
+  isHeavy?: boolean
   words: Word[]
   difficulty: string
   score: number
@@ -127,7 +128,7 @@ export const initialState: LearningState = {
 }
 
 export function parseState(value: unknown): LearningState {
-  if (!value || typeof value !== 'object' || !('version' in value) || typeof value.version !== 'number' || ![1, 2, 3, 4].includes(value.version)) {
+  if (!value || typeof value !== 'object' || !('version' in value) || typeof value.version !== 'number' || ![1, 2, 3, 4, 5].includes(value.version)) {
     throw new Error('Unrecognised learning data format.')
   }
   const data = value as Record<string, unknown>

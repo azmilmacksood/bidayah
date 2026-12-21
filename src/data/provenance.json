@@ -66,6 +66,7 @@
     "meem-ikhfa",
     "munfasil"
   ],
-  "examples": 1320,
+  "examples": 1400,
+  "soundWeightPolicy": "Heavy/light lessons each balance 20 heavy and 20 light examples, ordered by written complexity. All seven heavy letters are represented; Ra and the lam of Allah are excluded from the general contrast. Ra examples contain one internally vowelled Ra: fatha/damma heavy, kasra light. Sukoon and word-final Ra exceptions, nasal shadda and advanced madd are excluded.",
   "policy": "Up to 40 distinct examples per rule step and 200 each for advanced words and sentences. Tanween examples never use the final word of a verse; isolated recordings may still use a stopping ending. Qalqala practises annotated internal qaf, ta, ba, jim and dal with sukoon, without introducing shadda, tanween or madd. Prefer single-word examples, sampled across word lengths where the taught marks allow. If a rule requires joining words, use two adjacent Quran words sharing its boundary annotation and disable recitation. Advanced words span 6 to 10+ letters; sentences use complete short verses of 3-8 words with matching full-verse Husary Muallim recordings. Within-word tajweed checks require both letters in the same annotated span and written word. Order is an orthographic complexity heuristic, not a teacher-certified reading assessment."
 }
