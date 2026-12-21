@@ -2,14 +2,13 @@
 
 A slow, distraction-free Quran reading companion for children and new students. Separate app, storage and Azure resources; the existing Mushaf app is unchanged.
 
-Visible branding uses **Bidayah by Al-Qari**. Bidayah (بِدَايَة) means "beginning"; the tagline is **Small steps. Beautiful beginnings.** The `qaida-app` directory, package, storage and Azure identifiers stay unchanged, preserving existing progress and deployment compatibility.
+Visible branding uses **Bidayah by Al-Qari**. Bidayah (بِدَايَة) means "beginning"; the tagline is **Small steps. Beautiful beginnings.** This independent repository contains the former `rise/qaida-app` at its root. Package, storage, native identity and Azure identifiers stay unchanged, preserving existing progress and deployment compatibility.
 
 ## Run and check
 
 Use Node 22.12+ or a supported newer LTS.
 
 ```powershell
-cd qaida-app
 npm ci
 npm run dev
 npm test
@@ -273,7 +272,6 @@ With an authenticated Azure CLI for the intended subscription:
 az login
 az account list --output table
 az account set --subscription <subscription-id>
-cd qaida-app
 npm ci
 .\scripts\deploy-azure.ps1 -SubscriptionId <subscription-id>
 ```
@@ -282,8 +280,9 @@ The script refuses to silently switch subscriptions; checks curriculum/build/lin
 
 ### GitHub deployment - the same pattern as quran.alqari.no
 
-The GitHub workflow builds and checks affected PRs without deploying them.
-Affected `main` pushes and manual runs of **Build and deploy Bidayah by Al-Qari**
+Publication now runs independently from **azmilmacksood/bidayah**, not `rise`.
+Run all commands from this repository root. The GitHub workflow builds and checks PRs without deploying them.
+`main` pushes and manual runs of **Build and deploy Bidayah by Al-Qari**
 deploy the production artifact using `Azure/static-web-apps-deploy@v1`, just as
 the Quran workflow does. There is no `deploy` checkbox or new
 federated-identity setup.
@@ -311,21 +310,13 @@ The authenticated CLI script above is an alternative way to create it.
 Provisioning a new resource is a one-time Azure account operation; the
 site-specific deployment token only publishes to an existing resource.
 
-### Custom domain - bidaya.alqari.no
+### Custom domain - bidayah.alqari.no
 
-The requested web address is **https://bidaya.alqari.no** (without the final
-`h` in the subdomain); the app name remains Bidayah.
-
-1. In Bidayah's Azure Static Web App, copy its actual default hostname.
-   Do not copy Quran's `orange-forest-06e91030f.7.azurestaticapps.net`.
-2. At the DNS provider for `alqari.no`, add a **CNAME** with host **`bidaya`**
-   targeting Bidayah's default `*.azurestaticapps.net` hostname.
-3. In Bidayah's **Custom domains**, add `bidaya.alqari.no` and complete Azure's
-   validation. Add any verification record shown by Azure if requested.
-   Wait for the domain and managed HTTPS certificate to become active.
-4. Run the workflow and verify that `https://bidaya.alqari.no` serves Bidayah,
-   not the Quran or landing-page app. The workflow separately verifies the
-   default Azure URL and reports it in its summary.
+The existing public address is **https://bidayah.alqari.no**. Preserve its DNS,
+Azure custom-domain binding and managed HTTPS certificate during repository
+migration. Keep publishing to `rg-qaida-alqari` / `qaida-alqari`; do not provision
+a replacement site. The workflow verifies the deployed default Azure URL;
+also verify that the existing custom domain serves Bidayah after cutover.
 
 The website's DNS/custom-domain setup is separate from Apple signing and
 TestFlight. No existing Al-Qari/Quran app, deployment token or DNS record needs

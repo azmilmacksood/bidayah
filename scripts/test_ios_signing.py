@@ -17,7 +17,7 @@ spec.loader.exec_module(signing)
 
 class SigningProfileTests(unittest.TestCase):
     def test_workflow_rejects_old_device_or_simulator_sdk(self):
-        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        workflow = pathlib.Path(__file__).resolve().parents[1] / ".github/workflows/build-bidayah-ios.yml"
         source = workflow.read_text(encoding="utf-8")
         self.assertIn("runs-on: xcode-27", source)
         match = re.search(
@@ -52,7 +52,7 @@ class SigningProfileTests(unittest.TestCase):
                     self.assertIn("SDK 27 or newer is required", result.stdout)
 
     def test_workflow_verifies_sdk_in_compiled_app(self):
-        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        workflow = pathlib.Path(__file__).resolve().parents[1] / ".github/workflows/build-bidayah-ios.yml"
         match = re.search(
             r"(?ms)^          python3 <<'PY'\n(.*?)^          PY$", workflow.read_text(encoding="utf-8"),
         )
@@ -83,7 +83,7 @@ class SigningProfileTests(unittest.TestCase):
                     self.assertIn("Built app must use iOS SDK 27 or newer", result.stderr)
 
     def test_workflow_shell_blocks_parse(self):
-        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        workflow = pathlib.Path(__file__).resolve().parents[1] / ".github/workflows/build-bidayah-ios.yml"
         scripts = re.findall(r"(?m)^        run: \|\n((?:          [^\n]*\n|\n)+)", workflow.read_text(encoding="utf-8"))
         self.assertTrue(scripts, "No workflow shell blocks were checked")
         for index, script in enumerate(scripts):
@@ -92,7 +92,7 @@ class SigningProfileTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_workflow_reports_actual_apple_upload_status(self):
-        workflow = pathlib.Path(__file__).resolve().parents[2] / ".github/workflows/build-bidayah-ios.yml"
+        workflow = pathlib.Path(__file__).resolve().parents[1] / ".github/workflows/build-bidayah-ios.yml"
         match = re.search(
             r"(?ms)^      - name: Report build and Apple upload status\n.*?^        run: \|\n((?:          [^\n]*\n|\n)+)",
             workflow.read_text(encoding="utf-8"),
@@ -159,6 +159,47 @@ class SigningProfileTests(unittest.TestCase):
             with self.subTest(patch=patch):
                 with self.assertRaises(ValueError):
                     signing.export_options({**self.profile, **patch}, "BIDAYAH123")
+
+
+class NativeBuildNumberTests(unittest.TestCase):
+    def test_build_number_continuity_and_invalid_inputs(self):
+        script = pathlib.Path(__file__).with_name("native-build-number.sh").resolve()
+        for offset, run, expected in [
+            ("1000", "1", "1001"), ("1000", "42", "1042"),
+            ("0008", "0009", "17"), ("0", "1", "1"),
+            ("2099999999", "1", "2100000000"),
+            ("", "1", None), ("-1", "1", None), ("1.5", "1", None),
+            ("1+2", "1", None), ("1000", "0", None), ("1000", "", None),
+            ("1000", "$(echo injected)", None), ("2100000000", "1", None),
+            ("999999999999999999999", "1", None),
+        ]:
+            with self.subTest(offset=offset, run=run):
+                result = subprocess.run(
+                    ["bash", script.as_posix()], text=True, capture_output=True,
+                    env={**os.environ, "NATIVE_BUILD_NUMBER_OFFSET": offset, "GITHUB_RUN_NUMBER": run},
+                )
+                if expected is None:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("::error::", result.stderr)
+                    self.assertEqual(result.stdout, "")
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.strip(), f"BIDAYAH_BUILD_NUMBER={expected}")
+
+    def test_release_workflows_use_root_paths_and_shared_number(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        for platform, setting in [
+            ("android", "-PbidayahVersionCode=$BIDAYAH_BUILD_NUMBER"),
+            ("ios", "CURRENT_PROJECT_VERSION=$BIDAYAH_BUILD_NUMBER"),
+        ]:
+            with self.subTest(platform=platform):
+                source = (root / f".github/workflows/build-bidayah-{platform}.yml").read_text(encoding="utf-8")
+                self.assertIn('bash scripts/native-build-number.sh >> "$GITHUB_ENV"', source)
+                self.assertIn("NATIVE_BUILD_NUMBER_OFFSET: ${{ vars.NATIVE_BUILD_NUMBER_OFFSET }}", source)
+                self.assertIn(setting, source)
+                self.assertNotIn("qaida-app/", source)
+        ios = (root / ".github/workflows/build-bidayah-ios.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.upload_to_testflight", ios)
 
 
 if __name__ == "__main__":

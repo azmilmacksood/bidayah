@@ -13,7 +13,7 @@ and the in-app brand may still say **Bidayah by Al-Qari**.
 
 ## Toolchain and local commands
 
-- Node 22.12+ and npm; run `npm ci` in `qaida-app`.
+- Node 22.12+ and npm; run `npm ci` at this repository root.
 - Android: Java 21, Android Studio/SDK platform 36, Build Tools 36.0.0.
   Minimum device version: Android 7 (API 24).
 - iOS: macOS, stable Xcode 27.2, command-line tools and Swift Package Manager.
@@ -42,7 +42,7 @@ on macOS/Linux use `bash ./gradlew assembleDebug` from `android`.
 ## Pipelines, versions and signing
 
 The separate `build-bidayah-android.yml` and `build-bidayah-ios.yml` workflows
-build development artifacts for scoped pull requests and branch pushes,
+in `azmilmacksood/bidayah` build development artifacts for pull requests and branch pushes,
 including `main`, so native compilation is checked before integration.
 Manual dispatch supports `development` or `release`.
 The iOS workflow uses GitHub's `xcode-27` Apple silicon runner and explicitly
@@ -58,13 +58,23 @@ default version name and both Xcode marketing versions are kept aligned by
 `native:check`. Native store build numbers remain managed by CI.
 Tags use **`bidayah-v<package-version>`**, e.g. `bidayah-v1.1.0`, and build signed
 store artifacts. They do not use Mushaf's `v*` release tags.
-The package version supplies the release marketing version; each workflow's
-`github.run_number` supplies its native store build number. Keep those numbers
-monotonically increasing if workflows are replaced or builds are made locally.
+The package version supplies the release marketing version. Both workflows use
+the repository variable `NATIVE_BUILD_NUMBER_OFFSET` plus `github.run_number`
+for store build numbers, validated as decimal integers by
+`scripts/native-build-number.sh`. Set the offset to **1000** for this migration:
+run 1 produces build 1001, above the source repository counters. Missing,
+negative, non-integer and overflowing values fail explicitly. The maximum is
+2100000000 (Android's limit). Never lower the offset; check the last uploaded
+build in each store before replacing a workflow or building locally.
+
+Migration verification uses manual `build_type: release` for Android and
+`build_type: release`, `upload_to_testflight: false`, `capture_screenshots: false`
+for iOS. These produce signed GitHub artifacts without submitting to either
+store. Do not create a release tag just to verify migration.
 
 At the owner's request, Bidayah reuses Mushaf Al-Qari's existing Android upload
 key and account-level Apple credentials. Neither Mushaf's workflows nor its app
-identity are changed. These shared repository secrets are already configured:
+identity are changed. Configure these secrets in this independent repository:
 
 - `ANDROID_KEYSTORE_BASE64`
 - `ANDROID_KEYSTORE_PASSWORD`

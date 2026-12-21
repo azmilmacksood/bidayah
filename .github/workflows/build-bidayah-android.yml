@@ -2,15 +2,9 @@ name: Build Bidayah Android App
 
 on:
   pull_request:
-    paths:
-      - 'qaida-app/**'
-      - '.github/workflows/build-bidayah-android.yml'
   push:
     branches: ['**']
     tags: ['bidayah-v*']
-    paths:
-      - 'qaida-app/**'
-      - '.github/workflows/build-bidayah-android.yml'
   workflow_dispatch:
     inputs:
       build_type:
@@ -36,7 +30,6 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: qaida-app
     steps:
       - uses: actions/checkout@v5
 
@@ -44,7 +37,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: qaida-app/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - uses: actions/setup-java@v5
         with:
@@ -68,17 +61,20 @@ jobs:
           npm run native:check
 
       - name: Set application version
+        env:
+          NATIVE_BUILD_NUMBER_OFFSET: ${{ vars.NATIVE_BUILD_NUMBER_OFFSET }}
         run: |
+          bash scripts/native-build-number.sh >> "$GITHUB_ENV"
           VERSION=$(node -p "require('./package.json').version")
           if [[ "$GITHUB_REF" == refs/tags/bidayah-v* && "${GITHUB_REF#refs/tags/bidayah-v}" != "$VERSION" ]]; then
-            echo "::error::Release tag must match qaida-app/package.json version ($VERSION)"
+            echo "::error::Release tag must match package.json version ($VERSION)"
             exit 1
           fi
           echo "BIDAYAH_VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Build debug APK
         if: env.RELEASE_BUILD != 'true'
-        working-directory: qaida-app/android
+        working-directory: android
         run: bash ./gradlew --no-daemon assembleDebug
 
       - name: Verify installable APK identity and launcher
@@ -105,7 +101,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bidayah-debug-apk
-          path: qaida-app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -127,21 +123,21 @@ jobs:
 
       - name: Build signed Play Store bundle
         if: env.RELEASE_BUILD == 'true'
-        working-directory: qaida-app/android
+        working-directory: android
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           bash ./gradlew --no-daemon bundleRelease \
-            "-PbidayahVersionCode=$GITHUB_RUN_NUMBER" \
+            "-PbidayahVersionCode=$BIDAYAH_BUILD_NUMBER" \
             "-PbidayahVersionName=$BIDAYAH_VERSION" \
-            "-Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/qaida-app/.native-signing/bidayah.keystore" \
+            "-Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/.native-signing/bidayah.keystore" \
             "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD" \
             "-Pandroid.injected.signing.key.alias=$KEY_ALIAS" \
             "-Pandroid.injected.signing.key.password=$KEY_PASSWORD"
           jarsigner -verify -strict \
-            -keystore "$GITHUB_WORKSPACE/qaida-app/.native-signing/bidayah.keystore" \
+            -keystore "$GITHUB_WORKSPACE/.native-signing/bidayah.keystore" \
             -storepass:env KEYSTORE_PASSWORD \
             app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
 
@@ -150,7 +146,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bidayah-release-aab
-          path: qaida-app/android/app/build/outputs/bundle/release/app-release.aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
 

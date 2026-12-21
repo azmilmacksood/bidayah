@@ -2,15 +2,9 @@ name: Build Bidayah iOS App
 
 on:
   pull_request:
-    paths:
-      - 'qaida-app/**'
-      - '.github/workflows/build-bidayah-ios.yml'
   push:
     branches: ['**']
     tags: ['bidayah-v*']
-    paths:
-      - 'qaida-app/**'
-      - '.github/workflows/build-bidayah-ios.yml'
   workflow_dispatch:
     inputs:
       build_type:
@@ -45,7 +39,6 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: qaida-app
     steps:
       - uses: actions/checkout@v5
 
@@ -53,7 +46,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: qaida-app/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Select Xcode 27.2 and verify iOS SDKs
         run: |
@@ -87,10 +80,13 @@ jobs:
           plutil -lint ios/App/App/Info.plist ios/App/App.xcodeproj/project.pbxproj
 
       - name: Set application version
+        env:
+          NATIVE_BUILD_NUMBER_OFFSET: ${{ vars.NATIVE_BUILD_NUMBER_OFFSET }}
         run: |
+          bash scripts/native-build-number.sh >> "$GITHUB_ENV"
           VERSION=$(node -p "require('./package.json').version")
           if [[ "$GITHUB_REF" == refs/tags/bidayah-v* && "${GITHUB_REF#refs/tags/bidayah-v}" != "$VERSION" ]]; then
-            echo "::error::Release tag must match qaida-app/package.json version ($VERSION)"
+            echo "::error::Release tag must match package.json version ($VERSION)"
             exit 1
           fi
           echo "BIDAYAH_VERSION=$VERSION" >> "$GITHUB_ENV"
@@ -154,7 +150,7 @@ jobs:
             "PROVISIONING_PROFILE_SPECIFIER=$BIDAYAH_PROFILE_NAME" \
             "OTHER_CODE_SIGN_FLAGS=--keychain $PWD/.native-signing/bidayah-signing.keychain-db" \
             "MARKETING_VERSION=$BIDAYAH_VERSION" \
-            "CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER"
+            "CURRENT_PROJECT_VERSION=$BIDAYAH_BUILD_NUMBER"
           echo "BIDAYAH_BUILT_APP=$PWD/native-build/Bidayah.xcarchive/Products/Applications/App.app" >> "$GITHUB_ENV"
 
       - name: Verify built iOS identity, icon catalog and launch screen
@@ -190,7 +186,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bidayah-ios-native-screenshots
-          path: qaida-app/native-build/native-screenshots/
+          path: native-build/native-screenshots/
           if-no-files-found: error
           retention-days: 14
 
@@ -199,7 +195,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bidayah-ios-simulator
-          path: qaida-app/native-build/Bidayah-simulator.zip
+          path: native-build/Bidayah-simulator.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -217,7 +213,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bidayah-release-ipa
-          path: qaida-app/native-build/export/*.ipa
+          path: native-build/export/*.ipa
           if-no-files-found: error
           retention-days: 14
 

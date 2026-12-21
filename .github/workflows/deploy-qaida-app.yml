@@ -3,13 +3,7 @@ name: Build and deploy Bidayah by Al-Qari
 on:
   push:
     branches: [main]
-    paths:
-      - 'qaida-app/**'
-      - '.github/workflows/deploy-qaida-app.yml'
   pull_request:
-    paths:
-      - 'qaida-app/**'
-      - '.github/workflows/deploy-qaida-app.yml'
   workflow_dispatch:
 
 permissions:
@@ -44,23 +38,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: qaida-app/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Install, check curriculum, lint and build
-        working-directory: qaida-app
         run: |
           npm ci
           npm test
+          npx tsc --noEmit
           npm run lint
           npm run build
       - name: Check desktop and mobile learning flows
-        working-directory: qaida-app
         run: |
           npx playwright install --with-deps chromium webkit
           npm run test:e2e -- --workers=2
       - uses: actions/upload-artifact@v4
         with:
           name: qaida-dist
-          path: qaida-app/dist
+          path: dist
           retention-days: 7
 
   deploy:
@@ -90,5 +83,4 @@ jobs:
           curl --fail --retry 5 --retry-delay 10 --connect-timeout 10 --max-time 60 "$SITE_URL" | grep -q 'data-app="qaida-al-qari"'
           echo "### Bidayah by Al-Qari" >> "$GITHUB_STEP_SUMMARY"
           echo "App content published and verified at $SITE_URL." >> "$GITHUB_STEP_SUMMARY"
-          echo "DNS CNAME: bidaya -> ${SITE_URL#https://}" >> "$GITHUB_STEP_SUMMARY"
-          echo "After DNS is configured, add bidaya.alqari.no in the Bidayah app Custom domains settings. No existing site or DNS record was changed." >> "$GITHUB_STEP_SUMMARY"
+          echo "Existing public domain: https://bidayah.alqari.no. Preserve its Azure custom-domain and DNS configuration." >> "$GITHUB_STEP_SUMMARY"

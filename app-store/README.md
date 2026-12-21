@@ -97,7 +97,7 @@ production store build.
 
 ## Regeneration
 
-From `qaida-app`:
+From this repository root:
 
 ```text
 npm run screenshots:stores
