@@ -2170,6 +2170,7 @@
       "id": "fathatayn-6:145-17",
       "reference": "6:145",
       "chapter": "Al-An'am",
+      "verseWordCount": 39,
       "words": [
         {
           "text": "دَمًا",
@@ -2188,6 +2189,7 @@
       "id": "fathatayn-12:12-3",
       "reference": "12:12",
       "chapter": "Yusuf",
+      "verseWordCount": 8,
       "words": [
         {
           "text": "غَدًا",
@@ -2206,6 +2208,7 @@
       "id": "fathatayn-2:145-30",
       "reference": "2:145",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 32,
       "words": [
         {
           "text": "إِذًا",
@@ -2224,6 +2227,7 @@
       "id": "fathatayn-12:78-6",
       "reference": "12:78",
       "chapter": "Yusuf",
+      "verseWordCount": 15,
       "words": [
         {
           "text": "أَبًا",
@@ -2242,6 +2246,7 @@
       "id": "fathatayn-2:10-6",
       "reference": "2:10",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 12,
       "words": [
         {
           "text": "مَرَضًا",
@@ -2260,6 +2265,7 @@
       "id": "fathatayn-2:26-7",
       "reference": "2:26",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 39,
       "words": [
         {
           "text": "مَثَلًا",
@@ -2278,6 +2284,7 @@
       "id": "fathatayn-2:35-9",
       "reference": "2:35",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 18,
       "words": [
         {
           "text": "رَغَدًا",
@@ -2296,6 +2303,7 @@
       "id": "fathatayn-2:41-15",
       "reference": "2:41",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 18,
       "words": [
         {
           "text": "ثَمَنًا",
@@ -2314,6 +2322,7 @@
       "id": "fathatayn-2:67-13",
       "reference": "2:67",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 20,
       "words": [
         {
           "text": "هُزُوًا",
@@ -2332,6 +2341,7 @@
       "id": "fathatayn-2:109-12",
       "reference": "2:109",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 33,
       "words": [
         {
           "text": "حَسَدًا",
@@ -2350,6 +2360,7 @@
       "id": "fathatayn-2:116-4",
       "reference": "2:116",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 14,
       "words": [
         {
           "text": "وَلَدًا",
@@ -2368,6 +2379,7 @@
       "id": "fathatayn-2:126-7",
       "reference": "2:126",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 30,
       "words": [
         {
           "text": "بَلَدًا",
@@ -2386,6 +2398,7 @@
       "id": "fathatayn-2:143-4",
       "reference": "2:143",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 45,
       "words": [
         {
           "text": "وَسَطًا",
@@ -2404,6 +2417,7 @@
       "id": "fathatayn-2:182-5",
       "reference": "2:182",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "جَنَفًا",
@@ -2422,6 +2436,7 @@
       "id": "fathatayn-2:245-7",
       "reference": "2:245",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "حَسَنًا",
@@ -2440,6 +2455,7 @@
       "id": "fathatayn-2:246-17",
       "reference": "2:246",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 54,
       "words": [
         {
           "text": "مَلِكًا",
@@ -2458,6 +2474,7 @@
       "id": "fathatayn-3:91-13",
       "reference": "3:91",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 24,
       "words": [
         {
           "text": "ذَهَبًا",
@@ -2476,6 +2493,7 @@
       "id": "fathatayn-3:99-12",
       "reference": "3:99",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 19,
       "words": [
         {
           "text": "عِوَجًا",
@@ -2494,6 +2512,7 @@
       "id": "fathatayn-3:127-2",
       "reference": "3:127",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 9,
       "words": [
         {
           "text": "طَرَفًا",
@@ -2512,6 +2531,7 @@
       "id": "fathatayn-3:198-13",
       "reference": "3:198",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 21,
       "words": [
         {
           "text": "نُزُلًا",
@@ -2530,6 +2550,7 @@
       "id": "fathatayn-4:35-6",
       "reference": "4:35",
       "chapter": "An-Nisa",
+      "verseWordCount": 22,
       "words": [
         {
           "text": "حَكَمًا",
@@ -2548,6 +2569,7 @@
       "id": "fathatayn-4:43-14",
       "reference": "4:43",
       "chapter": "An-Nisa",
+      "verseWordCount": 48,
       "words": [
         {
           "text": "جُنُبًا",
@@ -2566,6 +2588,7 @@
       "id": "fathatayn-4:65-15",
       "reference": "4:65",
       "chapter": "An-Nisa",
+      "verseWordCount": 19,
       "words": [
         {
           "text": "حَرَجًا",
@@ -2584,6 +2607,7 @@
       "id": "fathatayn-5:70-8",
       "reference": "5:70",
       "chapter": "Al-Ma'idah",
+      "verseWordCount": 19,
       "words": [
         {
           "text": "رُسُلًا",
@@ -2602,6 +2626,7 @@
       "id": "fathatayn-5:96-15",
       "reference": "5:96",
       "chapter": "Al-Ma'idah",
+      "verseWordCount": 20,
       "words": [
         {
           "text": "حُرُمًا",
@@ -2620,6 +2645,7 @@
       "id": "fathatayn-6:8-8",
       "reference": "6:8",
       "chapter": "Al-An'am",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "مَلَكًا",
@@ -2635,17 +2661,37 @@
       "repeated": false
     },
     {
-      "id": "fathatayn-6:161-9",
-      "reference": "6:161",
+      "id": "fathatayn-6:21-7",
+      "reference": "6:21",
       "chapter": "Al-An'am",
+      "verseWordCount": 14,
       "words": [
         {
-          "text": "قِيَمًا",
-          "sourceText": "قِيَمًۭا",
-          "transliteration": "qiyaman",
-          "meaning": "right",
-          "audio": "https://audio.qurancdn.com/wbw/006_161_009.mp3",
-          "position": 9
+          "text": "كَذِبًا",
+          "sourceText": "كَذِبًا",
+          "transliteration": "kadhiban",
+          "meaning": "a lie",
+          "audio": "https://audio.qurancdn.com/wbw/006_021_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "fathatayn-8:47-7",
+      "reference": "8:47",
+      "chapter": "Al-Anfal",
+      "verseWordCount": 17,
+      "words": [
+        {
+          "text": "بَطَرًا",
+          "sourceText": "بَطَرًۭا",
+          "transliteration": "baṭaran",
+          "meaning": "boastfully",
+          "audio": "https://audio.qurancdn.com/wbw/008_047_007.mp3",
+          "position": 7
         }
       ],
       "difficulty": "Growing confidence",
@@ -2656,6 +2702,7 @@
       "id": "fathatayn-16:69-9",
       "reference": "16:69",
       "chapter": "An-Nahl",
+      "verseWordCount": 24,
       "words": [
         {
           "text": "ذُلُلًا",
@@ -2671,27 +2718,10 @@
       "repeated": false
     },
     {
-      "id": "fathatayn-18:54-14",
-      "reference": "18:54",
-      "chapter": "Al-Kahf",
-      "words": [
-        {
-          "text": "جَدَلًا",
-          "sourceText": "جَدَلًۭا",
-          "transliteration": "jadalan",
-          "meaning": "quarrelsome",
-          "audio": "https://audio.qurancdn.com/wbw/018_054_014.mp3",
-          "position": 14
-        }
-      ],
-      "difficulty": "Growing confidence",
-      "score": 4,
-      "repeated": false
-    },
-    {
       "id": "fathatayn-28:57-12",
       "reference": "28:57",
       "chapter": "Al-Qasas",
+      "verseWordCount": 25,
       "words": [
         {
           "text": "حَرَمًا",
@@ -2707,17 +2737,18 @@
       "repeated": false
     },
     {
-      "id": "fathatayn-72:17-10",
-      "reference": "72:17",
+      "id": "fathatayn-72:8-6",
+      "reference": "72:8",
       "chapter": "Al-Jinn",
+      "verseWordCount": 8,
       "words": [
         {
-          "text": "صَعَدًا",
-          "sourceText": "صَعَدًۭا",
-          "transliteration": "ṣaʿadan",
-          "meaning": "severe",
-          "audio": "https://audio.qurancdn.com/wbw/072_017_010.mp3",
-          "position": 10
+          "text": "حَرَسًا",
+          "sourceText": "حَرَسًۭا",
+          "transliteration": "ḥarasan",
+          "meaning": "guards",
+          "audio": "https://audio.qurancdn.com/wbw/072_008_006.mp3",
+          "position": 6
         }
       ],
       "difficulty": "A little stretch",
@@ -2725,17 +2756,18 @@
       "repeated": false
     },
     {
-      "id": "fathatayn-18:46-13",
-      "reference": "18:46",
-      "chapter": "Al-Kahf",
+      "id": "fathatayn-12:47-5",
+      "reference": "12:47",
+      "chapter": "Yusuf",
+      "verseWordCount": 14,
       "words": [
         {
-          "text": "أَمَلًا",
-          "sourceText": "أَمَلًۭا",
-          "transliteration": "amalan",
-          "meaning": "(for) hope",
-          "audio": "https://audio.qurancdn.com/wbw/018_046_013.mp3",
-          "position": 13
+          "text": "دَأَبًا",
+          "sourceText": "دَأَبًۭا",
+          "transliteration": "da-aban",
+          "meaning": "as usual",
+          "audio": "https://audio.qurancdn.com/wbw/012_047_005.mp3",
+          "position": 5
         }
       ],
       "difficulty": "A little stretch",
@@ -2746,6 +2778,7 @@
       "id": "fathatayn-4:35-9",
       "reference": "4:35",
       "chapter": "An-Nisa",
+      "verseWordCount": 22,
       "words": [
         {
           "text": "وَحَكَمًا",
@@ -2764,6 +2797,7 @@
       "id": "fathatayn-5:57-10",
       "reference": "5:57",
       "chapter": "Al-Ma'idah",
+      "verseWordCount": 23,
       "words": [
         {
           "text": "وَلَعِبًا",
@@ -2779,16 +2813,17 @@
       "repeated": false
     },
     {
-      "id": "fathatayn-11:114-5",
-      "reference": "11:114",
-      "chapter": "Hud",
+      "id": "fathatayn-9:42-5",
+      "reference": "9:42",
+      "chapter": "At-Tawbah",
+      "verseWordCount": 23,
       "words": [
         {
-          "text": "وَزُلَفًا",
-          "sourceText": "وَزُلَفًۭا",
-          "transliteration": "wazulafan",
-          "meaning": "and (at) the approach",
-          "audio": "https://audio.qurancdn.com/wbw/011_114_005.mp3",
+          "text": "وَسَفَرًا",
+          "sourceText": "وَسَفَرًۭا",
+          "transliteration": "wasafaran",
+          "meaning": "and a journey",
+          "audio": "https://audio.qurancdn.com/wbw/009_042_005.mp3",
           "position": 5
         }
       ],
@@ -2797,17 +2832,18 @@
       "repeated": false
     },
     {
-      "id": "fathatayn-18:39-19",
-      "reference": "18:39",
-      "chapter": "Al-Kahf",
+      "id": "fathatayn-16:15-9",
+      "reference": "16:15",
+      "chapter": "An-Nahl",
+      "verseWordCount": 11,
       "words": [
         {
-          "text": "وَوَلَدًا",
-          "sourceText": "وَوَلَدًۭا",
-          "transliteration": "wawaladan",
-          "meaning": "and children",
-          "audio": "https://audio.qurancdn.com/wbw/018_039_019.mp3",
-          "position": 19
+          "text": "وَسُبُلًا",
+          "sourceText": "وَسُبُلًۭا",
+          "transliteration": "wasubulan",
+          "meaning": "and roads",
+          "audio": "https://audio.qurancdn.com/wbw/016_015_009.mp3",
+          "position": 9
         }
       ],
       "difficulty": "A little stretch",
@@ -2818,6 +2854,7 @@
       "id": "fathatayn-24:34-6",
       "reference": "24:34",
       "chapter": "An-Nur",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "وَمَثَلًا",
@@ -2836,6 +2873,7 @@
       "id": "fathatayn-28:8-7",
       "reference": "28:8",
       "chapter": "Al-Qasas",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "وَحَزَنًا",
@@ -2851,17 +2889,18 @@
       "repeated": false
     },
     {
-      "id": "fathatayn-72:8-8",
-      "reference": "72:8",
-      "chapter": "Al-Jinn",
+      "id": "fathatayn-43:34-3",
+      "reference": "43:34",
+      "chapter": "Az-Zukhruf",
+      "verseWordCount": 5,
       "words": [
         {
-          "text": "وَشُهُبًا",
-          "sourceText": "وَشُهُبًۭا",
-          "transliteration": "washuhuban",
-          "meaning": "and flaming fires",
-          "audio": "https://audio.qurancdn.com/wbw/072_008_008.mp3",
-          "position": 8
+          "text": "وَسُرُرًا",
+          "sourceText": "وَسُرُرًا",
+          "transliteration": "wasururan",
+          "meaning": "and couches",
+          "audio": "https://audio.qurancdn.com/wbw/043_034_003.mp3",
+          "position": 3
         }
       ],
       "difficulty": "A little stretch",
@@ -2872,6 +2911,7 @@
       "id": "fathatayn-54:24-2",
       "reference": "54:24",
       "chapter": "Al-Qamar",
+      "verseWordCount": 10,
       "words": [
         {
           "text": "أَبَشَرًا",
@@ -2892,6 +2932,7 @@
       "id": "kasratayn-9:29-27",
       "reference": "9:29",
       "chapter": "At-Tawbah",
+      "verseWordCount": 29,
       "words": [
         {
           "text": "يَدٍ",
@@ -2910,6 +2951,7 @@
       "id": "kasratayn-2:90-24",
       "reference": "2:90",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 27,
       "words": [
         {
           "text": "غَضَبٍ",
@@ -2928,6 +2970,7 @@
       "id": "kasratayn-2:184-9",
       "reference": "2:184",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 32,
       "words": [
         {
           "text": "سَفَرٍ",
@@ -2946,6 +2989,7 @@
       "id": "kasratayn-2:196-33",
       "reference": "2:196",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 73,
       "words": [
         {
           "text": "نُسُكٍ",
@@ -2964,6 +3008,7 @@
       "id": "kasratayn-2:210-8",
       "reference": "2:210",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 17,
       "words": [
         {
           "text": "ظُلَلٍ",
@@ -2982,6 +3027,7 @@
       "id": "kasratayn-2:260-28",
       "reference": "2:260",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 39,
       "words": [
         {
           "text": "جَبَلٍ",
@@ -3000,6 +3046,7 @@
       "id": "kasratayn-3:37-4",
       "reference": "3:37",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 34,
       "words": [
         {
           "text": "حَسَنٍ",
@@ -3018,6 +3065,7 @@
       "id": "kasratayn-3:195-11",
       "reference": "3:195",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 43,
       "words": [
         {
           "text": "ذَكَرٍ",
@@ -3036,6 +3084,7 @@
       "id": "kasratayn-5:6-53",
       "reference": "5:6",
       "chapter": "Al-Ma'idah",
+      "verseWordCount": 61,
       "words": [
         {
           "text": "حَرَجٍ",
@@ -3054,6 +3103,7 @@
       "id": "kasratayn-6:91-12",
       "reference": "6:91",
       "chapter": "Al-An'am",
+      "verseWordCount": 44,
       "words": [
         {
           "text": "بَشَرٍ",
@@ -3072,6 +3122,7 @@
       "id": "kasratayn-6:146-7",
       "reference": "6:146",
       "chapter": "Al-An'am",
+      "verseWordCount": 28,
       "words": [
         {
           "text": "ظُفُرٍ",
@@ -3090,6 +3141,7 @@
       "id": "kasratayn-7:63-8",
       "reference": "7:63",
       "chapter": "Al-A'raf",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "رَجُلٍ",
@@ -3108,6 +3160,7 @@
       "id": "kasratayn-9:109-16",
       "reference": "9:109",
       "chapter": "At-Tawbah",
+      "verseWordCount": 27,
       "words": [
         {
           "text": "جُرُفٍ",
@@ -3126,6 +3179,7 @@
       "id": "kasratayn-10:61-13",
       "reference": "10:61",
       "chapter": "Yunus",
+      "verseWordCount": 42,
       "words": [
         {
           "text": "عَمَلٍ",
@@ -3144,6 +3198,7 @@
       "id": "kasratayn-11:13-7",
       "reference": "11:13",
       "chapter": "Hud",
+      "verseWordCount": 18,
       "words": [
         {
           "text": "سُوَرٍ",
@@ -3162,6 +3217,7 @@
       "id": "kasratayn-12:18-4",
       "reference": "12:18",
       "chapter": "Yusuf",
+      "verseWordCount": 18,
       "words": [
         {
           "text": "بِدَمٍ",
@@ -3180,6 +3236,7 @@
       "id": "kasratayn-12:18-5",
       "reference": "12:18",
       "chapter": "Yusuf",
+      "verseWordCount": 18,
       "words": [
         {
           "text": "كَذِبٍ",
@@ -3198,6 +3255,7 @@
       "id": "kasratayn-12:25-6",
       "reference": "12:25",
       "chapter": "Yusuf",
+      "verseWordCount": 23,
       "words": [
         {
           "text": "دُبُرٍ",
@@ -3216,6 +3274,7 @@
       "id": "kasratayn-12:26-15",
       "reference": "12:26",
       "chapter": "Yusuf",
+      "verseWordCount": 19,
       "words": [
         {
           "text": "قُبُلٍ",
@@ -3234,6 +3293,7 @@
       "id": "kasratayn-13:2-6",
       "reference": "13:2",
       "chapter": "Ar-Ra'd",
+      "verseWordCount": 26,
       "words": [
         {
           "text": "عَمَدٍ",
@@ -3252,6 +3312,7 @@
       "id": "kasratayn-15:47-9",
       "reference": "15:47",
       "chapter": "Al-Hijr",
+      "verseWordCount": 10,
       "words": [
         {
           "text": "سُرُرٍ",
@@ -3270,6 +3331,7 @@
       "id": "kasratayn-16:7-4",
       "reference": "16:7",
       "chapter": "An-Nahl",
+      "verseWordCount": 14,
       "words": [
         {
           "text": "بَلَدٍ",
@@ -3288,6 +3350,7 @@
       "id": "kasratayn-16:66-13",
       "reference": "16:66",
       "chapter": "An-Nahl",
+      "verseWordCount": 17,
       "words": [
         {
           "text": "وَدَمٍ",
@@ -3306,6 +3369,7 @@
       "id": "kasratayn-17:89-9",
       "reference": "17:89",
       "chapter": "Al-Isra",
+      "verseWordCount": 14,
       "words": [
         {
           "text": "مَثَلٍ",
@@ -3324,6 +3388,7 @@
       "id": "kasratayn-18:31-14",
       "reference": "18:31",
       "chapter": "Al-Kahf",
+      "verseWordCount": 28,
       "words": [
         {
           "text": "ذَهَبٍ",
@@ -3342,6 +3407,7 @@
       "id": "kasratayn-19:35-7",
       "reference": "19:35",
       "chapter": "Maryam",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "وَلَدٍ",
@@ -3360,6 +3426,7 @@
       "id": "kasratayn-20:40-33",
       "reference": "20:40",
       "chapter": "Taha",
+      "verseWordCount": 34,
       "words": [
         {
           "text": "قَدَرٍ",
@@ -3378,6 +3445,7 @@
       "id": "kasratayn-21:33-10",
       "reference": "21:33",
       "chapter": "Al-Anbya",
+      "verseWordCount": 11,
       "words": [
         {
           "text": "فَلَكٍ",
@@ -3393,17 +3461,18 @@
       "repeated": false
     },
     {
-      "id": "kasratayn-28:11-7",
-      "reference": "28:11",
-      "chapter": "Al-Qasas",
+      "id": "kasratayn-27:7-14",
+      "reference": "27:7",
+      "chapter": "An-Naml",
+      "verseWordCount": 16,
       "words": [
         {
-          "text": "جُنُبٍ",
-          "sourceText": "جُنُبٍۢ",
-          "transliteration": "junubin",
-          "meaning": "a distance",
-          "audio": "https://audio.qurancdn.com/wbw/028_011_007.mp3",
-          "position": 7
+          "text": "قَبَسٍ",
+          "sourceText": "قَبَسٍۢ",
+          "transliteration": "qabasin",
+          "meaning": "burning",
+          "audio": "https://audio.qurancdn.com/wbw/027_007_014.mp3",
+          "position": 14
         }
       ],
       "difficulty": "Growing confidence",
@@ -3411,17 +3480,18 @@
       "repeated": false
     },
     {
-      "id": "kasratayn-59:14-11",
-      "reference": "59:14",
-      "chapter": "Al-Hashr",
+      "id": "kasratayn-55:54-3",
+      "reference": "55:54",
+      "chapter": "Ar-Rahman",
+      "verseWordCount": 9,
       "words": [
         {
-          "text": "جُدُرٍ",
-          "sourceText": "جُدُرٍۭ ۚ",
-          "transliteration": "judurin",
-          "meaning": "walls",
-          "audio": "https://audio.qurancdn.com/wbw/059_014_011.mp3",
-          "position": 11
+          "text": "فُرُشٍ",
+          "sourceText": "فُرُشٍۭ",
+          "transliteration": "furushin",
+          "meaning": "couches",
+          "audio": "https://audio.qurancdn.com/wbw/055_054_003.mp3",
+          "position": 3
         }
       ],
       "difficulty": "Growing confidence",
@@ -3432,6 +3502,7 @@
       "id": "kasratayn-111:1-4",
       "reference": "111:1",
       "chapter": "Al-Masad",
+      "verseWordCount": 5,
       "words": [
         {
           "text": "لَهَبٍ",
@@ -3450,6 +3521,7 @@
       "id": "kasratayn-34:16-10",
       "reference": "34:16",
       "chapter": "Saba",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "أُكُلٍ",
@@ -3468,6 +3540,7 @@
       "id": "kasratayn-2:61-42",
       "reference": "2:61",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 59,
       "words": [
         {
           "text": "بِغَضَبٍ",
@@ -3483,17 +3556,18 @@
       "repeated": false
     },
     {
-      "id": "kasratayn-6:10-3",
-      "reference": "6:10",
-      "chapter": "Al-An'am",
+      "id": "kasratayn-3:162-7",
+      "reference": "3:162",
+      "chapter": "Ali 'Imran",
+      "verseWordCount": 13,
       "words": [
         {
-          "text": "بِرُسُلٍ",
-          "sourceText": "بِرُسُلٍۢ",
-          "transliteration": "birusulin",
-          "meaning": "Messengers",
-          "audio": "https://audio.qurancdn.com/wbw/006_010_003.mp3",
-          "position": 3
+          "text": "بِسَخَطٍ",
+          "sourceText": "بِسَخَطٍۢ",
+          "transliteration": "bisakhaṭin",
+          "meaning": "on (himself) wrath",
+          "audio": "https://audio.qurancdn.com/wbw/003_162_007.mp3",
+          "position": 7
         }
       ],
       "difficulty": "A little stretch",
@@ -3501,16 +3575,55 @@
       "repeated": false
     },
     {
-      "id": "kasratayn-15:21-10",
-      "reference": "15:21",
-      "chapter": "Al-Hijr",
+      "id": "kasratayn-12:20-2",
+      "reference": "12:20",
+      "chapter": "Yusuf",
+      "verseWordCount": 9,
       "words": [
         {
-          "text": "بِقَدَرٍ",
-          "sourceText": "بِقَدَرٍۢ",
-          "transliteration": "biqadarin",
-          "meaning": "in a measure",
-          "audio": "https://audio.qurancdn.com/wbw/015_021_010.mp3",
+          "text": "بِثَمَنٍ",
+          "sourceText": "بِثَمَنٍۭ",
+          "transliteration": "bithamanin",
+          "meaning": "for a price",
+          "audio": "https://audio.qurancdn.com/wbw/012_020_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "kasratayn-20:10-13",
+      "reference": "20:10",
+      "chapter": "Taha",
+      "verseWordCount": 18,
+      "words": [
+        {
+          "text": "بِقَبَسٍ",
+          "sourceText": "بِقَبَسٍ",
+          "transliteration": "biqabasin",
+          "meaning": "a burning brand",
+          "audio": "https://audio.qurancdn.com/wbw/020_010_013.mp3",
+          "position": 13
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "kasratayn-27:7-10",
+      "reference": "27:7",
+      "chapter": "An-Naml",
+      "verseWordCount": 16,
+      "words": [
+        {
+          "text": "بِخَبَرٍ",
+          "sourceText": "بِخَبَرٍ",
+          "transliteration": "bikhabarin",
+          "meaning": "some information",
+          "audio": "https://audio.qurancdn.com/wbw/027_007_010.mp3",
           "position": 10
         }
       ],
@@ -3519,16 +3632,17 @@
       "repeated": false
     },
     {
-      "id": "kasratayn-25:33-3",
-      "reference": "25:33",
-      "chapter": "Al-Furqan",
+      "id": "kasratayn-77:32-3",
+      "reference": "77:32",
+      "chapter": "Al-Mursalat",
+      "verseWordCount": 4,
       "words": [
         {
-          "text": "بِمَثَلٍ",
-          "sourceText": "بِمَثَلٍ",
-          "transliteration": "bimathalin",
-          "meaning": "with an example",
-          "audio": "https://audio.qurancdn.com/wbw/025_033_003.mp3",
+          "text": "بِشَرَرٍ",
+          "sourceText": "بِشَرَرٍۢ",
+          "transliteration": "bishararin",
+          "meaning": "sparks",
+          "audio": "https://audio.qurancdn.com/wbw/077_032_003.mp3",
           "position": 3
         }
       ],
@@ -3537,53 +3651,18 @@
       "repeated": false
     },
     {
-      "id": "kasratayn-54:13-5",
-      "reference": "54:13",
-      "chapter": "Al-Qamar",
+      "id": "kasratayn-30:8-14",
+      "reference": "30:8",
+      "chapter": "Ar-Rum",
+      "verseWordCount": 22,
       "words": [
         {
-          "text": "وَدُسُرٍ",
-          "sourceText": "وَدُسُرٍۢ",
-          "transliteration": "wadusurin",
-          "meaning": "and nails",
-          "audio": "https://audio.qurancdn.com/wbw/054_013_005.mp3",
-          "position": 5
-        }
-      ],
-      "difficulty": "A little stretch",
-      "score": 4,
-      "repeated": false
-    },
-    {
-      "id": "kasratayn-56:34-1",
-      "reference": "56:34",
-      "chapter": "Al-Waqi'ah",
-      "words": [
-        {
-          "text": "وَفُرُشٍ",
-          "sourceText": "وَفُرُشٍۢ",
-          "transliteration": "wafurushin",
-          "meaning": "And (on) couches",
-          "audio": "https://audio.qurancdn.com/wbw/056_034_001.mp3",
-          "position": 1
-        }
-      ],
-      "difficulty": "A little stretch",
-      "score": 4,
-      "repeated": false
-    },
-    {
-      "id": "kasratayn-27:22-13",
-      "reference": "27:22",
-      "chapter": "An-Naml",
-      "words": [
-        {
-          "text": "بِنَبَإٍ",
-          "sourceText": "بِنَبَإٍۢ",
-          "transliteration": "binaba-in",
-          "meaning": "with news",
-          "audio": "https://audio.qurancdn.com/wbw/027_022_013.mp3",
-          "position": 13
+          "text": "وَأَجَلٍ",
+          "sourceText": "وَأَجَلٍۢ",
+          "transliteration": "wa-ajalin",
+          "meaning": "and (for) a term",
+          "audio": "https://audio.qurancdn.com/wbw/030_008_014.mp3",
+          "position": 14
         }
       ],
       "difficulty": "A little stretch",
@@ -3594,6 +3673,7 @@
       "id": "kasratayn-38:35-10",
       "reference": "38:35",
       "chapter": "Sad",
+      "verseWordCount": 15,
       "words": [
         {
           "text": "لِأَحَدٍ",
@@ -3614,6 +3694,7 @@
       "id": "dammatayn-4:12-58",
       "reference": "4:12",
       "chapter": "An-Nisa",
+      "verseWordCount": 88,
       "words": [
         {
           "text": "أَخٌ",
@@ -3632,6 +3713,7 @@
       "id": "dammatayn-3:47-6",
       "reference": "3:47",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 23,
       "words": [
         {
           "text": "وَلَدٌ",
@@ -3650,6 +3732,7 @@
       "id": "dammatayn-3:47-9",
       "reference": "3:47",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 23,
       "words": [
         {
           "text": "بَشَرٌ",
@@ -3668,6 +3751,7 @@
       "id": "dammatayn-3:137-5",
       "reference": "3:137",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "سُنَنٌ",
@@ -3686,6 +3770,7 @@
       "id": "dammatayn-3:183-18",
       "reference": "3:183",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 28,
       "words": [
         {
           "text": "رُسُلٌ",
@@ -3704,6 +3789,7 @@
       "id": "dammatayn-4:12-52",
       "reference": "4:12",
       "chapter": "An-Nisa",
+      "verseWordCount": 88,
       "words": [
         {
           "text": "رَجُلٌ",
@@ -3722,6 +3808,7 @@
       "id": "dammatayn-5:1-18",
       "reference": "5:1",
       "chapter": "Al-Ma'idah",
+      "verseWordCount": 23,
       "words": [
         {
           "text": "حُرُمٌ",
@@ -3740,6 +3827,7 @@
       "id": "dammatayn-6:8-5",
       "reference": "6:8",
       "chapter": "Al-An'am",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "مَلَكٌ",
@@ -3758,6 +3846,7 @@
       "id": "dammatayn-6:32-5",
       "reference": "6:32",
       "chapter": "Al-An'am",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "لَعِبٌ",
@@ -3776,6 +3865,7 @@
       "id": "dammatayn-7:2-8",
       "reference": "7:2",
       "chapter": "Al-A'raf",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "حَرَجٌ",
@@ -3794,6 +3884,7 @@
       "id": "dammatayn-7:152-6",
       "reference": "7:152",
       "chapter": "Al-A'raf",
+      "verseWordCount": 15,
       "words": [
         {
           "text": "غَضَبٌ",
@@ -3812,6 +3903,7 @@
       "id": "dammatayn-7:169-16",
       "reference": "7:169",
       "chapter": "Al-A'raf",
+      "verseWordCount": 40,
       "words": [
         {
           "text": "عَرَضٌ",
@@ -3830,6 +3922,7 @@
       "id": "dammatayn-9:28-6",
       "reference": "9:28",
       "chapter": "At-Tawbah",
+      "verseWordCount": 27,
       "words": [
         {
           "text": "نَجَسٌ",
@@ -3848,6 +3941,7 @@
       "id": "dammatayn-9:103-12",
       "reference": "9:103",
       "chapter": "At-Tawbah",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "سَكَنٌ",
@@ -3866,6 +3960,7 @@
       "id": "dammatayn-9:120-25",
       "reference": "9:120",
       "chapter": "At-Tawbah",
+      "verseWordCount": 52,
       "words": [
         {
           "text": "نَصَبٌ",
@@ -3884,6 +3979,7 @@
       "id": "dammatayn-9:120-45",
       "reference": "9:120",
       "chapter": "At-Tawbah",
+      "verseWordCount": 52,
       "words": [
         {
           "text": "عَمَلٌ",
@@ -3902,6 +3998,7 @@
       "id": "dammatayn-10:26-8",
       "reference": "10:26",
       "chapter": "Yunus",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "قَتَرٌ",
@@ -3920,6 +4017,7 @@
       "id": "dammatayn-13:4-3",
       "reference": "13:4",
       "chapter": "Ar-Ra'd",
+      "verseWordCount": 27,
       "words": [
         {
           "text": "قِطَعٌ",
@@ -3938,6 +4036,7 @@
       "id": "dammatayn-13:17-21",
       "reference": "13:17",
       "chapter": "Ar-Ra'd",
+      "verseWordCount": 42,
       "words": [
         {
           "text": "زَبَدٌ",
@@ -3956,6 +4055,7 @@
       "id": "dammatayn-16:10-11",
       "reference": "16:10",
       "chapter": "An-Nahl",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "شَجَرٌ",
@@ -3974,6 +4074,7 @@
       "id": "dammatayn-16:94-7",
       "reference": "16:94",
       "chapter": "An-Nahl",
+      "verseWordCount": 19,
       "words": [
         {
           "text": "قَدَمٌ",
@@ -3992,6 +4093,7 @@
       "id": "dammatayn-18:34-3",
       "reference": "18:34",
       "chapter": "Al-Kahf",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "ثَمَرٌ",
@@ -4010,6 +4112,7 @@
       "id": "dammatayn-22:73-4",
       "reference": "22:73",
       "chapter": "Al-Hajj",
+      "verseWordCount": 28,
       "words": [
         {
           "text": "مَثَلٌ",
@@ -4028,6 +4131,7 @@
       "id": "dammatayn-33:32-16",
       "reference": "33:32",
       "chapter": "Al-Ahzab",
+      "verseWordCount": 19,
       "words": [
         {
           "text": "مَرَضٌ",
@@ -4046,6 +4150,7 @@
       "id": "dammatayn-35:27-16",
       "reference": "35:27",
       "chapter": "Fatir",
+      "verseWordCount": 22,
       "words": [
         {
           "text": "جُدَدٌ",
@@ -4064,6 +4169,7 @@
       "id": "dammatayn-39:16-4",
       "reference": "39:16",
       "chapter": "Az-Zumar",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "ظُلَلٌ",
@@ -4082,6 +4188,7 @@
       "id": "dammatayn-39:20-6",
       "reference": "39:20",
       "chapter": "Az-Zumar",
+      "verseWordCount": 20,
       "words": [
         {
           "text": "غُرَفٌ",
@@ -4097,27 +4204,10 @@
       "repeated": false
     },
     {
-      "id": "dammatayn-54:8-8",
-      "reference": "54:8",
-      "chapter": "Al-Qamar",
-      "words": [
-        {
-          "text": "عَسِرٌ",
-          "sourceText": "عَسِرٌۭ",
-          "transliteration": "ʿasirun",
-          "meaning": "difficult",
-          "audio": "https://audio.qurancdn.com/wbw/054_008_008.mp3",
-          "position": 8
-        }
-      ],
-      "difficulty": "Growing confidence",
-      "score": 3,
-      "repeated": false
-    },
-    {
       "id": "dammatayn-63:4-10",
       "reference": "63:4",
       "chapter": "Al-Munafiqun",
+      "verseWordCount": 22,
       "words": [
         {
           "text": "خُشُبٌ",
@@ -4136,6 +4226,7 @@
       "id": "dammatayn-72:1-6",
       "reference": "72:1",
       "chapter": "Al-Jinn",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "نَفَرٌ",
@@ -4151,9 +4242,29 @@
       "repeated": false
     },
     {
+      "id": "dammatayn-74:50-2",
+      "reference": "74:50",
+      "chapter": "Al-Muddaththir",
+      "verseWordCount": 3,
+      "words": [
+        {
+          "text": "حُمُرٌ",
+          "sourceText": "حُمُرٌۭ",
+          "transliteration": "ḥumurun",
+          "meaning": "donkeys",
+          "audio": "https://audio.qurancdn.com/wbw/074_050_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 3,
+      "repeated": false
+    },
+    {
       "id": "dammatayn-3:73-14",
       "reference": "3:73",
       "chapter": "Ali 'Imran",
+      "verseWordCount": 32,
       "words": [
         {
           "text": "أَحَدٌ",
@@ -4169,17 +4280,18 @@
       "repeated": false
     },
     {
-      "id": "dammatayn-54:25-9",
-      "reference": "54:25",
-      "chapter": "Al-Qamar",
+      "id": "dammatayn-11:38-6",
+      "reference": "11:38",
+      "chapter": "Hud",
+      "verseWordCount": 19,
       "words": [
         {
-          "text": "أَشِرٌ",
-          "sourceText": "أَشِرٌۭ",
-          "transliteration": "ashirun",
-          "meaning": "insolent",
-          "audio": "https://audio.qurancdn.com/wbw/054_025_009.mp3",
-          "position": 9
+          "text": "مَلَأٌ",
+          "sourceText": "مَلَأٌۭ",
+          "transliteration": "mala-on",
+          "meaning": "(the) chiefs",
+          "audio": "https://audio.qurancdn.com/wbw/011_038_006.mp3",
+          "position": 6
         }
       ],
       "difficulty": "A little stretch",
@@ -4190,6 +4302,7 @@
       "id": "dammatayn-2:282-60",
       "reference": "2:282",
       "chapter": "Al-Baqarah",
+      "verseWordCount": 128,
       "words": [
         {
           "text": "فَرَجُلٌ",
@@ -4208,6 +4321,7 @@
       "id": "dammatayn-11:10-12",
       "reference": "11:10",
       "chapter": "Hud",
+      "verseWordCount": 13,
       "words": [
         {
           "text": "لَفَرِحٌ",
@@ -4226,6 +4340,7 @@
       "id": "dammatayn-13:5-3",
       "reference": "13:5",
       "chapter": "Ar-Ra'd",
+      "verseWordCount": 25,
       "words": [
         {
           "text": "فَعَجَبٌ",
@@ -4244,6 +4359,7 @@
       "id": "dammatayn-29:64-7",
       "reference": "29:64",
       "chapter": "Al-'Ankabut",
+      "verseWordCount": 15,
       "words": [
         {
           "text": "وَلَعِبٌ",
@@ -4262,6 +4378,7 @@
       "id": "dammatayn-56:76-2",
       "reference": "56:76",
       "chapter": "Al-Waqi'ah",
+      "verseWordCount": 5,
       "words": [
         {
           "text": "لَقَسَمٌ",
@@ -4280,6 +4397,7 @@
       "id": "dammatayn-6:2-9",
       "reference": "6:2",
       "chapter": "Al-An'am",
+      "verseWordCount": 14,
       "words": [
         {
           "text": "وَأَجَلٌ",
@@ -4298,6 +4416,7 @@
       "id": "dammatayn-11:48-12",
       "reference": "11:48",
       "chapter": "Hud",
+      "verseWordCount": 18,
       "words": [
         {
           "text": "وَأُمَمٌ",
@@ -4316,6 +4435,7 @@
       "id": "dammatayn-64:6-8",
       "reference": "64:6",
       "chapter": "At-Taghabun",
+      "verseWordCount": 16,
       "words": [
         {
           "text": "أَبَشَرٌ",
@@ -5036,6 +5156,728 @@
     },
     {
       "id": "sukoon-7:182-4",
+      "reference": "7:182",
+      "chapter": "Al-A'raf",
+      "words": [
+        {
+          "text": "سَنَسْتَدْرِجُهُم",
+          "sourceText": "سَنَسْتَدْرِجُهُم",
+          "transliteration": "sanastadrijuhum",
+          "meaning": "We will gradually lead them",
+          "audio": "https://audio.qurancdn.com/wbw/007_182_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 9,
+      "repeated": false
+    }
+  ],
+  "qalqala": [
+    {
+      "id": "qalqala-2:29-14",
+      "reference": "2:29",
+      "chapter": "Al-Baqarah",
+      "words": [
+        {
+          "text": "سَبْعَ",
+          "sourceText": "سَبْعَ",
+          "transliteration": "sabʿa",
+          "meaning": "seven",
+          "audio": "https://audio.qurancdn.com/wbw/002_029_014.mp3",
+          "position": 14
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-3:61-12",
+      "reference": "3:61",
+      "chapter": "Ali 'Imran",
+      "words": [
+        {
+          "text": "نَدْعُ",
+          "sourceText": "نَدْعُ",
+          "transliteration": "nadʿu",
+          "meaning": "let us call",
+          "audio": "https://audio.qurancdn.com/wbw/003_061_012.mp3",
+          "position": 12
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-4:159-8",
+      "reference": "4:159",
+      "chapter": "An-Nisa",
+      "words": [
+        {
+          "text": "قَبْلَ",
+          "sourceText": "قَبْلَ",
+          "transliteration": "qabla",
+          "meaning": "before",
+          "audio": "https://audio.qurancdn.com/wbw/004_159_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-10:91-4",
+      "reference": "10:91",
+      "chapter": "Yunus",
+      "words": [
+        {
+          "text": "قَبْلُ",
+          "sourceText": "قَبْلُ",
+          "transliteration": "qablu",
+          "meaning": "before",
+          "audio": "https://audio.qurancdn.com/wbw/010_091_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-17:36-2",
+      "reference": "17:36",
+      "chapter": "Al-Isra",
+      "words": [
+        {
+          "text": "تَقْفُ",
+          "sourceText": "تَقْفُ",
+          "transliteration": "taqfu",
+          "meaning": "pursue",
+          "audio": "https://audio.qurancdn.com/wbw/017_036_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-50:16-13",
+      "reference": "50:16",
+      "chapter": "Qaf",
+      "words": [
+        {
+          "text": "حَبْلِ",
+          "sourceText": "حَبْلِ",
+          "transliteration": "ḥabli",
+          "meaning": "(his) jugular vein",
+          "audio": "https://audio.qurancdn.com/wbw/050_016_013.mp3",
+          "position": 13
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-85:12-2",
+      "reference": "85:12",
+      "chapter": "Al-Buruj",
+      "words": [
+        {
+          "text": "بَطْشَ",
+          "sourceText": "بَطْشَ",
+          "transliteration": "baṭsha",
+          "meaning": "(the) Grip",
+          "audio": "https://audio.qurancdn.com/wbw/085_012_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-69:26-2",
+      "reference": "69:26",
+      "chapter": "Al-Haqqah",
+      "words": [
+        {
+          "text": "أَدْرِ",
+          "sourceText": "أَدْرِ",
+          "transliteration": "adri",
+          "meaning": "I had known",
+          "audio": "https://audio.qurancdn.com/wbw/069_026_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 3.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-2:48-10",
+      "reference": "2:48",
+      "chapter": "Al-Baqarah",
+      "words": [
+        {
+          "text": "يُقْبَلُ",
+          "sourceText": "يُقْبَلُ",
+          "transliteration": "yuq'balu",
+          "meaning": "will be accepted",
+          "audio": "https://audio.qurancdn.com/wbw/002_048_010.mp3",
+          "position": 10
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-4:77-30",
+      "reference": "4:77",
+      "chapter": "An-Nisa",
+      "words": [
+        {
+          "text": "كَتَبْتَ",
+          "sourceText": "كَتَبْتَ",
+          "transliteration": "katabta",
+          "meaning": "have You ordained",
+          "audio": "https://audio.qurancdn.com/wbw/004_077_030.mp3",
+          "position": 30
+        }
+      ],
+      "difficulty": "First steps",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-12:5-4",
+      "reference": "12:5",
+      "chapter": "Yusuf",
+      "words": [
+        {
+          "text": "تَقْصُصْ",
+          "sourceText": "تَقْصُصْ",
+          "transliteration": "taqṣuṣ",
+          "meaning": "relate",
+          "audio": "https://audio.qurancdn.com/wbw/012_005_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-18:90-4",
+      "reference": "18:90",
+      "chapter": "Al-Kahf",
+      "words": [
+        {
+          "text": "مَطْلِعَ",
+          "sourceText": "مَطْلِعَ",
+          "transliteration": "maṭliʿa",
+          "meaning": "(the) rising place",
+          "audio": "https://audio.qurancdn.com/wbw/018_090_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-30:12-4",
+      "reference": "30:12",
+      "chapter": "Ar-Rum",
+      "words": [
+        {
+          "text": "يُبْلِسُ",
+          "sourceText": "يُبْلِسُ",
+          "transliteration": "yub'lisu",
+          "meaning": "will (be in) despair",
+          "audio": "https://audio.qurancdn.com/wbw/030_012_004.mp3",
+          "position": 4
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-68:9-3",
+      "reference": "68:9",
+      "chapter": "Al-Qalam",
+      "words": [
+        {
+          "text": "تُدْهِنُ",
+          "sourceText": "تُدْهِنُ",
+          "transliteration": "tud'hinu",
+          "meaning": "you should compromise",
+          "audio": "https://audio.qurancdn.com/wbw/068_009_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-11:78-15",
+      "reference": "11:78",
+      "chapter": "Hud",
+      "words": [
+        {
+          "text": "أَطْهَرُ",
+          "sourceText": "أَطْهَرُ",
+          "transliteration": "aṭharu",
+          "meaning": "(are) purer",
+          "audio": "https://audio.qurancdn.com/wbw/011_078_015.mp3",
+          "position": 15
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-70:17-3",
+      "reference": "70:17",
+      "chapter": "Al-Ma'arij",
+      "words": [
+        {
+          "text": "أَدْبَرَ",
+          "sourceText": "أَدْبَرَ",
+          "transliteration": "adbara",
+          "meaning": "turned his back",
+          "audio": "https://audio.qurancdn.com/wbw/070_017_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 4.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-2:134-10",
+      "reference": "2:134",
+      "chapter": "Al-Baqarah",
+      "words": [
+        {
+          "text": "كَسَبْتُمْ",
+          "sourceText": "كَسَبْتُمْ ۖ",
+          "transliteration": "kasabtum",
+          "meaning": "you have earned",
+          "audio": "https://audio.qurancdn.com/wbw/002_134_010.mp3",
+          "position": 10
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-4:94-5",
+      "reference": "4:94",
+      "chapter": "An-Nisa",
+      "words": [
+        {
+          "text": "ضَرَبْتُمْ",
+          "sourceText": "ضَرَبْتُمْ",
+          "transliteration": "ḍarabtum",
+          "meaning": "you go forth",
+          "audio": "https://audio.qurancdn.com/wbw/004_094_005.mp3",
+          "position": 5
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-8:8-3",
+      "reference": "8:8",
+      "chapter": "Al-Anfal",
+      "words": [
+        {
+          "text": "وَيُبْطِلَ",
+          "sourceText": "وَيُبْطِلَ",
+          "transliteration": "wayub'ṭila",
+          "meaning": "and prove false",
+          "audio": "https://audio.qurancdn.com/wbw/008_008_003.mp3",
+          "position": 3
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-17:64-14",
+      "reference": "17:64",
+      "chapter": "Al-Isra",
+      "words": [
+        {
+          "text": "وَعِدْهُمْ",
+          "sourceText": "وَعِدْهُمْ ۚ",
+          "transliteration": "waʿid'hum",
+          "meaning": "and promise them",
+          "audio": "https://audio.qurancdn.com/wbw/017_064_014.mp3",
+          "position": 14
+        }
+      ],
+      "difficulty": "Finding your rhythm",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-40:10-12",
+      "reference": "40:10",
+      "chapter": "Ghafir",
+      "words": [
+        {
+          "text": "تُدْعَوْنَ",
+          "sourceText": "تُدْعَوْنَ",
+          "transliteration": "tud'ʿawna",
+          "meaning": "you were called",
+          "audio": "https://audio.qurancdn.com/wbw/040_010_012.mp3",
+          "position": 12
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-2:62-16",
+      "reference": "2:62",
+      "chapter": "Al-Baqarah",
+      "words": [
+        {
+          "text": "أَجْرُهُمْ",
+          "sourceText": "أَجْرُهُمْ",
+          "transliteration": "ajruhum",
+          "meaning": "their reward",
+          "audio": "https://audio.qurancdn.com/wbw/002_062_016.mp3",
+          "position": 16
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-17:64-6",
+      "reference": "17:64",
+      "chapter": "Al-Isra",
+      "words": [
+        {
+          "text": "وَأَجْلِبْ",
+          "sourceText": "وَأَجْلِبْ",
+          "transliteration": "wa-ajlib",
+          "meaning": "and assault",
+          "audio": "https://audio.qurancdn.com/wbw/017_064_006.mp3",
+          "position": 6
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 5.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-3:31-7",
+      "reference": "3:31",
+      "chapter": "Ali 'Imran",
+      "words": [
+        {
+          "text": "يُحْبِبْكُمُ",
+          "sourceText": "يُحْبِبْكُمُ",
+          "transliteration": "yuḥ'bib'kumu",
+          "meaning": "will love you",
+          "audio": "https://audio.qurancdn.com/wbw/003_031_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-6:60-10",
+      "reference": "6:60",
+      "chapter": "Al-An'am",
+      "words": [
+        {
+          "text": "يَبْعَثُكُمْ",
+          "sourceText": "يَبْعَثُكُمْ",
+          "transliteration": "yabʿathukum",
+          "meaning": "He raises you up",
+          "audio": "https://audio.qurancdn.com/wbw/006_060_010.mp3",
+          "position": 10
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-30:46-10",
+      "reference": "30:46",
+      "chapter": "Ar-Rum",
+      "words": [
+        {
+          "text": "وَلِتَجْرِىَ",
+          "sourceText": "وَلِتَجْرِىَ",
+          "transliteration": "walitajriya",
+          "meaning": "and that may sail",
+          "audio": "https://audio.qurancdn.com/wbw/030_046_010.mp3",
+          "position": 10
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-48:16-5",
+      "reference": "48:16",
+      "chapter": "Al-Fath",
+      "words": [
+        {
+          "text": "سَتُدْعَوْنَ",
+          "sourceText": "سَتُدْعَوْنَ",
+          "transliteration": "satud'ʿawna",
+          "meaning": "You will be called",
+          "audio": "https://audio.qurancdn.com/wbw/048_016_005.mp3",
+          "position": 5
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-68:5-1",
+      "reference": "68:5",
+      "chapter": "Al-Qalam",
+      "words": [
+        {
+          "text": "فَسَتُبْصِرُ",
+          "sourceText": "فَسَتُبْصِرُ",
+          "transliteration": "fasatub'ṣiru",
+          "meaning": "So you will see",
+          "audio": "https://audio.qurancdn.com/wbw/068_005_001.mp3",
+          "position": 1
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-3:49-24",
+      "reference": "3:49",
+      "chapter": "Ali 'Imran",
+      "words": [
+        {
+          "text": "وَأُبْرِئُ",
+          "sourceText": "وَأُبْرِئُ",
+          "transliteration": "wa-ub'ri-u",
+          "meaning": "And I cure",
+          "audio": "https://audio.qurancdn.com/wbw/003_049_024.mp3",
+          "position": 24
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6.2,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-5:82-11",
+      "reference": "5:82",
+      "chapter": "Al-Ma'idah",
+      "words": [
+        {
+          "text": "أَقْرَبَهُم",
+          "sourceText": "أَقْرَبَهُم",
+          "transliteration": "aqrabahum",
+          "meaning": "nearest of them",
+          "audio": "https://audio.qurancdn.com/wbw/005_082_011.mp3",
+          "position": 11
+        }
+      ],
+      "difficulty": "Growing confidence",
+      "score": 6.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-46:20-7",
+      "reference": "46:20",
+      "chapter": "Al-Ahqaf",
+      "words": [
+        {
+          "text": "أَذْهَبْتُمْ",
+          "sourceText": "أَذْهَبْتُمْ",
+          "transliteration": "adhhabtum",
+          "meaning": "You exhausted",
+          "audio": "https://audio.qurancdn.com/wbw/046_020_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-106:4-2",
+      "reference": "106:4",
+      "chapter": "Quraysh",
+      "words": [
+        {
+          "text": "أَطْعَمَهُم",
+          "sourceText": "أَطْعَمَهُم",
+          "transliteration": "aṭʿamahum",
+          "meaning": "feeds them",
+          "audio": "https://audio.qurancdn.com/wbw/106_004_002.mp3",
+          "position": 2
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 6.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-2:259-46",
+      "reference": "2:259",
+      "chapter": "Al-Baqarah",
+      "words": [
+        {
+          "text": "وَلِنَجْعَلَكَ",
+          "sourceText": "وَلِنَجْعَلَكَ",
+          "transliteration": "walinajʿalaka",
+          "meaning": "and We will make you",
+          "audio": "https://audio.qurancdn.com/wbw/002_259_046.mp3",
+          "position": 46
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-4:57-5",
+      "reference": "4:57",
+      "chapter": "An-Nisa",
+      "words": [
+        {
+          "text": "سَنُدْخِلُهُمْ",
+          "sourceText": "سَنُدْخِلُهُمْ",
+          "transliteration": "sanud'khiluhum",
+          "meaning": "We will admit them",
+          "audio": "https://audio.qurancdn.com/wbw/004_057_005.mp3",
+          "position": 5
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-18:7-8",
+      "reference": "18:7",
+      "chapter": "Al-Kahf",
+      "words": [
+        {
+          "text": "لِنَبْلُوَهُمْ",
+          "sourceText": "لِنَبْلُوَهُمْ",
+          "transliteration": "linabluwahum",
+          "meaning": "that We may test [them]",
+          "audio": "https://audio.qurancdn.com/wbw/018_007_008.mp3",
+          "position": 8
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-39:35-7",
+      "reference": "39:35",
+      "chapter": "Az-Zumar",
+      "words": [
+        {
+          "text": "وَيَجْزِيَهُمْ",
+          "sourceText": "وَيَجْزِيَهُمْ",
+          "transliteration": "wayajziyahum",
+          "meaning": "and reward them",
+          "audio": "https://audio.qurancdn.com/wbw/039_035_007.mp3",
+          "position": 7
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-66:8-15",
+      "reference": "66:8",
+      "chapter": "At-Tahrim",
+      "words": [
+        {
+          "text": "وَيُدْخِلَكُمْ",
+          "sourceText": "وَيُدْخِلَكُمْ",
+          "transliteration": "wayud'khilakum",
+          "meaning": "and admit you",
+          "audio": "https://audio.qurancdn.com/wbw/066_008_015.mp3",
+          "position": 15
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-7:79-6",
+      "reference": "7:79",
+      "chapter": "Al-A'raf",
+      "words": [
+        {
+          "text": "أَبْلَغْتُكُمْ",
+          "sourceText": "أَبْلَغْتُكُمْ",
+          "transliteration": "ablaghtukum",
+          "meaning": "I have conveyed to you",
+          "audio": "https://audio.qurancdn.com/wbw/007_079_006.mp3",
+          "position": 6
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 7.6,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-3:152-32",
+      "reference": "3:152",
+      "chapter": "Ali 'Imran",
+      "words": [
+        {
+          "text": "لِيَبْتَلِيَكُمْ",
+          "sourceText": "لِيَبْتَلِيَكُمْ ۖ",
+          "transliteration": "liyabtaliyakum",
+          "meaning": "so that He may test you",
+          "audio": "https://audio.qurancdn.com/wbw/003_152_032.mp3",
+          "position": 32
+        }
+      ],
+      "difficulty": "A little stretch",
+      "score": 8,
+      "repeated": false
+    },
+    {
+      "id": "qalqala-7:182-4",
       "reference": "7:182",
       "chapter": "Al-A'raf",
       "words": [

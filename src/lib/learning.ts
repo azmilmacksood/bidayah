@@ -1,5 +1,6 @@
 import rawCurriculum from '../data/curriculum.json'
 import legacyExampleIds from '../data/legacy-example-ids.json'
+import legacyTanweenExampleIds from '../data/legacy-tanween-example-ids.json'
 import { lessons } from '../data/lessons'
 import { isLetterStep } from '../data/alphabet'
 import type { LetterProgress } from '../data/alphabet'
@@ -17,6 +18,7 @@ export interface Example {
   id: string
   reference: string
   chapter: string
+  verseWordCount?: number
   words: Word[]
   difficulty: string
   score: number
@@ -29,8 +31,9 @@ export const allExamples = Object.values(curriculum).flat()
 export const availableLessons = lessons.filter(lesson => curriculum[lesson.id].length > 0)
 export const ruleLessons = availableLessons.filter(lesson => !lesson.practice)
 export const ruleExamples = ruleLessons.flatMap(lesson => curriculum[lesson.id])
-export const exampleIds = new Set([...allExamples.map(example => example.id), ...Object.values(legacyExampleIds).flat()])
+export const exampleIds = new Set([...allExamples.map(example => example.id), ...Object.values(legacyExampleIds).flat(), ...Object.values(legacyTanweenExampleIds).flat()])
 const legacyPositions: Record<string, string[]> = legacyExampleIds
+const legacyTanweenPositions: Record<string, string[]> = legacyTanweenExampleIds
 
 export function getProgress(mastered: readonly string[]) {
   const read = new Set(mastered)
@@ -105,7 +108,7 @@ export interface Settings {
   reducedMotion: boolean
 }
 export interface LearningState {
-  version: 3
+  version: 4
   letters: LetterProgress
   lesson: string
   positions: Record<string, number>
@@ -120,11 +123,11 @@ export const defaultSettings: Settings = {
 }
 export const initialState: LearningState = {
   letters: { active: true, step: 'alphabet', completed: [] },
-  version: 3, lesson: 'fatha', positions: {}, mastered: [], review: [], milestones: [], settings: defaultSettings,
+  version: 4, lesson: 'fatha', positions: {}, mastered: [], review: [], milestones: [], settings: defaultSettings,
 }
 
 export function parseState(value: unknown): LearningState {
-  if (!value || typeof value !== 'object' || !('version' in value) || typeof value.version !== 'number' || ![1, 2, 3].includes(value.version)) {
+  if (!value || typeof value !== 'object' || !('version' in value) || typeof value.version !== 'number' || ![1, 2, 3, 4].includes(value.version)) {
     throw new Error('Unrecognised learning data format.')
   }
   const data = value as Record<string, unknown>
@@ -162,17 +165,20 @@ export function parseState(value: unknown): LearningState {
   if (!data.positions || typeof data.positions !== 'object' || Array.isArray(data.positions)) throw new Error('Saved positions are invalid.')
   const positions: Record<string, number> = {}
   for (const [id, position] of Object.entries(data.positions)) {
-    const length = data.version === 3 ? curriculum[id]?.length : legacyPositions[id]?.length
+    const legacyVersion = data.version === 1 || data.version === 2
+    const previousIds = legacyVersion ? legacyPositions[id] : data.version === 3 ? legacyTanweenPositions[id] : undefined
+    const length = previousIds?.length ?? (legacyVersion ? undefined : curriculum[id]?.length)
     if (!length || typeof position !== 'number' || !Number.isInteger(position) || position < 0 || position >= length) {
       throw new Error('Saved word position is invalid.')
     }
-    if (curriculum[id].length) positions[id] = data.version === 3 ? position
-      : Math.max(0, curriculum[id].findIndex(example => example.id === legacyPositions[id][position]))
+    if (curriculum[id].length) positions[id] = previousIds
+      ? Math.max(0, curriculum[id].findIndex(example => example.id === previousIds[position]))
+      : position
   }
   const selectedIndex = lessons.findIndex(lesson => lesson.id === data.lesson)
   const selectedLesson = availableLessons.find(lesson => lessons.indexOf(lesson) >= selectedIndex) ?? availableLessons[0]
   return {
-    version: 3, letters, lesson: selectedLesson.id, positions,
+    version: 4, letters, lesson: selectedLesson.id, positions,
     mastered: [...new Set(data.mastered as string[])], review: [...new Set(data.review as string[])],
     milestones: [...new Set(milestones as number[])].sort((a, b) => a - b),
     settings: { ...defaultSettings, ...s, ...(data.version === 1 ? { showMeaning: false } : {}) } as Settings,

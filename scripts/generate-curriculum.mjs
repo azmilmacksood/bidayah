@@ -122,10 +122,11 @@ const rules = [
   ['fatha', c => strict('َ').test(c.word.text_uthmani)],
   ['kasra', c => strict('َِ').test(c.word.text_uthmani) && /ِ/u.test(c.word.text_uthmani) && /َ/u.test(c.word.text_uthmani)],
   ['damma', c => strict('َُِ').test(c.word.text_uthmani) && /ُ/u.test(c.word.text_uthmani) && /[َِ]/u.test(c.word.text_uthmani)],
-  ['fathatayn', c => tanween('ً').test(c.word.text_uthmani)],
-  ['kasratayn', c => tanween('ٍ').test(c.word.text_uthmani)],
-  ['dammatayn', c => tanween('ٌ').test(c.word.text_uthmani)],
+  ['fathatayn', c => !c.last && tanween('ً').test(c.word.text_uthmani)],
+  ['kasratayn', c => !c.last && tanween('ٍ').test(c.word.text_uthmani)],
+  ['dammatayn', c => !c.last && tanween('ٌ').test(c.word.text_uthmani)],
   ['sukoon', c => /ْ/u.test(c.word.text_uthmani) && !/[ًٌٍّٰٓٱۥۦ]/u.test(c.word.text_uthmani) && !maddPair.test(c.word.text_uthmani) && !/[اآ]/u.test(c.word.text_uthmani) && !['ikhafa', 'iqlab', 'idgham_ghunnah', 'idgham_wo_ghunnah'].some(cls => has(c, cls))],
+  ['qalqala', c => has(c, 'qalaqah') && /[قطبجد]ْ(?=\p{L})/u.test(c.word.text_uthmani) && !/[ًٌٍّٰٓٱۥۦاآ]/u.test(c.word.text_uthmani) && !maddPair.test(c.word.text_uthmani) && !['ikhafa', 'iqlab', 'idgham_ghunnah', 'idgham_wo_ghunnah'].some(cls => has(c, cls))],
   ['shadda', c => /ّ/u.test(c.word.text_uthmani) && noNasalShadda(c) && !maddPair.test(c.word.text_uthmani) && !/[ٰٓٱاۥۦ]/u.test(c.word.text_uthmani)],
   ['madd', c => maddPair.test(c.word.text_uthmani) && !/[ٓۥۦٱ]/u.test(c.word.text_uthmani) && noNasalShadda(c) && !['madda_obligatory', 'madda_necessary', 'iqlab', 'ikhafa', 'idgham_ghunnah', 'idgham_wo_ghunnah'].some(cls => has(c, cls))],
   ['noon-shadda', c => /نّ/u.test(c.word.text_uthmani)],
@@ -283,6 +284,7 @@ for (const [id, predicate] of rules) {
     id: `${id}-${c.verse.verse_key}-${c.word.position}`,
     reference: c.verse.verse_key,
     chapter: c.verse.chapterName,
+    ...(['fathatayn', 'kasratayn', 'dammatayn'].includes(id) ? { verseWordCount: c.verseWords.length } : {}),
     words: readingWords(c, id).map(word => extract(word, c.verse.verse_key)),
     ...(id === 'sentences' ? { recitation: { name: `${muallim.reciter_name} (${muallim.style})`, audio: verseRecording(c.verse.verse_key) } } : {}),
     difficulty: i < chosen.length / 4 ? 'First steps' : i < chosen.length / 2 ? 'Finding your rhythm' : i < chosen.length * 3 / 4 ? 'Growing confidence' : 'A little stretch',
@@ -291,6 +293,15 @@ for (const [id, predicate] of rules) {
   }))
 }
 await mkdir(path.join(root, 'src', 'data'), { recursive: true })
+const previousTanweenPath = path.join(root, 'src', 'data', 'legacy-tanween-example-ids.json')
+try { await readFile(previousTanweenPath) }
+catch (error) {
+  if (error.code !== 'ENOENT') throw error
+  const previous = JSON.parse(await readFile(path.join(root, 'src', 'data', 'curriculum.json'), 'utf8'))
+  await writeFile(previousTanweenPath, JSON.stringify(Object.fromEntries(
+    ['fathatayn', 'kasratayn', 'dammatayn'].map(id => [id, previous[id].map(example => example.id)]),
+  ), null, 2) + '\n')
+}
 const legacyPath = path.join(root, 'src', 'data', 'legacy-example-ids.json')
 try { await readFile(legacyPath) }
 catch (error) {
@@ -314,5 +325,5 @@ await writeFile(path.join(root, 'src', 'data', 'provenance.json'), JSON.stringif
   sentenceAudio: { reciter: `${muallim.reciter_name} (${muallim.style})`, reciterId: 12, source: 'https://api.quran.com/api/v4/quran/recitations/12', policy: 'Play one complete verse recording matching the displayed full verse.' },
   readingOnlyLessons: Object.entries(result).filter(([, examples]) => examples.length && examples.every(example => example.words.length > 1 && !example.recitation)).map(([id]) => id),
   examples: Object.values(result).flat().length,
-  policy: 'Up to 40 distinct examples per rule step and 200 each for advanced words and sentences. Prefer single-word examples, sampled across word lengths where the taught marks allow. If a rule requires joining words, use two adjacent Quran words sharing its boundary annotation and disable recitation. Advanced words span 6 to 10+ letters; sentences use complete short verses of 3-8 words with matching full-verse Husary Muallim recordings. Within-word tajweed checks require both letters in the same annotated span and written word. Order is an orthographic complexity heuristic, not a teacher-certified reading assessment.',
+  policy: 'Up to 40 distinct examples per rule step and 200 each for advanced words and sentences. Tanween examples never use the final word of a verse; isolated recordings may still use a stopping ending. Qalqala practises annotated internal qaf, ta, ba, jim and dal with sukoon, without introducing shadda, tanween or madd. Prefer single-word examples, sampled across word lengths where the taught marks allow. If a rule requires joining words, use two adjacent Quran words sharing its boundary annotation and disable recitation. Advanced words span 6 to 10+ letters; sentences use complete short verses of 3-8 words with matching full-verse Husary Muallim recordings. Within-word tajweed checks require both letters in the same annotated span and written word. Order is an orthographic complexity heuristic, not a teacher-certified reading assessment.',
 }, null, 2) + '\n')

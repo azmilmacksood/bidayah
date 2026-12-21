@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test'
 import { lessons } from '../src/data/lessons'
 import rawCurriculum from '../src/data/curriculum.json' with { type: 'json' }
 import legacyExampleIds from '../src/data/legacy-example-ids.json' with { type: 'json' }
+import legacyTanweenExampleIds from '../src/data/legacy-tanween-example-ids.json' with { type: 'json' }
 import type { Example } from '../src/lib/learning'
 
 const curriculum: Record<string, Example[]> = rawCurriculum
@@ -373,7 +374,76 @@ test('old paired progress returns to its restored lesson without losing settings
   await expect(page.getByRole('alert')).not.toBeVisible()
   await expect(page.locator('html')).toHaveClass(/dark/)
   const restored = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
-  expect(restored).toMatchObject({ version: 3, lesson: 'meem-ikhfa', mastered: [legacyId], review: [legacyId], milestones: [] })
+  expect(restored).toMatchObject({ version: 4, lesson: 'meem-ikhfa', mastered: [legacyId], review: [legacyId], milestones: [] })
+})
+
+test('version 3 tanween progress migrates by word ID and keeps replaced examples in backups', async ({ page }) => {
+  for (const lesson of ['fathatayn', 'kasratayn', 'dammatayn'] as const) {
+    const previousIds = legacyTanweenExampleIds[lesson]
+    const newIds = curriculum[lesson].map(example => example.id)
+    const movedPosition = previousIds.findIndex((id, index) => newIds.includes(id) && newIds.indexOf(id) !== index)
+    const oldPosition = movedPosition >= 0 ? movedPosition : previousIds.findIndex(id => newIds.includes(id))
+    const retiredId = previousIds.find(id => !newIds.includes(id))
+    expect(oldPosition).toBeGreaterThanOrEqual(0)
+    expect(retiredId).toBeTruthy()
+    await page.evaluate(({ lesson, oldPosition, retiredId }) => {
+      const state = JSON.parse(localStorage.getItem('qaida-al-qari:v1')!)
+      state.version = 3
+      state.lesson = lesson
+      state.positions = { [lesson]: oldPosition }
+      state.mastered = [retiredId]
+      state.review = [retiredId]
+      localStorage.setItem('qaida-al-qari:v1', JSON.stringify(state))
+    }, { lesson, oldPosition, retiredId })
+    await page.reload()
+    await expect(page.getByRole('alert')).not.toBeVisible()
+    const newPosition = newIds.indexOf(previousIds[oldPosition])
+    await expect(page.locator('.reader-counter')).toHaveText(`Word ${newPosition + 1} of 40`)
+    const restored = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
+    expect(restored).toMatchObject({ version: 4, lesson, mastered: [retiredId], review: [retiredId] })
+    await page.reload()
+    await expect(page.locator('.reader-counter')).toHaveText(`Word ${newPosition + 1} of 40`)
+    await page.evaluate(({ lesson, position }) => {
+      const state = JSON.parse(localStorage.getItem('qaida-al-qari:v1')!)
+      state.version = 3
+      state.positions = { [lesson]: position }
+      localStorage.setItem('qaida-al-qari:v1', JSON.stringify(state))
+    }, { lesson, position: previousIds.indexOf(retiredId!) })
+    await page.reload()
+    await expect(page.getByRole('alert')).not.toBeVisible()
+    await expect(page.locator('.reader-counter')).toHaveText('Word 1 of 40')
+    const replacement = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
+    expect(replacement.mastered).toEqual([retiredId])
+    expect(replacement.review).toEqual([retiredId])
+  }
+})
+
+test('existing version 3 reading positions restore without a false saved-progress banner', async ({ page }) => {
+  const positions = { fatha: 39, kasra: 27, 'advanced-words': 26, sentences: 195 }
+  const mastered = curriculum.fatha.slice(0, 37).map(example => example.id)
+  await page.evaluate(({ positions, mastered }) => {
+    const state = JSON.parse(localStorage.getItem('qaida-al-qari:v1')!)
+    state.version = 3
+    state.lesson = 'sentences'
+    state.positions = positions
+    state.mastered = mastered
+    state.review = [mastered[0]]
+    state.settings.theme = 'dark'
+    state.letters = { active: true, step: 'letter-shapes', completed: ['alphabet', 'mixed-alphabet'] }
+    localStorage.setItem('qaida-al-qari:v1', JSON.stringify(state))
+  }, { positions, mastered })
+  await page.reload()
+  await expect(page.getByRole('alert')).not.toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Letter shapes', exact: true })).toBeVisible()
+  const restored = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
+  expect(restored).toMatchObject({
+    version: 4, lesson: 'sentences', positions, mastered, review: [mastered[0]],
+    settings: { theme: 'dark' }, letters: { active: true, step: 'letter-shapes', completed: ['alphabet', 'mixed-alphabet'] },
+  })
+  await page.reload()
+  await expect(page.getByRole('alert')).not.toBeVisible()
+  await selectLesson(page, 'Sentences')
+  await expect(page.locator('.reader-counter')).toHaveText('Example 196 of 200')
 })
 
 test('paired rules show both words with recitation disabled and Help still works', async ({ page }) => {
@@ -635,7 +705,7 @@ test('100 percent requires every rule example, not mixed-word or sentence practi
   await expect(page.getByRole('heading', { name: 'You did it!', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Keep practising', exact: true }).click()
   await page.getByRole('button', { name: '100% done. View progress', exact: true }).click()
-  await expect(page.getByText('22 of 22 lessons completed', { exact: true })).toBeVisible()
+  await expect(page.getByText('23 of 23 lessons completed', { exact: true })).toBeVisible()
   await expect(page.getByText(`${ruleExamples.length} of ${ruleExamples.length} examples completed`, { exact: true })).toBeVisible()
 })
 

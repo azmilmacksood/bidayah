@@ -21,9 +21,10 @@ for (const capture of nativeCaptures) {
   capture.height = metadata.height
 }
 const ruleExamples = Object.entries(curriculum).filter(([id]) => !['advanced-words', 'sentences'].includes(id)).flatMap(([, examples]) => examples)
+const ruleLessonCount = Object.keys(curriculum).filter(id => !['advanced-words', 'sentences'].includes(id)).length
 const sentenceIndex = curriculum.sentences.findIndex(example => example.reference === '112:1')
 assert(sentenceIndex >= 0, 'The screenshot verse must be in the actual curriculum')
-assert.equal(ruleExamples.length, 880)
+assert.equal(ruleExamples.length, ruleLessonCount * 40)
 for (const [field, maximum] of Object.entries({ name: 30, subtitle: 30, shortDescription: 80, promotionalText: 170, keywords: 100, description: 4000, whatsNew: 500, reviewNotes: 4000 })) {
   assert(listing[field]?.length > 0 && listing[field].length <= maximum, `${field} exceeds its store limit (${maximum})`)
 }
@@ -38,7 +39,7 @@ const devices = [
 ]
 const scenes = [
   { id: '01-a-gentler-beginning', heading: ['Small steps.', 'Beautiful beginnings.'], pill: 'A gentler way to begin', lesson: 'fatha' },
-  { id: '02-one-sound-at-a-time', heading: ['One sound.', 'One clear next step.'], pill: '22 gradual rule lessons', lesson: 'fatha', action: async page => {
+  { id: '02-one-sound-at-a-time', heading: ['One sound.', 'One clear next step.'], pill: `${ruleLessonCount} gradual rule lessons`, lesson: 'fatha', action: async page => {
     await page.getByRole('button', { name: 'Choose lesson' }).click()
     await expect(page.getByRole('navigation', { name: 'Learning steps' })).toBeVisible()
   } },
@@ -53,7 +54,7 @@ const scenes = [
     await expect(page.getByRole('button', { name: 'Add a letter', exact: true })).toBeInViewport({ ratio: 1 })
   } },
   { id: '04-grow-into-verses', heading: ['From little words', 'to whole verses.'], pill: '200 mixed words. 200 verses.', lesson: 'sentences', position: sentenceIndex },
-  { id: '05-celebrate-small-steps', heading: ['Every small step', 'deserves a smile.'], pill: 'Encouragement, not pressure', lesson: 'damma', position: 7, mastered: 87, action: async page => {
+  { id: '05-celebrate-small-steps', heading: ['Every small step', 'deserves a smile.'], pill: 'Encouragement, not pressure', lesson: 'sukoon', position: 0, mastered: Math.ceil(ruleExamples.length / 10) - 1, action: async page => {
     await page.getByRole('button', { name: 'Next word', exact: true }).click()
     await expect(page.getByRole('dialog', { name: '10% complete!', exact: true })).toBeVisible()
   } },
@@ -145,7 +146,7 @@ try {
       })
       try {
         await context.addInitScript(state => localStorage.setItem('qaida-al-qari:v1', JSON.stringify(state)), {
-          version: 3, lesson: scene.lesson, positions: { [scene.lesson]: scene.position ?? 0 },
+          version: 4, lesson: scene.lesson, positions: { [scene.lesson]: scene.position ?? 0 },
           mastered: ruleExamples.slice(0, scene.mastered ?? 0).map(example => example.id),
           review: [], milestones: [],
           settings: { theme: scene.dark ? 'dark' : 'light', fontSize: 84, speed: .85, repeat: 1, autoTransliteration: false, showMeaning: false, reducedMotion: true },

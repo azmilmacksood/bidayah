@@ -44,8 +44,6 @@ function App() {
   const modalOpen = menu !== null || settingsOpen || helpOpen || aboutOpen || finished || milestone !== null
   const learningLetters = state.letters.active
   const letterStepIndex = letterSteps.findIndex(step => step.id === state.letters.step)
-  const letterQuiz = state.letters.step === 'name-quiz' || state.letters.step === 'shape-quiz'
-  const canContinueLetters = !letterQuiz || state.letters.completed.includes(state.letters.step)
 
   useEffect(() => {
     const query = matchMedia('(prefers-color-scheme: dark)')
@@ -77,17 +75,17 @@ function App() {
     }))
   }, [setState])
   const nextLetters = useCallback(() => {
-    if (!canContinueLetters) return
     const nextStep = letterSteps[letterStepIndex + 1]
     setState(prev => ({
       ...prev,
       ...(nextStep ? {} : { lesson: 'fatha' }),
       letters: {
         active: !!nextStep, step: nextStep?.id ?? prev.letters.step,
-        completed: prev.letters.completed.includes(prev.letters.step) ? prev.letters.completed : [...prev.letters.completed, prev.letters.step],
+        completed: prev.letters.step === 'name-quiz' || prev.letters.step === 'shape-quiz' || prev.letters.completed.includes(prev.letters.step)
+          ? prev.letters.completed : [...prev.letters.completed, prev.letters.step],
       },
     }))
-  }, [canContinueLetters, letterStepIndex, setState])
+  }, [letterStepIndex, setState])
   const navigate = useCallback((position: number) => {
     if (position < 0 || position >= total) return
     setState(prev => ({ ...prev, positions: { ...prev.positions, [prev.lesson]: position } }))
@@ -167,7 +165,7 @@ function App() {
       </header>
       {storageError && <p role="alert" className="storage-warning">{storageError}</p>}
       {nativeError && <p role="alert" className="storage-warning">{nativeError}</p>}
-      <main id="main-content" className="reader-main" tabIndex={-1}
+      <main id="main-content" className={`reader-main${learningLetters ? ' alphabet-main' : ''}`} tabIndex={-1}
         onTouchStart={event => {
           touchStart.current = null
           if (learningLetters || event.touches.length !== 1 || event.target instanceof Element && event.target.closest('button, a')) return
@@ -193,8 +191,8 @@ function App() {
       <footer className="reader-toolbar">
         <div className="reader-toolbar-inner">
           <button className="reader-nav-button reader-next" onClick={learningLetters ? nextLetters : next}
-            disabled={learningLetters && !canContinueLetters} aria-label={learningLetters ? 'Next letters activity' : 'Next word'}>
-            <ChevronLeft size={23} /><span>{learningLetters ? letterStepIndex === letterSteps.length - 1 ? 'Read' : 'Continue' : 'Next'}</span></button>
+            aria-label={learningLetters ? 'Next letters activity' : 'Next word'}>
+            <ChevronLeft size={23} /><span>{learningLetters ? 'Continue' : 'Next'}</span></button>
           <button className="reader-menu-button" onClick={event => { event.currentTarget.focus(); setMenu('lessons') }} aria-label="Choose lesson">
             <span className="flex items-center justify-center gap-2"><BookOpen size={17} />Lessons</span>
             <span className="reader-counter">{learningLetters ? `Letters ${letterStepIndex + 1} of ${letterSteps.length}` : `${exampleLabel} ${index + 1} of ${total}`}</span>

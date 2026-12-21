@@ -12,7 +12,7 @@ const paired = ['idgham-ghunnah', 'idgham-clear', 'meem-idgham', 'meem-ikhfa', '
 const letterCount = value => [...value.replace(/[\u064b-\u065f\u0670\u06d6-\u06edـ]/gu, '')].filter(char => /\p{L}/u.test(char)).length
 
 test('all rule lessons have 40 distinct examples and extended sections have 200 each', () => {
-  assert.equal(entries.length, 24)
+  assert.equal(entries.length, 25)
   const ids = new Set()
   for (const [id, examples] of entries) {
     assert.equal(examples.length, ['advanced-words', 'sentences'].includes(id) ? 200 : 40, id)
@@ -37,7 +37,7 @@ test('all rule lessons have 40 distinct examples and extended sections have 200 
       }
     }
   }
-  assert.equal(ids.size, 1280)
+  assert.equal(ids.size, 1320)
 })
 
 test('longer words are taught deliberately without relaxing the introductory vowel constraints', () => {
@@ -73,6 +73,28 @@ test('tanween steps exclude sukoon, shadda and madd except the fathatayn carrier
   }
 })
 
+test('tanween selections never use the final word of a verse', () => {
+  for (const id of ['fathatayn', 'kasratayn', 'dammatayn']) {
+    for (const example of curriculum[id]) {
+      assert(Number.isInteger(example.verseWordCount), `${id}: full-verse word count is required`)
+      assert(example.words[0].position < example.verseWordCount, `${id}: ${example.reference} must continue to another word`)
+    }
+  }
+})
+
+test('Qalqala models internal sukoon on all five letters without introducing later rules', () => {
+  const covered = new Set()
+  for (const example of curriculum.qalqala) {
+    const word = text(example)
+    const triggers = [...word.matchAll(/([قطبجد])ْ(?=\p{L})/gu)]
+    assert(triggers.length, example.id)
+    triggers.forEach(([, letter]) => covered.add(letter))
+    assert.doesNotMatch(word, /[ًٌٍّٰٓٱۥۦاآ]/u)
+    assert.doesNotMatch(word, /ِ[يى](?![ًٌٍَُِّ])|ُو(?![ًٌٍَُِّ])/u)
+  }
+  assert.deepEqual([...covered].sort(), [...'قطبجد'].sort())
+})
+
 test('sukoon and shadda lessons do not borrow later long-vowel or nasal-shadda rules', () => {
   for (const example of curriculum.sukoon) {
     assert.match(text(example), /ْ/u)
@@ -100,11 +122,14 @@ test('every selected word, reference, transliteration and audio URL matches down
     return
   }
   const byReference = new Map(verses.map(verse => [verse.verse_key, verse]))
-  for (const [, examples] of entries) {
+  for (const [id, examples] of entries) {
     for (const example of examples) {
       const verse = byReference.get(example.reference)
       assert(verse, example.reference)
       assert.equal(example.chapter, verse.chapterName)
+      if (['fathatayn', 'kasratayn', 'dammatayn'].includes(id)) {
+        assert.equal(example.verseWordCount, verse.words.filter(word => word.char_type_name === 'word').length, example.id)
+      }
       for (const word of example.words) {
         const source = verse.words.find(w => w.position === word.position)
         assert(source, `${example.reference}:${word.position}`)

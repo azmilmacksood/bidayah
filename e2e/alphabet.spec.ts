@@ -21,7 +21,7 @@ async function dragToMatch(page: Page, id: string, touch?: CDPSession) {
   }
   if (touch) await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
   else { await page.mouse.move(x, y); await page.mouse.down() }
-  const bounds = (await page.locator('.alphabet-content').boundingBox())!
+  const bounds = (await page.locator('[data-letter-scroll]').boundingBox())!
   let end = (await target.boundingBox())!
   for (let attempt = 0; attempt < 20; attempt++) {
     const center = end.y + end.height / 2
@@ -52,7 +52,7 @@ test('new learners see all 28 letters in RTL order and mixed cards reveal names'
   await expect(page.getByRole('heading', { name: 'Mixed alphabet', exact: true })).toBeVisible()
   const mixed = page.getByLabel('Mixed alphabet', { exact: true }).getByRole('button')
   await expect(mixed).toHaveCount(28)
-  const order = await mixed.allTextContents()
+  const order = await mixed.locator('.font-arabic').allTextContents()
   expect([...order].sort()).toEqual(alphabet.map(letter => letter.arabic).sort())
   await page.getByRole('button', { name: 'Arabic letter ب', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Ba')
@@ -65,18 +65,50 @@ test('new learners see all 28 letters in RTL order and mixed cards reveal names'
   expect(state.mastered).toEqual([])
 })
 
+test('mixed cards reserve their hidden names without moving any row on selection', async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(viewport)
+    for (const title of ['Mixed alphabet', 'Mixed letter shapes']) {
+      await openStep(page, title)
+      const grid = page.locator('.alphabet-grid')
+      const geometry = () => grid.evaluate(element => {
+        const origin = element.getBoundingClientRect()
+        return {
+          width: origin.width, height: origin.height,
+          cells: [...element.querySelectorAll('button')].map(button => {
+            const rect = button.getBoundingClientRect()
+            return { x: rect.x - origin.x + element.scrollLeft, y: rect.y - origin.y + element.scrollTop, width: rect.width, height: rect.height }
+          }),
+        }
+      })
+      const before = await geometry()
+      const answerHeight = (await page.locator('.alphabet-answer').boundingBox())!.height
+      await expect(grid.locator('.alphabet-name:not(.alphabet-name-hidden)')).toHaveCount(0)
+      for (let index = 0; index < 3; index++) {
+        await grid.getByRole('button').nth(index).click()
+        await expect(grid.locator('.alphabet-name:not(.alphabet-name-hidden)')).toHaveCount(1)
+        expect(await geometry()).toEqual(before)
+        expect((await page.locator('.alphabet-answer').boundingBox())!.height).toBe(answerHeight)
+      }
+    }
+  }
+})
+
 test('shape study models all positions and explains the six non-joining letters', async ({ page }) => {
   await openStep(page, 'Letter shapes')
   await page.getByRole('button', { name: 'Ba, ب', exact: true }).click()
-  await expect(page.locator('.letter-form-grid .font-arabic')).toHaveText(['بـ', 'ـبـ', 'ـب'])
+  await expect(page.locator('.letter-form-grid .font-arabic')).toHaveText(['ب', 'بـ', 'ـبـ', 'ـب'])
   expect(await page.locator('.letter-form-grid').getAttribute('dir')).toBe('rtl')
   for (const letter of alphabet.filter(item => !item.joinsNext)) {
     await page.getByRole('button', { name: `${letter.name}, ${letter.arabic}`, exact: true }).click()
     await expect(page.locator('.letter-form-grid .font-arabic')).toHaveText([
-      letter.arabic, `ـ${letter.arabic}`, `ـ${letter.arabic}`,
+      letter.arabic, letter.arabic, `ـ${letter.arabic}`, `ـ${letter.arabic}`,
     ])
-    await expect(page.locator('.letter-shapes-detail')).toContainText('does not join to the next letter')
   }
+  await expect(page.locator('.letter-shapes-detail p')).toHaveCount(0)
+  await page.getByRole('button', { name: 'How to practise' }).click()
+  await expect(page.getByRole('dialog')).toContainText('Alif, Dal, Dhal, Ra, Zay, Waw do not join to the next letter')
+  await page.getByRole('button', { name: 'Close How to practise' }).click()
   await openStep(page, 'Mixed letter shapes')
   const shapes = page.getByLabel('Mixed letter shapes', { exact: true }).getByRole('button')
   const seen = new Set<string>()
@@ -95,12 +127,12 @@ test('shape study models all positions and explains the six non-joining letters'
   await expect(page.getByRole('button', { name: 'More shapes' })).toBeDisabled()
 })
 
-test('wrong matches do not advance and both quizzes cover all letters before reading', async ({ page }) => {
+test('wrong matches do not count and both quizzes can cover all letters before reading', async ({ page }) => {
   test.setTimeout(90_000)
   for (const [title, shapes] of [['Match letter names', false], ['Match letter shapes', true]] as const) {
     await openStep(page, title)
     const continueButton = page.getByRole('button', { name: 'Next letters activity' })
-    await expect(continueButton).toBeDisabled()
+    await expect(continueButton).toBeEnabled()
     const seen = new Set<string>()
     for (let round = 0; round < 7; round++) {
       const sources = page.locator('[data-letter-source]')
@@ -109,9 +141,9 @@ test('wrong matches do not advance and both quizzes cover all letters before rea
       if (round === 0) {
         await sources.nth(0).click()
         await page.locator(`[data-match-target="${ids[1]}"]`).click()
-        await expect(page.getByRole('status')).toHaveText('Not quite. Try another match.')
+        await expect(page.getByRole('status')).toHaveText('Try another match.')
         await expect(page.locator('.match-done')).toHaveCount(0)
-        await expect(continueButton).toBeDisabled()
+        await expect(continueButton).toBeEnabled()
       }
       for (const id of ids) {
         expect(seen.has(id)).toBe(false)
@@ -124,13 +156,15 @@ test('wrong matches do not advance and both quizzes cover all letters before rea
       }
       await expect(page.locator('.match-done')).toHaveCount(8)
       if (round < 6) {
-        await expect(continueButton).toBeDisabled()
+        await expect(page.getByRole('status')).toHaveText('Lovely! Ready for the next four?')
+        await expect(continueButton).toBeEnabled()
+        await expect(page.getByRole('button', { name: 'Next four letters' })).toBeInViewport()
         await page.getByRole('button', { name: 'Next four letters' }).click()
       }
     }
     expect(seen.size).toBe(28)
     await expect(continueButton).toBeEnabled()
-    await expect(page.getByRole('status')).toHaveText('Beautiful work! You matched all 28 letters.')
+    await expect(page.getByRole('status')).toHaveText('Beautiful! All 28 matched.')
   }
   await page.getByRole('button', { name: 'Next letters activity' }).click()
   await expect(page.getByRole('heading', { name: 'Fatha', exact: true })).toBeVisible()
@@ -139,6 +173,126 @@ test('wrong matches do not advance and both quizzes cover all letters before rea
   expect(state.letters.active).toBe(false)
   expect(state.letters.completed).toEqual(['name-quiz', 'shape-quiz'])
   expect(state.mastered).toEqual([])
+})
+
+test('Continue always opens the next lesson without marking an unfinished quiz complete', async ({ page }) => {
+  for (const [title, nextTitle] of [
+    ['Match letter names', 'Match letter shapes'],
+    ['Match letter shapes', 'Fatha'],
+  ]) {
+    await openStep(page, title)
+    const continueButton = page.getByRole('button', { name: 'Next letters activity' })
+    await expect(continueButton).toBeEnabled()
+    await expect(continueButton).toHaveText('Continue')
+    await expect(continueButton).toBeInViewport()
+    const id = await page.locator('[data-letter-source]').first().getAttribute('data-letter-source')
+    await page.locator(`[data-letter-source="${id}"]`).click()
+    await page.locator(`[data-match-target="${id}"]`).click()
+    await continueButton.click()
+    await expect(page.getByRole('heading', { name: nextTitle, exact: true })).toBeVisible()
+  }
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Fatha', exact: true })).toBeVisible()
+  const state = await page.evaluate(() => JSON.parse(localStorage.getItem('qaida-al-qari:v1')!))
+  expect(state.letters.completed).toEqual([])
+  expect(state.mastered).toEqual([])
+})
+
+test('study previews stay fixed while only the letters scroll, including after lower-row selections', async ({ page }) => {
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 664 }, { width: 667, height: 375 }]) {
+    await page.setViewportSize(viewport)
+    if (viewport.width === 390) {
+      await page.getByRole('button', { name: 'Open settings' }).click()
+      await page.getByRole('button', { name: 'Dark', exact: true }).click()
+      await page.getByRole('button', { name: 'Extra large', exact: true }).click()
+      await page.getByRole('button', { name: 'Close Settings' }).click()
+    }
+    for (const title of ['Alphabet', 'Mixed alphabet', 'Letter shapes', 'Mixed letter shapes']) {
+      await openStep(page, title)
+      const grid = page.locator('.alphabet-grid')
+      const preview = page.locator('.alphabet-study-preview')
+      const heading = page.locator('.reader-lesson')
+      const before = { preview: await preview.boundingBox(), heading: await heading.boundingBox() }
+      await grid.evaluate(element => { element.scrollTop = element.scrollHeight })
+      const scrollTop = await grid.evaluate(element => element.scrollTop)
+      expect(scrollTop).toBeGreaterThan(0)
+      await grid.getByRole('button').last().click()
+      expect(await preview.boundingBox()).toEqual(before.preview)
+      expect(await heading.boundingBox()).toEqual(before.heading)
+      expect(Math.abs(await grid.evaluate(element => element.scrollTop) - scrollTop)).toBeLessThanOrEqual(8)
+      await expect(preview).toBeInViewport()
+      await expect(grid.getByRole('button').last()).toHaveAttribute('aria-pressed', 'true')
+      await expect(grid.getByRole('button').last()).toHaveClass(/alphabet-selected/)
+      expect(await page.locator('.alphabet-content').evaluate(element => element.scrollTop)).toBe(0)
+      const footer = (await page.locator('.reader-toolbar').boundingBox())!
+      const bounds = (await grid.boundingBox())!
+      expect(bounds.height).toBeGreaterThan(70)
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(footer.y)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    }
+  }
+})
+
+test('quiz feedback and navigation stay visible and matching rows line up on short phones', async ({ page }) => {
+  for (const viewport of [{ width: 320, height: 568 }, { width: 667, height: 375 }]) {
+    await page.setViewportSize(viewport)
+    for (const title of ['Match letter names', 'Match letter shapes']) {
+      await openStep(page, title)
+      const matching = page.getByRole('group', { name: 'Matching cards', exact: true })
+      const feedback = page.getByRole('status')
+      await expect(feedback).toHaveClass('sr-only')
+      const status = page.locator('.alphabet-quiz-status')
+      const singleLineFeedback = async () => {
+        if (await feedback.getAttribute('class') === 'sr-only') return
+        expect(await feedback.evaluate(element => {
+          const range = document.createRange()
+          range.selectNodeContents(element)
+          return { lines: range.getClientRects().length, overflow: element.scrollWidth - element.clientWidth }
+        })).toEqual({ lines: 1, overflow: 0 })
+      }
+      await singleLineFeedback()
+      const before = await status.boundingBox()
+      const sources = await page.locator('[data-letter-source]').all()
+      const targets = await page.locator('[data-match-target]').all()
+      for (let index = 0; index < sources.length; index++) {
+        const source = (await sources[index].boundingBox())!
+        const target = (await targets[index].boundingBox())!
+        if (viewport.width > viewport.height) {
+          expect(source.x).toBe(target.x)
+          await expect(sources[index]).toBeInViewport({ ratio: 1 })
+          await expect(targets[index]).toBeInViewport({ ratio: 1 })
+        } else expect(source.y).toBe(target.y)
+        expect(source.height).toBe(target.height)
+      }
+      await matching.evaluate(element => { element.scrollTop = element.scrollHeight })
+      expect(await status.boundingBox()).toEqual(before)
+      await expect(status).toBeInViewport()
+      await expect(page.getByRole('button', { name: 'Next letters activity' })).toBeInViewport()
+      const ids = await page.locator('[data-letter-source]').evaluateAll(elements => elements.map(element => element.getAttribute('data-letter-source')!))
+      for (const id of ids) {
+        await page.locator(`[data-letter-source="${id}"]`).click()
+        await page.locator(`[data-match-target="${id}"]`).click()
+        await singleLineFeedback()
+      }
+      await expect(feedback).toHaveText('Lovely! Ready for the next four?')
+      await expect(page.getByRole('button', { name: 'Next four letters' })).toBeInViewport()
+      await page.getByRole('button', { name: 'Next four letters' }).click()
+      expect(await matching.evaluate(element => element.scrollTop)).toBe(0)
+    }
+  }
+})
+
+test('all activities keep instructions behind Help instead of occupying the learning area', async ({ page }) => {
+  for (const title of ['Alphabet', 'Mixed alphabet', 'Letter shapes', 'Mixed letter shapes', 'Match letter names', 'Match letter shapes']) {
+    await openStep(page, title)
+    await expect(page.locator('.reader-lesson > p')).toHaveCount(0)
+    await page.getByRole('button', { name: 'How to practise' }).click()
+    const help = page.getByRole('dialog', { name: 'How to practise', exact: true })
+    await expect(help).toBeVisible()
+    await expect(help.locator('.modal-body > p').first()).not.toBeEmpty()
+    await page.getByRole('button', { name: 'Close How to practise' }).click()
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+  }
 })
 
 test('mouse dragging and keyboard selection match without triggering reader navigation', async ({ page }) => {

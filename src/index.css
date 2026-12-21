@@ -142,35 +142,49 @@ button:disabled { cursor: default; opacity: 0.3; }
 .finish-message p { @apply mx-auto mt-3 max-w-xs text-base leading-relaxed text-[var(--muted)]; }
 .skip-link { @apply fixed top-2 left-2 z-50 -translate-y-24 rounded-lg bg-emerald-800 px-4 py-3 text-white focus:translate-y-0; }
 .alphabet-page { padding-bottom: 0; }
-.alphabet-content { @apply mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-5; }
-.alphabet-grid { @apply grid grid-cols-4 gap-2 sm:grid-cols-7; }
+.alphabet-heading { @apply relative pr-11 text-left; }
+.alphabet-help { @apply absolute -top-2 -right-2; }
+.alphabet-content { @apply mt-4 min-h-0 flex-1 overflow-hidden pb-3; }
+.alphabet-study, .alphabet-quiz { @apply flex h-full min-h-0 flex-col; }
+.alphabet-study-preview { @apply shrink-0; }
+.alphabet-study-card { @apply relative; }
+.alphabet-shuffle { @apply absolute top-1 right-1 z-10 h-11 w-11; }
+.alphabet-grid { @apply grid min-h-0 flex-1 grid-cols-4 content-start gap-2 overflow-y-auto overscroll-contain p-1 sm:grid-cols-7; }
 .alphabet-tile { @apply flex min-h-24 min-w-0 flex-col items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] px-1 pb-2 hover:bg-[var(--accent-soft)]; }
-.alphabet-tile > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.65; }
+.alphabet-tile > .font-arabic { font-size: min(var(--letter-size, 52px), 14vw); line-height: 1.65; }
 .alphabet-name { @apply text-sm font-medium; }
+.alphabet-name-hidden { visibility: hidden; }
 .alphabet-selected { @apply border-emerald-700! bg-[var(--accent-soft)]! text-emerald-900! ring-1 ring-emerald-700 dark:border-emerald-300! dark:text-emerald-200! dark:ring-emerald-300; }
 .alphabet-answer { @apply mb-4 flex min-h-20 flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-center text-base text-emerald-900 dark:text-emerald-200; }
-.alphabet-answer > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.65; }
+.alphabet-answer { min-height: calc(var(--letter-size, 52px) * 1.4 + 16px); }
+.alphabet-answer-mixed { padding-inline: 44px; }
+.alphabet-shape-answer { display: grid; grid-template-columns: auto auto; grid-template-rows: 1fr 1fr; }
+.alphabet-shape-answer > .font-arabic { grid-row: 1 / 3; }
+.alphabet-shape-answer > strong { align-self: end; }
+.alphabet-shape-answer > span:last-child:not(:only-child) { align-self: start; }
+.alphabet-shape-answer > span:only-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+.alphabet-answer > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.4; }
 .alphabet-answer > strong { @apply text-xl; }
-.letter-shapes-detail { @apply mb-5 rounded-xl bg-[var(--accent-soft)] p-3; }
-.letter-identity { @apply flex items-center justify-center gap-4 text-xl; }
-.letter-identity > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.5; }
-.letter-form-grid { @apply mt-2 grid grid-cols-3 gap-2; }
-.letter-form-grid > div { @apply flex min-w-0 flex-col items-center rounded-xl bg-[var(--surface)] px-1 pb-3 text-base; }
-.letter-form-grid .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.8; }
-.letter-shapes-detail p { @apply mt-3 text-center text-base leading-relaxed text-[var(--muted)]; }
-.alphabet-quiz-progress { @apply flex items-center justify-between gap-2 text-sm font-medium text-[var(--muted)]; }
-.alphabet-feedback { @apply my-3 flex min-h-14 items-center justify-center rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-center text-base text-emerald-900 dark:text-emerald-200; }
-.alphabet-matching { @apply grid grid-cols-2 gap-3 sm:gap-8; }
+.letter-shapes-detail { @apply mb-3 rounded-xl bg-[var(--accent-soft)] p-2; }
+.letter-identity { @apply flex items-center justify-center gap-4 text-base; }
+.letter-form-grid { @apply mt-2 grid grid-cols-4 gap-1.5; }
+.letter-form-grid > div { @apply flex min-w-0 flex-col items-center rounded-xl bg-[var(--surface)] px-1 pb-2 text-sm; }
+.letter-form-grid .font-arabic { font-size: min(var(--letter-size, 52px), 10vw); line-height: 1.65; }
+[data-letter-scroll] { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.alphabet-quiz-status { @apply mb-2 flex min-h-6 shrink-0 items-center justify-between gap-2; }
+.alphabet-quiz-progress { @apply text-sm text-[var(--muted)]; }
+.alphabet-feedback { @apply text-sm font-medium whitespace-nowrap text-emerald-900 dark:text-emerald-200; }
+.alphabet-matching { @apply grid min-h-0 flex-1 grid-cols-2 gap-3 overflow-y-auto overscroll-contain p-1 sm:gap-8; }
 .alphabet-matching h2 { @apply mb-3 text-center text-base font-semibold; }
-.match-card { @apply relative mb-3 flex min-h-20 w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-2 py-2 hover:bg-[var(--accent-soft)]; }
+.match-card { @apply relative mb-3 flex min-h-20 w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-2 py-2 hover:bg-[var(--accent-soft)]; height: calc(var(--letter-size, 52px) * 1.4 + 18px); }
 .match-card > .font-arabic { font-size: var(--letter-size, 52px); line-height: 1.4; }
 .match-name { @apply text-xl font-medium; }
 .match-source { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .match-source:active { cursor: grabbing; }
 .match-card.match-done { @apply border-emerald-700/40 bg-[var(--accent-soft)] text-emerald-800 dark:text-emerald-200; opacity: 1; }
 .match-card > svg { @apply absolute right-1 bottom-1; }
-.alphabet-round-action { @apply mt-3 flex justify-center; }
-.alphabet-set-navigation { @apply mt-4 flex items-center justify-between gap-2 text-sm text-[var(--muted)]; }
+.alphabet-round-action { @apply mt-2 flex shrink-0 justify-center; }
+.alphabet-set-navigation { @apply mt-2 flex shrink-0 items-center justify-between gap-2 text-sm text-[var(--muted)]; }
 .alphabet-drag { @apply pointer-events-none fixed z-50 flex h-24 min-w-24 items-center justify-center rounded-xl border-2 border-emerald-700 bg-[var(--surface)] px-3 text-5xl text-[var(--ink)] shadow-xl; transform: translate(-50%, -65%); }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 @media (max-width: 640px) {
@@ -201,7 +215,26 @@ button:disabled { cursor: default; opacity: 0.3; }
   .reader-transliteration { @apply mt-0 text-base; }
   .reader-meaning { @apply mt-0 text-sm; }
   .alphabet-page { display: flex; padding-bottom: 0; }
+  .alphabet-main { padding-top: 8px; padding-bottom: 8px; }
   .alphabet-content { margin-top: 8px; }
+  .alphabet-study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .alphabet-study-preview { grid-column: 1; grid-row: 1 / 3; display: flex; min-height: 0; flex-direction: column; justify-content: center; }
+  .alphabet-study .alphabet-grid { grid-column: 2; grid-row: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .alphabet-set-navigation { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .alphabet-answer { margin-bottom: 0; }
+  .letter-shapes-detail { margin-bottom: 0; padding: 8px; }
+  .letter-form-grid .font-arabic { font-size: min(var(--letter-size, 52px), 34px); }
+  .letter-form-grid > div { padding-bottom: 4px; font-size: 13px; }
+  .alphabet-quiz { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: 6px 12px; }
+  .alphabet-quiz-status { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .alphabet-matching { grid-column: 1 / 3; grid-row: 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(56px, 1fr)); gap: 6px; }
+  .alphabet-matching > div { display: grid; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .alphabet-matching h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .alphabet-matching .match-card { height: 100%; min-height: 56px; margin: 0; padding-block: 4px; }
+  .alphabet-matching .font-arabic { font-size: min(var(--letter-size, 52px), 36px); line-height: 1.1; }
+  .alphabet-matching .match-name { font-size: 18px; }
+  .alphabet-round-action { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .alphabet-round-action button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

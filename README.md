@@ -38,8 +38,21 @@ Each quiz has seven quiet rounds of four unique letters. Match Arabic to its
 transliterated name, then joined forms to standalone Arabic. Pointer-based drag
 works with mouse, pen and touch in a Capacitor WebView; tapping both cards or
 using Tab and Enter/Space provides the same activity without dragging.
-Incorrect matches never advance progress. Complete each quiz to continue.
+Incorrect matches never advance progress. Continue is always available and
+opens the next activity (or Fatha after the final quiz); skipping an unfinished
+quiz does not mark it complete.
 There is no timer, score penalty or assumed pronunciation assessment.
+
+The heading and selected-letter preview stay in place while only the letter
+cards scroll. Mixed cards reserve space for hidden names, avoiding row movement
+when tapped. Shape study shows Alone/Start/Middle/End together in a compact
+preview. Instructions and joining notes live behind Help rather than taking up
+the learning area. Quiz feedback is screen-reader-only during normal matching;
+mistakes and completed rounds receive a short, single-line message without a
+large notification panel. The counter and next-round controls stay accessible
+while equal-height cards scroll. Short landscape places the study preview
+beside its grid; quizzes use two full-width rows of four cards, not a text-heavy
+side panel.
 
 Alphabet step completion and the current section are included in local
 progress and exported backups, separately from the rule-only reading percentage.
@@ -74,7 +87,7 @@ Next records a word as read, not as correctly pronounced. There is no microphone
 
 ### A rule-only scorecard
 
-Directly below Help, a quiet **“N% done”** control shows completion and opens the full scorecard in Lessons. There is no competing footer progress bar. It counts distinct current rule examples read out of **880**, across the **22 rule lessons**. Repeating an example cannot inflate the score. **Mixed words and Sentences are extra practice and do not count toward the percentage or milestones.**
+Directly below Help, a quiet **“N% done”** control shows completion and opens the full scorecard in Lessons. There is no competing footer progress bar. It counts distinct current rule examples read out of **920**, across the **23 rule lessons**. Repeating an example cannot inflate the score. **Mixed words and Sentences are extra practice and do not count toward the percentage or milestones.**
 
 Percentages round down, so 100% requires every rule example. New 10%, 20%, through 100% milestones show encouraging congratulations. Celebrated milestones are saved with progress and backups, so rereading or reloading does not repeat them. Existing backups without milestone history still import. This measures reading completion, not pronunciation accuracy.
 
@@ -128,7 +141,7 @@ captures. Neither method replaces physical-device and accessibility review.
 
 ## A gradual course with longer words
 
-The course has **22 rule lessons with 40 distinct Quran examples each**, followed by **200 Mixed words** and **200 Sentences** examples: **1,280 examples in total**. All lessons are selectable. The 17 rule lessons with suitable single-word examples retain their original selections; five rules requiring connected reading use adjacent word pairs instead, with recitation greyed out.
+The course has **23 rule lessons with 40 distinct Quran examples each**, followed by **200 Mixed words** and **200 Sentences** examples: **1,320 examples in total**. All lessons are selectable. Eighteen rule lessons use single-word examples; five rules requiring connected reading use adjacent word pairs instead, with recitation greyed out.
 
 Selection deliberately includes four-, five- and six-letter words, then seven to ten letters in advanced lessons where available. The first fatha/kasra lessons reach five letters; strict kasratayn/dhammatayn examples reach four because longer examples introduce marks that have not yet been taught. Longer words never take priority over a sound teaching sequence.
 
@@ -143,29 +156,43 @@ Lesson titles use familiar tajweed terms rather than metaphorical English names.
 5. Kasratayn.
 6. Dhammatayn.
 7. Sukoon.
-8. Shadda.
-9. Madd.
-10. Ghunna Noon.
-11. Ghunna Meem.
-12. Iqlab.
-13. Ikhfa of noon.
-14. Idgham with ghunnah — two-word reading; recitation unavailable.
-15. Idgham without ghunnah — two-word reading; recitation unavailable.
-16. Izhar of noon.
-17. Idgham of meem — two-word reading; recitation unavailable.
-18. Ikhfa of meem — two-word reading; recitation unavailable.
-19. Madd wajib muttasil.
-20. Madd jaiz munfasil — two-word reading; recitation unavailable.
-21. Madd lazim.
-22. Madd arid lis-sukoon.
-23. Mixed words — 200 longer words combining learned sounds.
-24. Sentences — 200 complete short Quran verses with Sheikh Husary Muallim recitation.
+8. Qalqala — internal sukoon on ق ط ب ج د, without introducing later marks.
+9. Shadda.
+10. Madd.
+11. Ghunna Noon.
+12. Ghunna Meem.
+13. Iqlab.
+14. Ikhfa of noon.
+15. Idgham with ghunnah — two-word reading; recitation unavailable.
+16. Idgham without ghunnah — two-word reading; recitation unavailable.
+17. Izhar of noon.
+18. Idgham of meem — two-word reading; recitation unavailable.
+19. Ikhfa of meem — two-word reading; recitation unavailable.
+20. Madd wajib muttasil.
+21. Madd jaiz munfasil — two-word reading; recitation unavailable.
+22. Madd lazim.
+23. Madd arid lis-sukoon.
+24. Mixed words — 200 longer words combining learned sounds.
+25. Sentences — 200 complete short Quran verses with Sheikh Husary Muallim recitation.
 
 The first six lessons strictly exclude sukoon, shadda and long vowels except the supporting alif of fathatayn. Noon/meem shadda and the two types of idgham are separate steps. Difficulty ordering is an orthographic heuristic, not a teacher-certified reading assessment.
 
+Fathatayn, kasratayn and dhammatayn exclude the last written word of every
+verse. Each stores the full verse's word count so this is checked even without
+the generation cache. Non-final placement does not guarantee that an isolated
+word recording models connected tanween; a teacher should model the continued
+an/in/un endings. Qalqala follows Sukoon, covering all five letters with a quiet
+internal consonant and no new shadda, tanween or madd marks.
+
+Version 4 progress migrates version 3 tanween positions by stable example ID,
+not the reshuffled index. If a selected example was replaced, its lesson starts
+at the first suitable word. Historical completed/saved IDs remain in backups;
+only current examples count toward rule completion. Alphabet progress,
+preferences and unchanged reading positions are preserved.
+
 ## Text and audio correctness
 
-`src/data/curriculum.json` bundles 1,280 examples with verse references, word positions, source Uthmani text, simplified learning spelling, contextual transliteration, meaning and word-recording locations. Each source token contains one written word; API entries that combine multiple written words are excluded. Multiword examples contain adjacent words from the same verse, and sentence examples contain the complete verse. Pause and small recitation annotation signs are removed from learning cards; original text remains in Help → For parents & teachers. Content is rendered as text, never raw HTML.
+`src/data/curriculum.json` bundles 1,320 examples with verse references, word positions, source Uthmani text, simplified learning spelling, contextual transliteration, meaning and word-recording locations. Each source token contains one written word; API entries that combine multiple written words are excluded. Multiword examples contain adjacent words from the same verse, and sentence examples contain the complete verse. Pause and small recitation annotation signs are removed from learning cards; original text remains in Help → For parents & teachers. Content is rendered as text, never raw HTML.
 
 ```powershell
 npm run curriculum:generate
