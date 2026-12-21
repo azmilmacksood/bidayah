@@ -8,6 +8,14 @@ with listening, letter building and guidance for parents and teachers.
 
 *Small steps. Beautiful beginnings.*
 
+## Screenshots
+
+Phone-sized web previews. Select an image to view it full size.
+
+| Word practice | Letter building | Verse practice |
+| --- | --- | --- |
+| [<img src="app-store/raw/iphone/01-a-gentler-beginning.png" width="220" alt="Fatha word practice with listening and help controls">](app-store/raw/iphone/01-a-gentler-beginning.png) | [<img src="app-store/raw/iphone/03-build-any-word.png" width="220" alt="Word help showing individual letters and an Add a letter button">](app-store/raw/iphone/03-build-any-word.png) | [<img src="app-store/raw/iphone/04-grow-into-verses.png" width="220" alt="Complete Quran verse with listening and word help controls">](app-store/raw/iphone/04-grow-into-verses.png) |
+
 ## What you can do
 
 - Learn the alphabet and joined letter shapes through study cards and matching activities.
